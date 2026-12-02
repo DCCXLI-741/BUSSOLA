@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Uliveto</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Uliveto">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f2f7">
+<style>
+/* VOICE: un vecchio agronomo che ti insegna il mestiere: concreto, onesto sui numeri, mai noioso
+   IDEA: ogni stagione una scelta vera, ogni scelta con il suo perché; l'anno si chiude con il bilancio
+   PICTURE: la stagione in alto, le decisioni come carte, i terreni con la loro salute, il prezzo dell'olio che si muove
+   COLOUR+TYPE: colori di sistema iOS con accento verde oliva e oro dell'olio; font di sistema
+   LAYOUT: titoli grandi, card raggruppate, quattro schede in basso, fogli dal basso */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--mut:light-dark(#6c6c70,#98989f);
+--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));--fill:light-dark(#e5e5ea,#2c2c2e);--acc:light-dark(#4d7a1f,#8cc152);--oil:light-dark(#b8860b,#ffd60a);--blue:light-dark(#007aff,#0a84ff);--green:light-dark(#34c759,#30d158);--orange:light-dark(#ff9500,#ff9f0a);--red:light-dark(#ff3b30,#ff453a);--purple:light-dark(#af52de,#bf5af2);--gray:light-dark(#aeaeb2,#636366);--bar:light-dark(rgba(249,249,249,.88),rgba(22,22,24,.88))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p{margin:0}.mut{color:var(--mut)}small{font-size:13px}button{font-family:inherit}
+.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px 110px}
+h1{font-size:32px;font-weight:700;margin:0 0 12px;line-height:1.1}h1 small{display:block;font-size:13px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+h2{font-size:20px;font-weight:700;margin:26px 4px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}h2 small{font-weight:400;color:var(--mut);font-size:15px}h3{font-size:17px;font-weight:600;margin:0}
+.card,.list{background:var(--card);border-radius:16px;overflow:hidden}.card{padding:16px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;min-height:50px;position:relative;width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:none}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.row .t{flex:1}.row .t small{display:block;color:var(--mut);margin-top:1px}.row .v{text-align:right;white-space:nowrap;color:var(--mut);flex:none;min-width:auto}.row .v b{color:var(--ink);font-weight:600}
+.chev::after{content:"";width:8px;height:8px;border:solid var(--gray);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
+.em{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:var(--fill);flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--acc);color:#fff;border:0;border-radius:14px;font:600 17px -apple-system,system-ui,sans-serif;min-height:52px;cursor:pointer;margin-top:12px;padding:0 16px;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn.sec{background:var(--card);color:var(--acc)}.btn.gray{background:var(--fill);color:var(--ink)}.btn.del{background:var(--card);color:var(--red)}.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{min-height:36px;font-size:15px;border-radius:10px;margin:0;width:auto;padding:0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{margin-top:0}
+.lnk{background:none;border:0;color:var(--acc);font:15px -apple-system,system-ui,sans-serif;cursor:pointer;padding:0;min-height:34px}
+.ok{color:var(--green);font-weight:600}.bad{color:var(--red);font-weight:600}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--fill);color:var(--ink);display:inline-block}
+/* stagioni */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:-2px 0 14px}.seasons span{height:6px;border-radius:3px;background:var(--fill)}.seasons span.on{background:var(--acc)}.seasons span.now{background:var(--acc);opacity:.45;animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.9}}
+/* numeri */
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi>*{background:var(--card);border-radius:14px;padding:12px;border:0;text-align:left;font:inherit;color:inherit;display:grid;gap:1px;align-content:start}
+.kpi small{color:var(--mut);font-size:12px;font-weight:500}.kpi b{font-size:20px;font-weight:700;line-height:1.15}.kpi .u{font-size:12px;color:var(--mut)}
+.up{color:var(--green)}.down{color:var(--red)}
+/* decisioni */
+.dec{position:relative;margin-bottom:10px;transition:box-shadow .2s}.dec.done{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.dh{display:flex;gap:12px;align-items:center}.dh .t{flex:1}.dh small{display:block;color:var(--mut)}
+.dt{font-size:15px;color:var(--mut);margin:8px 0 10px}
+.opts{display:grid;gap:6px}.opt{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--fill);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:48px;transition:background .15s,transform .1s}
+.opt:active{transform:scale(.98)}.opt .t{flex:1}.opt .t small{display:block;color:var(--mut)}.opt em{font-style:normal;font-weight:600;white-space:nowrap;flex:none;min-width:auto}
+.opt[aria-pressed=true]{background:var(--acc);color:#fff}.opt[aria-pressed=true] small{color:rgba(255,255,255,.8)}.opt:disabled{opacity:.45;cursor:default}
+.ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--gray);flex:none;display:grid;place-items:center;font-size:12px}.opt[aria-pressed=true] .ck{border-color:#fff;background:#fff;color:var(--acc)}
+/* terreni */
+.hb{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:5px;width:100%}.hb i{display:block;height:100%;border-radius:3px;background:var(--c,var(--green))}
+.badge{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--fill);color:var(--mut);margin-left:4px;vertical-align:1px}
+.banner{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:inset 0 0 0 1.5px var(--orange)}.banner p{flex:1;font-size:15px}
+/* grafici */
+.fig{position:relative;height:160px;margin:10px 0 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;top:-6px;background:var(--card);border:.5px solid var(--sep);box-shadow:0 4px 16px rgba(0,0,0,.14);border-radius:10px;padding:6px 10px;font-size:13px;pointer-events:none;white-space:nowrap;z-index:2}
+.big{font-size:34px;font-weight:700;letter-spacing:-.5px;line-height:1.1}
+.stars{font-size:34px;letter-spacing:4px;color:var(--oil)}.stars i{font-style:normal;display:inline-block;animation:star .5s cubic-bezier(.3,1.6,.5,1) both}.stars i.off{color:var(--fill)}@keyframes star{from{transform:scale(0) rotate(-40deg)}}
+.bars{display:grid;gap:8px;margin-top:6px}.bars div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px}.bars i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--c)}
+/* manuale */
+.lvl{display:flex;gap:14px;align-items:center}.lvl .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 30% 25%,light-dark(#f3f8e9,#2a3a18),light-dark(#cfe3a8,#4d6b22));flex:none}
+.pb{height:8px;background:var(--fill);border-radius:4px;overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .5s}
+.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px}.goal{border:0;background:none;display:grid;justify-items:center;gap:4px;cursor:pointer;color:var(--ink);font:inherit;padding:0}
+.goal i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:26px;background:var(--fill);filter:grayscale(1);opacity:.35}.goal.on i{filter:none;opacity:1;background:radial-gradient(circle at 30% 25%,light-dark(#fff8e1,#4a3b12),light-dark(#ffe08a,#7a5a10));box-shadow:0 3px 10px rgba(255,159,10,.3)}
+.goal small{font-size:11px;font-weight:600;text-align:center;line-height:1.2;color:var(--mut)}.goal.on small{color:var(--ink)}
+.txt{font-size:16px;line-height:1.55}.txt p+p{margin-top:10px}.nums{display:grid;gap:6px;margin-top:4px}.nums div{display:flex;gap:8px;font-size:15px}.nums div::before{content:"•";color:var(--acc);font-weight:700}
+.hint{font-size:13px;color:var(--mut);margin:6px 16px 0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:9px;padding:2px;gap:2px}.seg button{border:0;background:none;font:500 14px -apple-system,system-ui,sans-serif;color:var(--ink);padding:6px 4px;border-radius:7px;min-height:34px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:600}
+.f{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px;position:relative}.f+.f::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.f label{flex:none}.f input{flex:1;border:0;background:none;font:17px -apple-system,system-ui,sans-serif;color:var(--ink);text-align:right;min-height:46px;padding:0;width:100%}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.tabs div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}.tabs a{display:grid;justify-items:center;gap:2px;padding:7px 0 6px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:500;min-height:52px;position:relative}.tabs a.on{color:var(--acc)}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tabs .nb{position:absolute;top:4px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:9px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.sheet{position:fixed;inset:0;z-index:9;display:flex;align-items:flex-end;justify-content:center}.sheet[hidden]{display:none}.scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);animation:fade .25s both}@keyframes fade{from{opacity:0}}
+.panel{position:relative;width:min(100%,520px);max-height:94vh;overflow:auto;background:var(--bg);border-radius:14px 14px 0 0;padding:0 16px calc(30px + env(safe-area-inset-bottom));animation:up .32s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(100%)}}
+.navb{position:sticky;top:0;background:var(--bg);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 0 10px;z-index:1}.navb b{font-size:17px;font-weight:600;text-align:center}
+.navb button{background:none;border:0;color:var(--acc);font:17px -apple-system,system-ui,sans-serif;min-height:44px;cursor:pointer;padding:0}.navb button:last-child{text-align:right;font-weight:600}
+.ev{text-align:center;padding:10px 0 4px}.ev .e{font-size:64px;line-height:1;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.3)}}.ev h3{font-size:24px;font-weight:700;margin:12px 0 6px}
+#toast{white-space:nowrap;position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-8px);background:rgba(30,30,32,.94);color:#fff;padding:10px 16px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s;z-index:30;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}#toast.on{opacity:1;transform:translate(-50%,0)}
+.welcome{text-align:center;display:grid;gap:12px;justify-items:center;padding:20px 4px}.welcome svg{width:96px;height:96px}
+.scen{display:grid;gap:8px;text-align:left;width:100%}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}#view.enter>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+#view.enter>:nth-child(2){animation-delay:.04s}#view.enter>:nth-child(3){animation-delay:.08s}#view.enter>:nth-child(4){animation-delay:.12s}#view.enter>:nth-child(n+5){animation-delay:.16s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app"><main id="view"></main></div>
+<nav class="tabs"><div id="tabs">
+<a href="#azienda"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 10c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M5 21h14"/></svg>Azienda</a>
+<a href="#mercato"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6"/></svg>Mercato</a>
+<a href="#bilancio"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Bilancio</a>
+<a href="#manuale"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Manuale</a>
+</div></nav>
+<div class="sheet" id="sheet" hidden><div class="scrim" data-act="scrim"></div><div class="panel" role="dialog" aria-modal="true" id="sc"></div></div>
+<div id="toast" role="status"></div>
+<input type="file" id="impIn" accept="application/json,.json" hidden>
+<script>
+{
+/* =====================================================================
+   ULIVETO · simulatore di azienda olivicola
+   Il file è diviso in tre parti:
+   1) DATI: numeri, terreni, macchine, eventi, lezioni. Si modificano qui.
+   2) MOTORE: come passano le stagioni e come si calcola il raccolto.
+   3) INTERFACCIA: le schermate e i pulsanti.
+   I numeri sono indicativi (fonti 2025-2026) e servono a imparare:
+   per decisioni vere chiedere ad agronomo, CAA e commercialista.
+   ===================================================================== */
+
+/* ============ 1) DATI ============ */
+const VER='1.0',ANNO0=2027;
+const PREZZO0=4.5;      // €/kg olio extravergine all'origine a Bari, autunno 2026 (Ismea: circa 4,3-4,75)
+const PREZZO_MEDIO=6.0; // valore verso cui il prezzo tende a tornare negli anni
+const STAGIONI=[{n:'Inverno',e:'❄️'},{n:'Primavera',e:'🌱'},{n:'Estate',e:'☀️'},{n:'Autunno',e:'🍂'}];
+/* tipi di oliveto: resa in quintali di olive per ettaro in piena produzione, costi di potatura €/ha, affitto €/ha/anno, valore €/ha */
+const TIPI={
+ tradizionale:{n:'Tradizionale',resa:40,resaIrr:60,potL:450,potC:900,affitto:400,valore:15000,valoreIrr:19000,alt:[1.25,.65],piante:'100-200 piante/ha'},
+ intensivo:{n:'Intensivo',resa:90,resaIrr:90,potL:350,potC:700,affitto:700,valore:26000,alt:[1.1,.85],eta:[0,0,.1,.35,.6,.85,1],piante:'250-400 piante/ha'},
+ superintensivo:{n:'Superintensivo',resa:110,resaIrr:110,potL:200,potC:400,affitto:900,valore:30000,alt:[1.05,.95],eta:[0,.15,.5,.85,1],piante:'1.100-2.500 piante/ha'},
+ nudo:{n:'Da impiantare',valore:10000,affitto:250}};
+/* varietà: sensibilità alla mosca, punti di resa in olio, adattamento al superintensivo, sensibilità alla Xylella */
+const VAR={Coratina:{mosca:1.3,resa:0,freddo:.97,super:.6,xy:true,d:'Regina del nord barese: olio ricco di polifenoli, amaro e piccante'},
+ Leccino:{mosca:1,resa:-2,freddo:.9,super:.8,xy:false,d:'Rustica e resistente alla Xylella, olio più dolce'},
+ 'FS-17':{mosca:.9,resa:-1,freddo:.92,super:1,xy:false,d:'Detta Favolosa: resistente alla Xylella, adatta agli impianti fitti'}};
+const IMPIANTI={intensivo:{costo:12000,d:'Piante, pali, impianto di irrigazione'},superintensivo:{costo:18000,d:'Siepe fitta, irrigazione, raccolta con vendemmiatrice'}};
+const MACCHINE=[
+ {id:'trattore',n:'Trattore',e:'🚜',p:35000,d:'Lavori in proprio: concimazione e lavorazioni costano il 30% in meno'},
+ {id:'atomizzatore',n:'Atomizzatore',e:'💨',p:6000,req:'trattore',d:'Trattamenti in proprio: rame e difesa dalla mosca −30%'},
+ {id:'abbacchiatori',n:'Abbacchiatori elettrici',e:'🪮',p:2500,d:'Raccolta a mano più veloce: 15 €/q invece di 22'},
+ {id:'scuotitore',n:'Scuotitore con ombrello',e:'🌂',p:28000,req:'trattore',d:'Raccolta meccanica tua: 6 €/q'},
+ {id:'imbottigliatrice',n:'Linea di imbottigliamento',e:'🍾',p:4000,d:'Confezionamento a 1,0 €/L invece di 1,6'},
+ {id:'frantoio',n:'Frantoio aziendale',e:'🏭',p:250000,d:'Molitura a 6 €/q, olio più fresco, lavori per conto terzi'}];
+const COSTI={molitura:20,moliturapropria:6,raccolta:{manuale:22,abbacchiatori:15,contoterzi:11,scuotitore:6,vendemmiatrice:7},
+ fissi:3500,assicurazioneHa:60,concimazione:{minerale:300,organica:450},rame:120,lavorazioni:150,seme:80,irrigazione:{soccorso:400,piena:1000},mosca:{caolino:200,trattamento:280},
+ bio:600,dop:500,confezione:1.6,confezioneLinea:1.0,consulenteGiovani:1500,notaio:.04};
+/* PAC: importi indicativi 2026 (titoli base variano da azienda ad azienda) */
+const PAC={base:220,eco2:120,eco3:220,eco5:250,accoppiato:116,natura:1.2};
+const SCENARI=[
+ {id:'eredita',e:'👴',t:'Ho ereditato l’uliveto del nonno',d:'8 ettari di Coratina secolare in asciutto, un po’ trascurati, e 40.000 € da parte.',diff:'Facile'},
+ {id:'zero',e:'🌱',t:'Parto da zero',d:'250.000 € e nessun terreno: scegli tu cosa comprare o prendere in affitto.',diff:'Medio'},
+ {id:'piano',e:'📈',t:'Il piano dei 15 ettari',d:'15 ettari già comprati con un mutuo da 200.000 €, 60.000 € di cassa. Ogni errore pesa.',diff:'Difficile'}];
+const LIVELLI=[[0,'Apprendista','🌱'],[80,'Potatore','✂️'],[200,'Olivicoltore','🫒'],[400,'Imprenditore agricolo','🚜'],[750,'Maestro oleario','🏆']];
+
+/* ============ lezioni del Manuale ============ */
+const LEZ={
+coratina:{e:'🫒',t:'La Coratina',p:['È la varietà simbolo del nord barese e prende il nome da Corato: in Alta Murgia è la più diffusa.','Dà un olio tra i più ricchi al mondo di polifenoli, gli antiossidanti: fruttato intenso, amaro e piccante, apprezzato in purezza e nei blend. La resa in olio è alta.','Tollera bene il freddo, ma è molto sensibile alla mosca dell’olivo: per lei la difesa estiva è decisiva.','Secondo studi dell’Università di Bari l’epoca ottimale di raccolta cade tra la seconda e la terza decade di novembre.'],
+ n:['Resa in olio: alta (nel gioco 15-20%)','Mosca: sensibilità molto alta','Freddo: buona tolleranza'],q:{d:'Qual è il punto debole principale della Coratina?',o:['Il freddo','La mosca dell’olivo','La siccità'],a:1,s:'Tollera il freddo, ma la mosca la colpisce molto: senza difesa perdi olive e qualità.'}},
+impianti:{e:'📐',t:'Tradizionale, intensivo, superintensivo',p:['L’oliveto tradizionale ha meno di 200 piante per ettaro, alberi grandi e sesti irregolari: bellissimo, ma poco meccanizzabile, quindi costi alti e rese basse.','L’intensivo ha 250-400 piante per ettaro in file regolari: si raccoglie con lo scuotitore e produce di più.','Il superintensivo, da 1.100 a 2.500 piante per ettaro, è una siepe raccolta con la vendemmiatrice: costi bassissimi, ma servono varietà adatte. Le prove dell’Università di Bari dicono che la maggior parte delle varietà italiane tradizionali, Coratina compresa, non si adatta.','Un nuovo impianto non produce subito: i primi raccolti veri arrivano dopo 3-5 anni.'],
+ n:['Tradizionale: <200 piante/ha','Intensivo: 250-400 piante/ha','Superintensivo: 1.100-2.500 piante/ha'],q:{d:'Perché la Coratina non va bene nel superintensivo?',o:['Costa troppo la pianta','È troppo vigorosa e non si adatta alla siepe','Non sopporta l’irrigazione'],a:1,s:'Le varietà da superintensivo devono restare piccole e compatte: la Coratina è troppo vigorosa.'}},
+alternanza:{e:'🔁',t:'Carica e scarica',p:['L’olivo tende ad alternare un’annata di carica, con tante olive, e una di scarica, con poche.','Negli oliveti tradizionali poco curati l’oscillazione è forte. Potatura regolare, concimazione e acqua la riducono e rendono il reddito più stabile.','Nel gioco ogni terreno mostra se quest’anno è in carica o in scarica.'],
+ n:['Tradizionale: oscillazione forte','Intensivo e superintensivo: più stabili','Cure costanti: meno alternanza'],q:{d:'Cosa riduce l’alternanza di produzione?',o:['Raccogliere tardi','Potatura, concimazione e acqua costanti','Non potare per un anno'],a:1,s:'Cure regolari mantengono l’equilibrio tra rami che fruttificano e rami nuovi.'}},
+potatura:{e:'✂️',t:'La potatura',p:['Serve a far entrare luce e aria nella chioma, a rinnovare i rami che produrranno e a ridurre le malattie.','Si fa a fine inverno, quando il rischio di gelate è passato.','Nelle aziende di qualità si stimano 1.200-1.600 € a ettaro; negli impianti meccanizzati costa molto meno. Saltarla fa risparmiare oggi, ma riduce le olive e aumenta l’alternanza.','Nel gioco l’eco-schema 3 della PAC richiede di curare gli olivi con la potatura: se la salti perdi quel contributo.'],
+ n:['Periodo: fine inverno','Costo indicativo: 1.200-1.600 €/ha (qualità)','Senza potatura: −15% olive e piante più deboli'],q:{d:'Quando si pota l’olivo?',o:['In piena estate','A fine inverno','Durante la raccolta'],a:1,s:'A fine inverno, dopo il rischio gelate e prima della ripresa vegetativa.'}},
+concimazione:{e:'🧪',t:'Concimazione e suolo',p:['L’azoto spinge la vegetazione e quindi la produzione dell’anno dopo; la sostanza organica migliora il terreno nel tempo.','L’inerbimento, cioè lasciare o seminare erba tra le file, protegge dall’erosione e trattiene l’acqua: la PAC lo premia con l’eco-schema 2.','Il letame e i concimi organici costano di più, ma sono ammessi in biologico e migliorano la salute del suolo.'],
+ n:['Nel gioco: minerale 300 €/ha, organica 450 €/ha','Aziende di qualità: oltre 1.000 €/ha tra concimi e fogliari','Senza concime: −12% olive'],q:{d:'Cosa fa l’inerbimento?',o:['Aumenta la mosca','Protegge il suolo e trattiene l’acqua','Sostituisce la potatura'],a:1,s:'L’erba tra le file riduce l’erosione e migliora il suolo, e la PAC la premia.'}},
+mosca:{e:'🪰',t:'Mosca, funghi e difesa',p:['La mosca dell’olivo depone l’uovo dentro l’oliva; la larva scava, le olive cadono e l’acidità dell’olio sale fino a fargli perdere la categoria extravergine.','Estati fresche e umide la favoriscono, il caldo secco la frena. Le trappole servono a capire quando intervenire.','Il caolino è una polvere di argilla che fa da barriera ed è ammesso in biologico; i trattamenti mirati si fanno solo oltre la soglia di danno.','L’occhio di pavone è un fungo delle foglie che si diffonde con l’umidità: si previene con il rame in primavera.','Raccogliere un po’ prima riduce i danni della mosca.'],
+ n:['Coratina: molto sensibile','Caolino: barriera ammessa in bio','Danno: meno olive e olio di categoria inferiore'],q:{d:'Perché la mosca rovina l’olio?',o:['Lo rende più dolce','Fa salire l’acidità e i difetti','Abbassa la resa del frantoio a zero'],a:1,s:'Le olive bucate si alterano: l’acidità sale e l’olio può non essere più extravergine.'}},
+xylella:{e:'🦠',t:'Xylella fastidiosa',p:['È un batterio che blocca i vasi della linfa e porta l’olivo al disseccamento. Lo trasmette un piccolo insetto, la sputacchina.','Dal Salento è risalito di circa 250 km. A marzo 2025 è stato trovato un olivo infetto a Minervino Murge, poi altri a Bisceglie.','Le regole UE prevedono una zona infetta di 50 metri intorno alla pianta, dove si estirpano le piante infette e quelle a rischio, e una zona cuscinetto di 2,5 km.','Nelle aree delimitate sono obbligatorie le lavorazioni del terreno in primavera per eliminare le forme giovani dell’insetto.','Per i reimpianti si usano varietà resistenti come Leccino e FS-17 (Favolosa).'],
+ n:['Zona infetta: 50 m','Zona cuscinetto: 2,5 km','Varietà resistenti: Leccino, FS-17'],q:{d:'Come si contrasta il vettore della Xylella in campo?',o:['Con le lavorazioni del terreno in primavera','Raccogliendo in anticipo','Con la concimazione organica'],a:0,s:'Le lavorazioni superficiali in primavera eliminano le forme giovani della sputacchina.'}},
+raccolta:{e:'🧺',t:'Raccolta: quando e come',p:['Raccogliere presto dà meno olio ma più profumi e polifenoli, e meno danni da mosca. Raccogliere tardi dà più olio, ma di qualità più bassa e con il rischio di gelate e olive a terra.','A mano con reti e abbacchiatori, con lo scuotitore a ombrello negli oliveti tradizionali e intensivi, con la vendemmiatrice nel superintensivo.','La raccolta è la voce più pesante: si stimano 2.700-5.000 € a ettaro a seconda della tecnica.','Le olive vanno molite entro 24 ore: ogni giorno di attesa peggiora l’olio.'],
+ n:['Precoce: resa ~15%, qualità alta','Ottimale: resa ~18%','Tardiva: resa ~20%, qualità bassa'],q:{d:'Cosa succede raccogliendo tardi?',o:['Più olio ma qualità più bassa','Meno olio e qualità più alta','Nessuna differenza'],a:0,s:'L’oliva matura contiene più olio, ma perde profumi e si espone a mosca e gelate.'}},
+frantoio:{e:'🏭',t:'Frantoio e resa',p:['La resa è quanti kg di olio escono da 100 kg di olive: la media italiana è intorno al 16%, la Coratina rende di più.','Trasporto e molitura costano circa 21-27 € al quintale.','Puoi vendere le olive direttamente al frantoio, oppure farle molire e vendere l’olio: nel secondo caso guadagni di più, ma paghi la molitura e ti prendi il rischio del prezzo.','Un frantoio tuo costa moltissimo, ma abbatte i costi e ti permette di lavorare le olive degli altri.'],
+ n:['Resa media: ~16%','Molitura e trasporto: 21-27 €/q','Molire entro 24 ore'],q:{d:'Cosa indica una resa del 18%?',o:['18 kg di olio da 100 kg di olive','18 litri per albero','Il 18% di olive guaste'],a:0,s:'La resa è il rapporto tra olio ottenuto e olive molite.'}},
+mercato:{e:'📉',t:'Il prezzo dell’olio',p:['Il prezzo all’origine si forma sulle borse merci: Bari è la piazza più importante d’Italia.','Nel 2025 l’extravergine italiano a Bari superava i 9 € al kg; a ottobre 2026 è sceso a circa 4,3 € per le giacenze alte e l’olio estero a basso prezzo, con Spagna, Grecia e Tunisia intorno ai 3,5-4 €.','Produrre extravergine di qualità in Italia può costare più di quanto paghi l’ingrosso: per questo contano costi bassi, qualità e vendita diretta.','Puoi tenere l’olio in magazzino e venderlo quando il prezzo sale, ma è una scommessa.'],
+ n:['Bari 2025: ~9 €/kg','Bari ottobre 2026: ~4,3 €/kg','Al consumatore: 9,90-15 €/kg'],q:{d:'Perché nel 2026 il prezzo è crollato?',o:['Perché l’olio è peggiorato','Giacenze alte e olio estero a basso prezzo','Perché è aumentata la PAC'],a:1,s:'Tanto olio nei magazzini e importazioni economiche spingono giù le quotazioni.'}},
+pac:{e:'🇪🇺',t:'La PAC e gli eco-schemi',p:['La Politica Agricola Comune paga contributi annuali per ettaro: si chiede con la domanda unica tramite un CAA, entro metà maggio.','Ci sono i titoli base (diversi da azienda ad azienda) e gli eco-schemi: inerbimento 120 €/ha, olivi di valore paesaggistico 220 €/ha (+20% in aree Natura 2000 come il Parco dell’Alta Murgia), essenze per gli impollinatori 250 €/ha.','Chi produce DOP o IGP può avere anche il sostegno accoppiato, circa 116 €/ha.','Sommando tutto si può arrivare fino a circa 794 € a ettaro. Gli importi cambiano ogni anno: verifica sempre con il CAA.'],
+ n:['Eco-schema 2: 120 €/ha','Eco-schema 3: 220 €/ha (264 in Natura 2000)','Eco-schema 5: 250 €/ha'],q:{d:'Chi presenta la domanda PAC per l’agricoltore?',o:['Il frantoio','Il CAA (centro di assistenza agricola)','La banca'],a:1,s:'I CAA aiutano a compilare e presentare la domanda unica.'}},
+giovani:{e:'🧑‍🌾',t:'Premio giovani agricoltori',p:['Con l’intervento SRE01 della PAC 2023-2027 le regioni danno un premio a chi avvia un’azienda agricola sotto i 41 anni, con un piano aziendale.','L’importo lo decide ogni regione: per esempio 40.000 € in Veneto, 45.000 € in Piemonte, 70.000 € in Valle d’Aosta. Si riceve a rate e con impegni da rispettare.','I bandi sono a graduatoria: non tutti passano, e servono mesi. Nel gioco il premio è di 50.000 € indicativi.','Controlla il bando della Regione Puglia e fatti seguire da un consulente.'],
+ n:['Età: sotto i 41 anni','Serve un piano aziendale','Importo: deciso dalla regione'],q:{d:'Il premio giovani si riceve…',o:['Subito e senza impegni','A rate, rispettando il piano aziendale','Solo dopo 10 anni'],a:1,s:'Arriva a rate e richiede di realizzare quanto previsto nel piano.'}},
+qualita:{e:'🏷️',t:'DOP, biologico e marchio',p:['La DOP Terra di Bari ha una sottozona Castel del Monte, nell’area di Andria, Corato e Minervino: con la DOP l’olio vale di più, ma si paga la certificazione e si seguono regole precise.','Il biologico richiede 3 anni di conversione per le colture perenni come l’olivo: niente prodotti chimici di sintesi. Costa certificarsi, ma l’olio bio si vende meglio.','Imbottigliare con un tuo marchio è la strada per uscire dal prezzo dell’ingrosso: però devi trovare clienti, e la domanda cresce solo se la qualità è alta.'],
+ n:['Bio: 3 anni di conversione','Bottiglia: 9-15 € al litro al consumatore','Ingrosso: ~4,5 €/kg (2026)'],q:{d:'Quanto dura la conversione al biologico per l’olivo?',o:['6 mesi','1 anno','3 anni'],a:2,s:'Per le colture perenni servono 3 anni prima di vendere come biologico.'}},
+bilancio:{e:'🧾',t:'Leggere il bilancio',p:['I costi variabili dipendono da quanto produci (raccolta, molitura); i costi fissi li paghi comunque (contabilità, assicurazioni, affitti, rate).','Il dato più importante è il costo di produzione al kg: se ti costa più di quanto lo vendi, ogni kg in più è una perdita.','L’utile non è la cassa: puoi avere utile e restare senza soldi se hai comprato macchine o devi pagare rate. Con la cassa a zero l’azienda si ferma.','Comprare o affittare? L’affitto costa meno all’inizio e ti lascia la cassa per lavorare; comprare fa crescere il patrimonio.'],
+ n:['Costo al kg = costi totali / kg di olio','Patrimonio = cassa + terreni + macchine − debiti','Cassa sotto zero: interessi alti'],q:{d:'Cosa conviene guardare per capire se l’olio ti fa guadagnare?',o:['Il costo di produzione al kg','Quanti alberi hai','Il colore dell’olio'],a:0,s:'Se costo al kg > prezzo di vendita, stai perdendo su ogni kg.'}},
+murgia:{e:'⛰️',t:'Alta Murgia: acqua e vincoli',p:['Il Parco Nazionale dell’Alta Murgia è area Natura 2000: gli eco-schemi qui valgono il 20% in più.','In cambio ci sono vincoli: nuovi impianti, pozzi e costruzioni richiedono autorizzazioni.','È un territorio carsico con poca acqua: l’irrigazione è preziosa ma costosa, e molti oliveti sono in asciutto.'],
+ n:['Natura 2000: +20% sugli eco-schemi','Pozzi e impianti: servono autorizzazioni','Molti oliveti in asciutto'],q:{d:'Cosa dà in più l’area Natura 2000 nella PAC?',o:['+20% sugli eco-schemi','Il doppio dei titoli','Niente'],a:0,s:'Gli importi degli eco-schemi sono maggiorati del 20%.'}},
+rischi:{e:'🛡️',t:'Rischi: meteo, furti, assicurazioni',p:['Gelate, grandine e siccità possono cancellare mesi di lavoro: l’assicurazione agevolata costa poco rispetto al danno che copre.','In Puglia i furti di olive nei campi sono un problema serio: vigilanza, recinzioni e una raccolta veloce aiutano.','Un’azienda solida tiene sempre una riserva di cassa per l’anno storto.'],
+ n:['Assicurazione nel gioco: 60 €/ha','Tieni una riserva di cassa','Raccolta veloce = meno furti'],q:{d:'Perché tenere una riserva di cassa?',o:['Per pagare meno tasse','Per superare un anno storto senza fermarsi','Perché lo chiede la PAC'],a:1,s:'Un anno di gelata o di prezzi bassi capita: la riserva ti fa arrivare al successivo.'}}};
+
+/* ============ obiettivi ============ */
+const OBIETTIVI=[
+ ['primo','🫒','Primo raccolto',s=>s.anni.some(a=>a.kg>0)],['utile','💶','Primo anno in utile',s=>s.anni.some(a=>a.utile>0)],['mille','🛢️','1.000 kg di olio in un anno',s=>s.anni.some(a=>a.kg>=1000)],
+ ['bott','🍾','Primo olio in bottiglia',s=>s.anni.some(a=>a.litriBott>0)],['venti','🗺️','20 ettari',s=>ettari()>=20],['nodebt','🧾','Debiti estinti',s=>s.debitoAvuto&&debito()<1],
+ ['bio','🌿','Biologico certificato',s=>s.bio>=3],['dop','🏷️','Olio DOP',s=>s.dop],['frantoio','🏭','Frantoio aziendale',s=>s.macchine.frantoio],['xy','🛡️','Superata la Xylella',s=>s.xy>=2],
+ ['cinque','📅','5 anni di attività',s=>s.anni.length>=5],['milione','💎','Patrimonio di 1 milione',s=>patrimonio()>=1e6],['top','⭐️','Un anno da 5 stelle',s=>s.anni.some(a=>a.stelle>=5)],['prof','🎓','Imprenditore agricolo',s=>s.xp>=400]];
+
+/* ============ 2) MOTORE ============ */
+const KEY='uliveto1';let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const grp=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const it=(v,d=0)=>{const n=Number(v)||0,neg=n<0,a=Math.abs(n).toFixed(d).split('.');return(neg?'−':'')+grp(a[0])+(a[1]?','+a[1]:'')};
+const eur=v=>'€ '+it(Math.round(v)),keur=v=>Math.abs(v)>=1e6?'€ '+it(v/1e6,2)+' M':Math.abs(v)>=1e4?'€ '+it(v/1000,0)+'k':eur(v);
+const rnd=(a,b)=>a+Math.random()*(b-a),gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const uid=()=>Math.random().toString(36).slice(2,8);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
+const olivi=()=>S.parcelle.filter(p=>p.tipo!=='nudo'),ettari=()=>S.parcelle.reduce((a,p)=>a+p.ha,0),haOlivo=()=>olivi().reduce((a,p)=>a+p.ha,0);
+const debito=()=>S.mutui.reduce((a,m)=>a+m.residuo,0);
+const titoloAnno=()=>STAGIONI[S.st].n+' '+(ANNO0+S.anno-1);
+function valoreParcella(p){if(p.possesso!=='proprietà')return 0;const T=TIPI[p.tipo];let v=p.tipo==='tradizionale'&&p.irriguo?T.valoreIrr:T.valore;if(T.eta&&p.eta<T.eta.length-1)v=TIPI.nudo.valore+(v-TIPI.nudo.valore)*(.5+.5*T.eta[p.eta]);return p.ha*v*(p.tipo==='nudo'?1:.6+.4*p.salute/100)}
+const valoreMacchine=()=>MACCHINE.reduce((a,m)=>a+(S.macchine[m.id]?m.p*Math.pow(.9,S.anno-S.macchine[m.id]):0),0);
+const catF=c=>({Extravergine:1,Vergine:.75,Lampante:.5}[c]||1);
+const valoreStock=()=>S.stock.kg*S.prezzo*catF(S.stock.cat);
+const patrimonio=()=>S.cassa+S.parcelle.reduce((a,p)=>a+valoreParcella(p),0)+valoreMacchine()+valoreStock()-debito();
+const mech=()=>S.macchine.trattore?.7:1,trat=()=>S.macchine.trattore&&S.macchine.atomizzatore?.7:1;
+const xpLiv=()=>{let L=LIVELLI[0],N=null;for(let i=0;i<LIVELLI.length;i++){if(S.xp>=LIVELLI[i][0]){L=LIVELLI[i];N=LIVELLI[i+1]||null}}return{L,N}};
+function addXP(n,why){S.xp+=n;const before=S.livelloVisto||0,{L}=xpLiv(),idx=LIVELLI.indexOf(L);if(idx>before){S.livelloVisto=idx;setTimeout(()=>{confetti();toast(`${L[2]} Nuovo livello: ${L[1]}`)},600)}}
+function unlock(id){if(id&&LEZ[id]&&!S.lez[id]){S.lez[id]={};S.nuove=(S.nuove||0)+1}}
+function checkGoals(){const nw=OBIETTIVI.filter(g=>!S.goals[g[0]]&&g[3](S));nw.forEach(g=>{S.goals[g[0]]=ANNO0+S.anno-1;addXP(30)});if(nw.length)setTimeout(()=>{confetti(90);toast(`${nw[0][1]} Obiettivo: ${nw[0][2]}`)},900);return nw}
+
+/* nuova partita */
+function nuovaPartita(nome,eta,scen){
+ S={v:1,nome,eta,scen,anno:1,st:0,cassa:0,prezzo:PREZZO0,parcelle:[],macchine:{},mutui:[],stock:{kg:0,cat:'Extravergine'},dec:{},y:{},anni:[],hist:[],
+  giovani:{stato:'no'},marchio:{ok:false,domanda:0},bio:0,bioOn:false,dop:false,xy:0,xp:0,lez:{},goals:{},offerte:[],evVisti:[],debitoAvuto:false,bonusPot:1,started:true,ts:Date.now()};
+ const P=(o)=>Object.assign({id:uid(),var:'Coratina',eta:60,irriguo:false,salute:80,possesso:'proprietà',natura:true,carica:Math.random()<.5},o);
+ if(scen==='eredita'){S.cassa=40000;S.parcelle.push(P({nome:'Uliveto del nonno',tipo:'tradizionale',ha:8,salute:68}))}
+ else if(scen==='zero'){S.cassa=250000}
+ else{S.cassa=60000;S.parcelle.push(P({nome:'Contrada Murgia',tipo:'tradizionale',ha:10,salute:75}),P({nome:'Lama irrigua',tipo:'tradizionale',ha:5,irriguo:true,salute:78,carica:true}));S.mutui.push(nuovoMutuo(200000,.045,15,'Mutuo acquisto terreni'))}
+ unlock('coratina');unlock('bilancio');nuovoAnno();S.hist.push(snap());save()}
+function nuovoMutuo(cap,tasso,anni,n){const r=cap*tasso/(1-Math.pow(1+tasso,-anni));if(S)S.debitoAvuto=true;return{id:uid(),n,cap,tasso,anni,rata:r,residuo:cap}}
+function offerte(){const O=[],pick=a=>a[Math.random()*a.length|0];const tipi=[['tradizionale',false],['tradizionale',true],['intensivo',true],['nudo',false]];
+ for(let i=0;i<4;i++){const[t,irr]=i<3?pick(tipi):tipi[i%4],T=TIPI[t],ha=Math.round(rnd(2,10)),base=t==='tradizionale'&&irr?T.valoreIrr:T.valore;
+  O.push({id:uid(),tipo:t,irriguo:t==='intensivo'||irr,ha,prezzoHa:Math.round(base*rnd(.88,1.15)/100)*100,affitto:Math.round(T.affitto*rnd(.85,1.2)/10)*10,eta:t==='intensivo'?Math.round(rnd(7,15)):t==='tradizionale'?Math.round(rnd(40,90)):0,salute:Math.round(rnd(60,92)),natura:Math.random()<.6,var:t==='intensivo'?pick(['Coratina','Coratina','Leccino']):'Coratina',
+   nome:pick(['Contrada','Masseria','Lama','Jazzo','Tratturo','Murgetta','Pezza'])+' '+pick(['Sant’Elia','del Grillo','Petrosa','dei Mandorli','Lupara','Belvedere','della Corte','Cicerone','San Magno'])})}
+ return O}
+function nuovoAnno(){const r=Math.random();S.y={annata:r<.6?'normale':r<.85?'siccitosa':'piovosa',costi:{},ricavi:{},eventi:[]};S.y.moscaInt={normale:.25,siccitosa:.12,piovosa:.45}[S.y.annata];S.offerte=offerte();S.evVisti=[]}
+const spendi=(v,cat)=>{S.cassa-=v;S.y.costi[cat]=(S.y.costi[cat]||0)+v};
+const incassa=(v,cat)=>{S.cassa+=v;S.y.ricavi[cat]=(S.y.ricavi[cat]||0)+v};
+const snap=()=>({t:STAGIONI[S.st].n.slice(0,3)+' '+String(ANNO0+S.anno-1).slice(2),cassa:Math.round(S.cassa),patr:Math.round(patrimonio()),prezzo:+S.prezzo.toFixed(2)});
+
+/* decisioni della stagione: ogni decisione ha opzioni con costo e un perché (lezione) */
+function decisioni(){const D=[],ol=olivi(),ha=haOlivo(),haTrad=ol.filter(p=>p.tipo==='tradizionale').reduce((a,p)=>a+p.ha,0),haIrr=ol.filter(p=>p.irriguo).reduce((a,p)=>a+p.ha,0),g=S.y.gasolio||1;
+ const potCost=k=>Math.round(ol.reduce((a,p)=>a+p.ha*TIPI[p.tipo][k]*(TIPI[p.tipo].eta&&p.eta<3?.3:1),0)*S.bonusPot);
+ if(S.st===0){
+  if(ol.length)D.push({id:'potatura',e:'✂️',t:'Potatura',sub:it(ha,0)+' ha di olivi',txt:'Arieggia la chioma e prepara i rami che daranno olive. Si fa adesso, a fine inverno.',lez:'potatura',
+   o:[{v:'nessuna',l:'Salto quest’anno',s:'Risparmi, ma meno olive e piante più deboli',c:0},{v:'leggera',l:'Potatura leggera',s:'Il minimo per mantenere',c:potCost('potL')},{v:'completa',l:'Potatura completa',s:'Più produzione e meno alternanza',c:potCost('potC')}]});
+  if(ettari())D.push({id:'assic',e:'🛡️',t:'Assicurazione del raccolto',sub:'grandine e gelate',txt:'Una polizza agevolata copre buona parte dei danni da grandine e gelata.',lez:'rischi',
+   o:[{v:'no',l:'Non mi assicuro',s:'Risparmi, ma rischi tutto',c:0},{v:'si',l:'Assicuro il raccolto',s:'Copre il 70% dei danni da grandine e gelata',c:Math.round(ha*COSTI.assicurazioneHa)}]});
+  if(S.anno<=2&&S.giovani.stato==='no'&&S.eta<41)D.push({id:'giovani',e:'🧑‍🌾',t:'Premio giovani agricoltori',sub:'bando regionale',txt:`Hai ${S.eta} anni: puoi chiedere il premio di primo insediamento. Serve un consulente per il piano aziendale; la graduatoria esce in autunno.`,lez:'giovani',
+   o:[{v:'no',l:'Non ora',s:'',c:0},{v:'domanda',l:'Presento la domanda',s:'Premio indicativo di 50.000 € in due rate',c:COSTI.consulenteGiovani}]});
+ }
+ if(S.st===1&&ettari()){
+  if(ol.length)D.push({id:'concimazione',e:'🧪',t:'Concimazione',sub:S.macchine.trattore?'con il tuo trattore':'con un contoterzista',txt:'Nutrire le piante adesso vuol dire olive in autunno.',lez:'concimazione',
+   o:[{v:'nessuna',l:'Niente concime',s:'Meno olive, il suolo si impoverisce',c:0},{v:'minerale',l:'Concime minerale',s:'Efficace ed economico',c:Math.round(ha*COSTI.concimazione.minerale*mech()*g)},{v:'organica',l:'Concime organico',s:'Migliora il suolo, ammesso in bio',c:Math.round(ha*COSTI.concimazione.organica*mech()*g)}]});
+  const eco3=haTrad?` Per i ${it(haTrad)} ha tradizionali c’è anche l’eco-schema 3 (olivi paesaggistici), se poti.`:'';
+  D.push({id:'pac',e:'🇪🇺',t:'Domanda PAC',sub:'scadenza metà maggio',txt:'La domanda unica si presenta con il CAA. Scegli gli impegni da prendere sugli olivi.'+eco3,lez:'pac',
+   o:[{v:'no',l:'Non la presento',s:'Nessun contributo',c:0},{v:'base',l:'Solo titoli base',s:`circa ${eur(PAC.base*ettari())}/anno`,c:250},{v:'eco2',l:'Base + inerbimento',s:`+${PAC.eco2} €/ha, niente diserbo`,c:250},{v:'eco5',l:'Base + essenze per api',s:`+${PAC.eco5} €/ha, semina ${COSTI.seme} €/ha`,c:Math.round(250+ha*COSTI.seme)}]});
+  if(ol.length)D.push({id:'rame',e:'🍃',t:'Trattamento al rame',sub:'contro l’occhio di pavone',txt:'Il fungo delle foglie si diffonde con l’umidità primaverile. Il rame lo previene ed è ammesso in bio.',lez:'mosca',
+   o:[{v:'no',l:'Non tratto',s:'Rischio se la primavera è piovosa',c:0},{v:'si',l:'Tratto con il rame',s:'',c:Math.round(ha*COSTI.rame*trat()*g)}]});
+  if(S.xy>=1&&ol.length)D.push({id:'lavorazioni',e:'🦠',t:'Lavorazioni anti-Xylella',sub:'obbligatorie in area delimitata',txt:'Le lavorazioni superficiali del terreno eliminano le forme giovani della sputacchina, il vettore della Xylella.',lez:'xylella',
+   o:[{v:'salta',l:'Le salto',s:'Rischi sanzione e contagio',c:0},{v:'esegui',l:'Le eseguo',s:'',c:Math.round(ettari()*COSTI.lavorazioni*mech()*g)}]});
+ }
+ if(S.st===2&&ol.length){
+  const an={normale:'L’estate è nella norma.',siccitosa:'L’estate è secca e caldissima.',piovosa:'L’estate è fresca e umida.'}[S.y.annata];
+  if(haIrr)D.push({id:'irrigazione',e:'💧',t:'Irrigazione',sub:it(haIrr)+' ha irrigui',txt:an+' L’acqua adesso decide quanto si ingrossano le olive.',lez:'murgia',
+   o:[{v:'nessuna',l:'Non irrigo',s:'',c:0},{v:'soccorso',l:'Irrigazione di soccorso',s:'Solo nei momenti critici',c:Math.round(haIrr*COSTI.irrigazione.soccorso)},{v:'piena',l:'Irrigazione piena',s:'Massima produzione',c:Math.round(haIrr*COSTI.irrigazione.piena)}]});
+  D.push({id:'mosca',e:'🪰',t:'Difesa dalla mosca',sub:'le trappole dicono: '+(S.y.moscaInt>.4?'tante catture':S.y.moscaInt>.2?'catture nella media':'poche catture'),txt:(haIrr?'':an+' ')+'La Coratina è molto sensibile: le olive bucate peggiorano l’olio.',lez:'mosca',
+   o:[{v:'nessuna',l:'Nessuna difesa',s:'',c:0},{v:'caolino',l:'Caolino',s:'Barriera di argilla, ammessa in bio',c:Math.round(ha*COSTI.mosca.caolino*trat()*g)},{v:'trattamento',l:'Trattamento mirato',s:S.bioOn?'Fa perdere la conversione bio':'Più efficace',c:Math.round(ha*COSTI.mosca.trattamento*trat()*g)}]});
+ }
+ if(S.st===3&&ol.length){
+  D.push({id:'epoca',e:'📅',t:'Quando raccogliere',sub:'la scelta più importante dell’anno',txt:'Prima: meno olio ma più qualità. Dopo: più olio ma qualità più bassa e più rischi.',lez:'raccolta',
+   o:[{v:'precoce',l:'Precoce, a fine ottobre',s:'Resa ~15%, olio di alta qualità',c:0},{v:'ottimale',l:'A metà novembre',s:'Resa ~18%, il giusto equilibrio',c:0},{v:'tardiva',l:'Tardiva, a dicembre',s:'Resa ~20%, qualità più bassa',c:0}]});
+  const q=stimaQ(),R=COSTI.raccolta,m=S.y.manod||1,O=[{v:'manuale',l:'Operai con reti e bastoni',s:`${R.manuale*m} €/q`,c:Math.round(q*R.manuale*m)}];
+  if(S.macchine.abbacchiatori)O.push({v:'abbacchiatori',l:'Operai con i tuoi abbacchiatori',s:`${R.abbacchiatori*m} €/q`,c:Math.round(q*R.abbacchiatori*m)});
+  O.push({v:'contoterzi',l:'Scuotitore di un contoterzista',s:`${R.contoterzi} €/q`,c:Math.round(q*R.contoterzi)});
+  if(S.macchine.scuotitore)O.push({v:'scuotitore',l:'Il tuo scuotitore',s:`${R.scuotitore} €/q`,c:Math.round(q*R.scuotitore)});
+  D.push({id:'metodo',e:'🧺',t:'Come raccogliere',sub:`circa ${it(q)} quintali di olive`,txt:'La raccolta è la spesa più pesante dell’anno.'+(ol.some(p=>p.tipo==='superintensivo')?' Il superintensivo si raccoglie sempre con la vendemmiatrice.':''),lez:'raccolta',o:O});
+  const V=[{v:'olive',l:'Vendo le olive al frantoio',s:'Incasso subito, nessuna molitura',c:0},{v:'sfuso',l:'Molisco e vendo l’olio sfuso',s:`al prezzo di Bari, ${it(S.prezzo,2)} €/kg`,c:0},{v:'magazzino',l:'Molisco e tengo l’olio',s:'Lo vendo quando il prezzo sale',c:0}];
+  if(S.marchio.ok)V.push({v:'bottiglie',l:'Imbottiglio con il mio marchio',s:`fino a ${it(S.marchio.domanda)} L richiesti, il resto sfuso`,c:0});
+  D.push({id:'vendita',e:'🫙',t:'Cosa farne',sub:'olive, olio sfuso o bottiglie',txt:'Vendere olive è semplice; l’olio rende di più ma paghi la molitura; la bottiglia è il salto di qualità.',lez:S.marchio.ok?'qualita':'frantoio',o:V});
+ }
+ D.forEach(d=>unlock(d.lez));return D}
+function stimaQ(){return olivi().reduce((a,p)=>a+resaParcella(p,true)*p.ha,0)}
+/* quintali di olive per ettaro di un terreno, dati scelte ed eventi dell'anno */
+function resaParcella(p,stima){const T=TIPI[p.tipo],V=VAR[p.var],y=S.y,d=k=>(S.dec[k]??y[k]);
+ let base=p.irriguo?T.resaIrr:T.resa;if(p.tipo==='superintensivo')base*=V.super;
+ let f=(T.eta?T.eta[Math.min(p.eta,T.eta.length-1)]:1)*(p.salute/100);
+ const cura=(y.potatura==='completa'?1:0)+(y.concimazione&&y.concimazione!=='nessuna'?1:0)+(p.irriguo&&y.irrigazione&&y.irrigazione!=='nessuna'?1:0);
+ let alt=p.carica?T.alt[0]:T.alt[1];alt=1+(alt-1)*(1-cura*.2);f*=alt;
+ f*=({nessuna:.85,leggera:1,completa:1.05}[y.potatura||'leggera'])*({nessuna:.88,minerale:1,organica:.98}[y.concimazione||'minerale']);
+ const an=y.annata;if(p.irriguo)f*=({nessuna:{siccitosa:.7,normale:.9,piovosa:1},soccorso:{siccitosa:.92,normale:1,piovosa:1},piena:{siccitosa:1.05,normale:1.08,piovosa:1.02}}[y.irrigazione||'nessuna'][an]);
+ else f*=({siccitosa:.72,normale:1,piovosa:1.05}[an]);
+ f*=(y.grandine||1)*(y.gelo?1-(1-y.gelo)*(V.freddo<.95?1.4:.5):1);
+ if(!stima){f*=1-danniMosca(p)*.5;f*=y.furto||1}
+ return base*f}
+function danniMosca(p){const y=S.y;return Math.min(.9,y.moscaInt*VAR[p.var].mosca*(1-({nessuna:0,caolino:.6,trattamento:.75}[y.mosca||'nessuna']))*({precoce:.6,ottimale:1,tardiva:1.3}[y.epoca||'ottimale']))}
+
+/* eventi: capitano a caso durante le stagioni. run() applica l'effetto; scelte = l'evento chiede una decisione */
+const EVENTI=[
+ {id:'gelata',st:[0],w:7,e:'🥶',t:'Gelata di febbraio',x:'Tre notti sotto i −6 °C. Le varietà delicate soffrono, la Coratina regge meglio.',lez:'coratina',run(){S.y.gelo=.85;olivi().forEach(p=>p.salute=clamp(p.salute-(VAR[p.var].freddo<.95?8:3),30,100));if(S.y.assic==='si'){const r=Math.round(haOlivo()*250);incassa(r,'assicurazione');return`L’assicurazione ti rimborsa ${eur(r)}.`}}},
+ {id:'bando',st:[0,1],w:6,e:'🏛️',t:'Aiuti regionali per i costi',x:'Con i prezzi dell’olio in calo, la Regione stanzia fondi per alleggerire i costi di produzione degli olivicoltori.',lez:'mercato',cond:()=>haOlivo()>0,run(){const r=Math.round(haOlivo()*90);incassa(r,'aiuti');return`Ti spettano ${eur(r)}.`}},
+ {id:'corso',st:[0],w:6,e:'🎓',t:'Corso di potatura',x:'Un agronomo organizza un corso pratico di potatura per 300 €. Imparare a potare bene fa risparmiare per sempre.',lez:'potatura',cond:()=>S.bonusPot===1,scelte:[{l:'Partecipo (300 €)',run(){spendi(300,'formazione');S.bonusPot=.9;addXP(15);return'D’ora in poi la potatura ti costa il 10% in meno.'}},{l:'No, grazie'}]},
+ {id:'gasolio',st:[0,1],w:4,e:'⛽',t:'Caro gasolio',x:'Il gasolio agricolo aumenta: per il resto dell’anno lavorazioni e trattamenti costano il 10% in più.',lez:'bilancio',run(){S.y.gasolio=1.1}},
+ {id:'grandine',st:[1],w:7,e:'🌨️',t:'Grandinata in fioritura',x:'Venti minuti di grandine proprio durante la fioritura: perderai circa un quinto dei fiori.',lez:'rischi',cond:()=>haOlivo()>0,run(){S.y.grandine=.8;if(S.y.assic==='si'){const r=Math.round(haOlivo()*300);incassa(r,'assicurazione');return`L’assicurazione ti rimborsa ${eur(r)}.`}}},
+ {id:'pavone',st:[1],w:6,e:'🍂',t:'Occhio di pavone',x:'Macchie circolari sulle foglie: è il fungo che ama l’umidità primaverile.',lez:'mosca',cond:()=>haOlivo()>0,run(){if(S.y.rame==='si')return'Il rame ha protetto le tue piante: danni minimi.';olivi().forEach(p=>p.salute=clamp(p.salute-8,30,100));return'Senza rame le piante perdono foglie: salute −8.'}},
+ {id:'xyarea',st:[1,2],w:5,e:'🦠',t:'Xylella a pochi chilometri',x:'Un focolaio di Xylella è stato trovato vicino ai tuoi terreni: sei in zona cuscinetto. Da ora le lavorazioni primaverili del terreno sono obbligatorie.',lez:'xylella',cond:()=>S.xy===0&&haOlivo()>0,run(){S.xy=1}},
+ {id:'controllo',st:[2],w:4,e:'📋',t:'Controllo in campo',x:'Un ispettore verifica gli impegni presi con la domanda PAC.',lez:'pac',cond:()=>S.y.pac&&S.y.pac!=='no',run(){if(S.y.potatura==='nessuna'&&olivi().some(p=>p.tipo==='tradizionale')){S.y.eco3no=true;spendi(500,'sanzioni');return'Non hai potato: perdi l’eco-schema 3 e paghi 500 € di sanzione.'}return'Tutto in regola.'}},
+ {id:'moscaforte',st:[2],w:7,e:'🪰',t:'Annata da mosca',x:'Le trappole sono piene: quest’anno la mosca è ovunque. La difesa che hai scelto farà la differenza.',lez:'mosca',cond:()=>haOlivo()>0,run(){S.y.moscaInt+=.3}},
+ {id:'incendio',st:[2],w:2,e:'🚒',t:'Incendio nelle stoppie vicine',x:'Il fuoco partito da un campo vicino lambisce uno dei tuoi oliveti.',lez:'rischi',cond:()=>haOlivo()>0,run(){const p=olivi()[Math.random()*olivi().length|0];p.salute=clamp(p.salute-25,30,100);return`${p.nome}: salute −25.`}},
+ {id:'furto',st:[3],w:6,e:'🕵️',t:'Furto di olive',x:'Di notte qualcuno sta raccogliendo le olive nei tuoi campi. In Puglia i furti nelle campagne sono un problema serio.',lez:'rischi',cond:()=>haOlivo()>0,scelte:[{l:'Vigilanza notturna (1.500 €)',run(){spendi(1500,'vigilanza');S.y.furto=.98;return'Le olive restano dove sono.'}},{l:'Lascio stare',run(){S.y.furto=.88;return'Perdi circa il 12% delle olive.'}}]},
+ {id:'frantoiopieno',st:[3],w:6,e:'⏳',t:'Frantoio intasato',x:'Annata abbondante: le olive restano nei cassoni quattro giorni prima della molitura. L’olio ne risente.',lez:'frantoio',cond:()=>!S.macchine.frantoio&&haOlivo()>0,run(){S.y.attesa=-12}},
+ {id:'operai',st:[3],w:4,e:'👷',t:'Mancano operai',x:'La manodopera per la raccolta è scarsa: chi raccoglie a mano paga il 20% in più.',lez:'raccolta',cond:()=>haOlivo()>0,run(){S.y.manod=1.2}},
+ {id:'ristorante',st:[3,0],w:5,e:'🍽️',t:'Un ristorante vuole il tuo olio',x:'Un ristorante di Milano ha assaggiato il tuo olio e ne vuole 300 litri ogni anno.',lez:'qualita',cond:()=>S.marchio.ok,run(){S.marchio.domanda+=300}},
+ {id:'prezzosu',st:[0,1,2,3],w:4,e:'📈',t:'Il prezzo dell’olio sale',x:'Annata scarsa in Spagna: le quotazioni a Bari salgono.',lez:'mercato',run(){S.prezzo=clamp(S.prezzo*1.18,2.8,12)}},
+ {id:'prezzogiu',st:[0,1,2,3],w:4,e:'📉',t:'Il prezzo dell’olio scende',x:'Giacenze alte e olio estero a basso prezzo: le quotazioni scendono.',lez:'mercato',run(){S.prezzo=clamp(S.prezzo*.86,2.8,12)}}];
+function tiraEvento(){if(Math.random()>.55)return null;const L=EVENTI.filter(e=>e.st.includes(S.st)&&!S.evVisti.includes(e.id)&&(!e.cond||e.cond()));if(!L.length)return null;let r=Math.random()*L.reduce((a,e)=>a+e.w,0);for(const e of L){r-=e.w;if(r<=0)return e}return L[0]}
+
+/* avanzare di stagione: paga le scelte, eventi, e in autunno raccolto e chiusura dell'anno */
+let CODA=[],CODA_ATT=null,BLOCK=false;
+function avanza(){const D=decisioni();for(const d of D)if(S.dec[d.id]==null){toast('Prima scegli: '+d.t);return}
+ D.forEach(d=>{const o=d.o.find(x=>x.v===S.dec[d.id]);S.y[d.id]=o.v;if(o.c&&d.id!=='metodo')spendi(o.c,{potatura:'colture',concimazione:'colture',rame:'colture',mosca:'colture',irrigazione:'colture',lavorazioni:'colture',pac:'pratiche',assic:'assicurazione',giovani:'pratiche',metodo:'raccolta'}[d.id]||'altro')});
+ if(S.y.giovani==='domanda'){S.giovani={stato:'domanda',anno:S.anno};unlock('giovani')}
+ if(S.y.mosca==='trattamento'&&S.bioOn&&S.bio<3){S.bio=0;CODA.push({e:'🌿',t:'Conversione bio azzerata',x:'Il trattamento chimico non è ammesso in biologico: la conversione riparte da zero.',lez:'qualita'})}
+ S.dec={};const ev=tiraEvento();
+ if(S.st===2&&S.xy>=1){const p=S.y.lavorazioni==='esegui'?.04:.12;if(S.y.lavorazioni==='salta'&&Math.random()<.3){spendi(1500,'sanzioni');CODA.push({e:'⚖️',t:'Sanzione per le lavorazioni',x:'Non hai eseguito le lavorazioni obbligatorie in area delimitata: 1.500 € di sanzione.',lez:'xylella'})}
+  const cor=olivi().filter(q=>VAR[q.var].xy);if(cor.length&&Math.random()<p)xylella(cor[Math.random()*cor.length|0])}
+ if(ev){S.evVisti.push(ev.id);unlock(ev.lez);if(ev.scelte)CODA.unshift({ev});else{const r=ev.run&&ev.run();CODA.unshift({e:ev.e,t:ev.t,x:ev.x,r,lez:ev.lez})}}
+ S.prezzo=clamp(S.prezzo*(1+gauss()*.035),2.8,12);
+ if(S.st===3){CODA.push({raccolto:true});S.st=3}else{S.st++;S.hist.push(snap())}
+ save();render();prossimo()}
+function xylella(p){const ha=Math.min(p.ha,Math.max(1,Math.round(p.ha*.3)));p.ha-=ha;if(p.ha<=0)S.parcelle=S.parcelle.filter(x=>x!==p);
+ S.parcelle.push({id:uid(),nome:'Area estirpata ('+p.nome+')',tipo:'nudo',ha,var:'Coratina',eta:0,irriguo:p.irriguo,salute:100,possesso:p.possesso,natura:p.natura,carica:false});
+ const ind=ha*3000;incassa(ind,'indennizzi');S.xy=2;CODA.push({e:'🦠',t:'Xylella nei tuoi olivi',x:`Un campionamento ha trovato piante infette in ${p.nome}. Le piante nel raggio di 50 metri vanno estirpate: perdi ${it(ha)} ha di olivi. Ricevi un indennizzo di ${eur(ind)}. Puoi reimpiantare con varietà resistenti come Leccino o FS-17.`,lez:'xylella'})}
+function prossimo(){const c=CODA.shift();if(!c){closeSh();return}BLOCK=true;if(c.ev)CODA_ATT=c;if(c.raccolto){raccolto();return}if(c.anno){openSh(()=>shAnno(c.anno));return}openSh(()=>shEvento(c))}
+
+/* raccolto d'autunno */
+function raccolto(){const y=S.y,ol=olivi();let q=0,kg=0,qual=0,md=0;const parts=[];
+ ol.forEach(p=>{const qq=resaParcella(p)*p.ha,m=danniMosca(p),resa=({precoce:15,ottimale:18,tardiva:20}[y.epoca||'ottimale']+VAR[p.var].resa-m*3)/100;q+=qq;kg+=qq*100*resa;md+=m*qq;parts.push({n:p.nome,q:qq})});
+ md=q?md/q:0;qual=clamp(75+({precoce:15,ottimale:0,tardiva:-12}[y.epoca||'ottimale'])-md*60-(y.rame==='no'&&y.annata==='piovosa'?5:0)+(S.macchine.frantoio?5:0)+(y.attesa||0),0,100);
+ const cat=qual>=50?'Extravergine':qual>=30?'Vergine':'Lampante',resa=q?kg/q:0;
+ const qSuper=ol.filter(p=>p.tipo==='superintensivo').reduce((a,p)=>a+resaParcella(p)*p.ha,0),met=y.metodo||'manuale',rate=COSTI.raccolta[met]*(met==='manuale'||met==='abbacchiatori'?(y.manod||1):1);if(qSuper)spendi(qSuper*COSTI.raccolta.vendemmiatrice,'raccolta');if(q-qSuper>0)spendi((q-qSuper)*rate,'raccolta');
+ const R={q,kg,resa,qual,cat,parts,md,litriBott:0};const vend=y.vendita||'sfuso',mol=S.macchine.frantoio?COSTI.moliturapropria:COSTI.molitura;
+ if(q>0){if(vend==='olive'){const pq=Math.max(10,S.prezzo*resa*0.8*catF(cat)-8);incassa(q*pq,'olive');R.ricavo=q*pq;R.desc=`Olive vendute a ${it(pq,0)} €/q`}
+  else{spendi(q*mol,'molitura');if(vend==='magazzino'){const tot=S.stock.kg+kg;S.stock.cat=S.stock.kg&&catF(S.stock.cat)<catF(cat)?S.stock.cat:cat;S.stock.kg=tot;R.desc=`${it(kg)} kg in magazzino`;R.ricavo=0}
+   else{let resto=kg;if(vend==='bottiglie'&&cat==='Extravergine'){const L=Math.min(kg*1.09,S.marchio.domanda),pb=9+(S.bio>=3?2:0)+(S.dop?1.5:0)+(qual>85?1:0),cf=S.macchine.imbottigliatrice?COSTI.confezioneLinea:COSTI.confezione;incassa(L*pb,'bottiglie');spendi(L*cf,'confezionamento');R.litriBott=L;resto-=L/1.09;R.desc=`${it(L)} L in bottiglia a ${it(pb,2)} €/L`}
+    if(resto>0){const pr=S.prezzo*catF(cat)*(S.bio>=3?1.15:1);incassa(resto*pr,'sfuso');R.desc=(R.desc?R.desc+' · ':'')+`${it(resto)} kg sfusi a ${it(pr,2)} €/kg`}
+    if(vend==='bottiglie'&&cat!=='Extravergine')R.desc='L’olio non è extravergine: niente bottiglie, venduto sfuso. '+R.desc}}}
+ S.y.raccolto=R;S.pending=true;unlock('frantoio');unlock('alternanza');save();BLOCK=true;openSh(()=>shRaccolto(R))}
+/* chiusura dell'anno: PAC, costi fissi, rate, premio giovani, invecchiamento, nuovo prezzo */
+function chiudiAnno(){const y=S.y,ha=ettari(),ol=olivi(),haOl=haOlivo();
+ if(y.pac&&y.pac!=='no'){let p=PAC.base*ha;if(y.pac==='eco2')p+=PAC.eco2*haOl;if(y.pac==='eco5')p+=PAC.eco5*haOl;
+  if(!y.eco3no&&y.potatura&&y.potatura!=='nessuna')ol.filter(x=>x.tipo==='tradizionale').forEach(x=>p+=x.ha*PAC.eco3*(x.natura?PAC.natura:1));if(S.dop)p+=PAC.accoppiato*haOl;incassa(p,'pac')}
+ if(ha>0)spendi(COSTI.fissi,'fissi');const aff=S.parcelle.filter(p=>p.possesso==='affitto').reduce((a,p)=>a+p.ha*p.canone,0);if(aff)spendi(aff,'affitti');
+ const man=MACCHINE.reduce((a,m)=>a+(S.macchine[m.id]?m.p*.04:0),0);if(man)spendi(man,'manutenzione');
+ if(S.bioOn)spendi(COSTI.bio,'certificazioni');if(S.dop)spendi(COSTI.dop,'certificazioni');
+ if(S.macchine.frantoio)incassa(26000,'conto terzi'),spendi(18000,'personale frantoio');
+ S.mutui.forEach(m=>{const int=m.residuo*m.tasso,cap=Math.min(m.residuo,m.rata-int);spendi(int,'interessi');S.cassa-=cap;m.residuo-=cap});S.mutui=S.mutui.filter(m=>m.residuo>1);
+ if(S.cassa<0)spendi(-S.cassa*.1,'interessi');
+ const gv=S.giovani;let notaGiovani='';
+ if(gv.stato==='domanda'){if(Math.random()<.7){gv.stato='approvato';gv.annoOk=S.anno;incassa(30000,'premio giovani');notaGiovani='Domanda approvata: prima rata di 30.000 €.'}else{gv.stato='respinto';notaGiovani='Domanda non finanziata: sei rimasto fuori dalla graduatoria.'}}
+ else if(gv.stato==='approvato'&&S.anno-gv.annoOk>=3){if(ettari()>=5){gv.stato='saldato';incassa(20000,'premio giovani');notaGiovani='Saldo del premio giovani: 20.000 €.'}else{gv.stato='revocato';notaGiovani='Saldo del premio revocato: non hai rispettato il piano aziendale.'}}
+ if(S.bioOn&&S.bio<3)S.bio++;
+ // bilancio
+ const R=y.raccolto||{q:0,kg:0,qual:0,cat:'—',litriBott:0},ric=Object.values(y.ricavi).reduce((a,b)=>a+b,0),cos=Object.values(y.costi).reduce((a,b)=>a+b,0),utile=ric-cos;
+ const salute=ol.length?ol.reduce((a,p)=>a+p.salute*p.ha,0)/haOl:0,green=(y.pac==='eco2'||y.pac==='eco5'?1:0)+(y.concimazione==='organica'?1:0)+(S.bioOn?1:0);
+ let st=1;if(utile>0)st++;if(haOl&&utile/Math.max(1,ha)>400)st++;if(R.qual>=70)st++;if(salute>=80)st++;if(green>=2)st=Math.min(5,st+.5);st=clamp(Math.round(st),1,5);
+ const A={anno:ANNO0+S.anno-1,ric:{...y.ricavi},cos:{...y.costi},utile,kg:R.kg,q:R.q,qual:R.qual,cat:R.cat,resa:R.resa,litriBott:R.litriBott,stelle:st,salute,prezzo:S.prezzo,ha,eventi:y.eventi,consigli:[],notaGiovani,cassa:S.cassa,patr:0};
+ A.consigli=consigli(A,y);
+ // invecchiamento e nuova annata
+ S.parcelle.forEach(p=>{if(p.tipo==='nudo')return;p.eta++;p.carica=!p.carica;let d=0;d+=({nessuna:-6,leggera:0,completa:3}[y.potatura]||0)+({nessuna:-3,minerale:0,organica:2}[y.concimazione]||0)-(danniMosca(p)>.3?3:0);p.salute=clamp(p.salute+d+1,30,100)});
+ if(S.marchio.ok)S.marchio.domanda=Math.round(S.marchio.domanda*(R.qual>80?1.25:R.qual>60?1.1:.9));
+ S.prezzo=clamp(S.prezzo+.3*(PREZZO_MEDIO-S.prezzo)+gauss()*.9,2.8,12);
+ A.patr=patrimonio();S.pending=false;S.anni.push(A);addXP(20+st*10);S.anno++;S.st=0;nuovoAnno();S.hist.push(snap());checkGoals();save();
+ if(patrimonio()<0&&S.cassa<0){S.fallito=true}
+ return A}
+function consigli(A,y){const C=[],costo=A.kg?Object.values(A.cos).reduce((a,b)=>a+b,0)/A.kg:0;
+ if(A.kg&&costo>S.prezzo)C.push(`Ogni kg di olio ti è costato ${it(costo,2)} € e il mercato lo paga ${it(S.prezzo,2)} €: riduci i costi o vendi in bottiglia.`);
+ if(y.potatura==='nessuna')C.push('Hai saltato la potatura: il risparmio di oggi lo paghi con meno olive e piante più deboli.');
+ if((y.mosca||'nessuna')==='nessuna'&&A.q&&y.moscaInt>.3)C.push('La mosca ha colpito forte e non ti sei difeso: con il caolino avresti salvato olive e qualità.');
+ if(A.cat!=='Extravergine'&&A.q)C.push(`Il tuo olio è “${A.cat}”: vale molto meno. Raccogli prima e difenditi dalla mosca.`);
+ if((A.cos.raccolta||0)>(A.ric.sfuso||0)*.35&&!S.macchine.scuotitore&&A.q>300)C.push('La raccolta pesa tanto sul bilancio: valuta uno scuotitore o il contoterzista.');
+ if(!S.marchio.ok&&A.kg>800)C.push('Produci abbastanza olio per provare con un tuo marchio: in bottiglia vale il doppio dell’ingrosso.');
+ if(S.cassa<15000)C.push('La cassa è bassa: tieni una riserva per l’anno storto.');
+ if(!C.length)C.push('Annata gestita bene. Continua così e pensa a come crescere.');return C.slice(0,3)}
+
+/* ============ grafici ============ */
+const CH={};
+function chart(id,cfg){const el=document.getElementById(id);if(!el)return;cfg.hover=null;CH[id]=cfg;drawC(id);if(el._b)return;el._b=1;
+ const mv=e=>{const c=CH[id];if(!c||!c.n)return;const r=el.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;let i=c.bar?Math.floor(f*c.n):Math.round(f*(c.n-1));i=clamp(i,0,c.n-1);if(i!==c.hover){c.hover=i;requestAnimationFrame(()=>drawC(id))}};
+ const end=()=>{const c=CH[id];if(c&&c.hover!=null){c.hover=null;drawC(id)}};
+ el.addEventListener('pointerdown',mv);el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)mv(e)});el.addEventListener('pointerleave',end);el.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(end,1500)})}
+function drawC(id){const c=CH[id],el=document.getElementById(id);if(!c||!el)return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;c.n=c.vals.length;const top=14,bot=H-20,h=c.hover,v=c.vals;let s='';
+ if(c.bar){const mx=Math.max(...v,1)*1.12,mn=Math.min(0,...v)*1.12,sl=W/c.n,bw=Math.min(28,sl*.62),y=t=>bot-(bot-top)*(t-mn)/(mx-mn);
+  if(mn<0)s+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--sep)"/>`;
+  v.forEach((t,i)=>{const x=i*sl+(sl-bw)/2,y0=y(0),yy=y(t);s+=`<rect x="${x.toFixed(1)}" y="${Math.min(y0,yy).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2,Math.abs(yy-y0)).toFixed(1)}" rx="4" fill="${t<0?'var(--red)':c.color}" opacity="${h==null||h===i?1:.35}"/>`});
+  c.labels.forEach((l,i)=>{if(c.n<=8||i%Math.ceil(c.n/6)===0)s+=`<text x="${(i*sl+sl/2).toFixed(1)}" y="${H-4}" text-anchor="middle" font-size="10" fill="var(--mut)">${esc(l)}</text>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.label)}">${s}</svg>${h!=null?`<div class="tip" style="left:${clamp(h*sl+sl/2-75,0,W-150)}px">${c.tip(h)}</div>`:''}`;return}
+ let mx=Math.max(...v),mn=Math.min(...v);if(mx===mn){mx+=1;mn-=1}const pad=(mx-mn)*.15;mx+=pad;mn-=pad;
+ const y=t=>top+(bot-top)*(mx-t)/(mx-mn),x=i=>c.n<2?W/2:i*W/(c.n-1),pts=v.map((t,i)=>x(i).toFixed(1)+','+y(t).toFixed(1)).join(' ');
+ s=`<defs><linearGradient id="g${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c.color}" stop-opacity=".22"/><stop offset="1" stop-color="${c.color}" stop-opacity="0"/></linearGradient></defs>`;
+ if(mn<0&&mx>0)s+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--sep)" stroke-dasharray="3 3"/>`;
+ if(c.n>1)s+=`<polygon points="${x(0)},${bot} ${pts} ${x(c.n-1)},${bot}" fill="url(#g${id})"/><polyline points="${pts}" fill="none" stroke="${c.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+ if(h!=null)s+=`<line x1="${x(h)}" x2="${x(h)}" y1="${top}" y2="${bot}" stroke="var(--mut)"/><circle cx="${x(h)}" cy="${y(v[h])}" r="5" fill="${c.color}" stroke="var(--card)" stroke-width="2"/>`;
+ s+=`<text x="0" y="${H-4}" font-size="11" fill="var(--mut)">${esc(c.labels[0])}</text>${c.n>1?`<text x="${W}" y="${H-4}" text-anchor="end" font-size="11" fill="var(--mut)">${esc(c.labels[c.n-1])}</text>`:''}`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.label)}">${s}</svg>${h!=null?`<div class="tip" style="left:${clamp(x(h)-75,0,W-150)}px">${c.tip(h)}</div>`:''}`}
+new ResizeObserver(()=>Object.keys(CH).forEach(drawC)).observe(document.body);
+function confetti(n=140){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas'),W=innerWidth,H=innerHeight,r=devicePixelRatio||1;c.width=W*r;c.height=H*r;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';document.body.appendChild(c);
+ const x=c.getContext('2d');x.scale(r,r);const cols=['#8cc152','#4d7a1f','#ffd60a','#b8860b','#34c759','#ff9500'],P=Array.from({length:n},()=>({x:W/2+(Math.random()-.5)*W*.5,y:H*.3,vx:(Math.random()-.5)*13,vy:-Math.random()*13-5,s:Math.random()*7+5,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.35}));
+ const t0=performance.now();let l=t0;(function f(t){const dt=Math.min(32,t-l)/16;l=t;x.clearRect(0,0,W,H);x.globalAlpha=Math.max(0,1-(t-t0-1800)/800);P.forEach(p=>{p.vy+=.32*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.s/2,p.s/3.2,0,0,Math.PI*2);x.fill();x.restore()});if(t-t0<2600)requestAnimationFrame(f);else c.remove()})(t0)}
+function countUp(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('[data-cu]').forEach(el=>{const to=+el.dataset.cu,pre=el.dataset.pre||'',t0=performance.now();if(!to)return;(function f(t){const k=Math.min(1,(t-t0)/800),e=1-Math.pow(1-k,3);el.textContent=pre+it(to*e);if(k<1)requestAnimationFrame(f)})(t0)})}
+
+/* ============ 3) INTERFACCIA ============ */
+const logo=`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="66" rx="30" ry="40" transform="rotate(-25 60 66)" fill="var(--acc)"/><ellipse cx="52" cy="54" rx="9" ry="14" transform="rotate(-25 52 54)" fill="#fff" opacity=".22"/><path d="M78 28c10-14 26-16 32-14-4 12-16 22-32 14z" fill="var(--oil)"/><path d="M72 34c3-4 5-6 8-8" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/></svg>`;
+let sheetFn=null,LASTV='',ONB={scen:'zero'};
+function vBenvenuto(){return`<section class="welcome">${logo}<h1 style="margin:0">Uliveto</h1><p class="mut">Diventa imprenditore olivicolo in Alta Murgia. Ogni stagione una scelta, ogni scelta con il suo perché.</p></section>
+ <h2>La tua azienda</h2><div class="list"><div class="f"><label for="nome">Nome</label><input id="nome" value="${esc(ONB.nome||'')}" placeholder="Azienda agricola…" maxlength="28"></div><div class="f"><label for="eta">La tua età</label><input id="eta" type="number" inputmode="numeric" value="${esc(ONB.eta||30)}" min="18" max="80"></div></div>
+ <p class="hint">Sotto i 41 anni puoi chiedere il premio per i giovani agricoltori.</p>
+ <h2>Come inizi</h2><div class="scen">${SCENARI.map(s=>`<button class="opt" data-act="scen" data-v="${s.id}" aria-pressed="${ONB.scen===s.id}"><span class="em" style="background:none;font-size:26px">${s.e}</span><span class="t"><b>${s.t}</b><small>${s.d}</small></span><span class="tag">${s.diff}</span></button>`).join('')}</div>
+ <button class="btn" data-act="start">Inizia</button><button class="btn gray" data-act="imp">Carica una partita salvata</button>
+ <p class="hint" style="text-align:center">Numeri indicativi basati su dati 2025-2026: è un gioco per imparare, non un piano aziendale.</p>`}
+function kpiBar(){const ps=S.hist.length>1?S.hist[S.hist.length-2].prezzo:S.prezzo,dp=S.prezzo-ps;
+ return`<section class="kpi"><button data-act="gobil"><small>Cassa</small><b class="${S.cassa<0?'down':''}"${S.cassa>0?` data-cu="${Math.round(S.cassa)}" data-pre="€ "`:''}>${eur(S.cassa)}</b><span class="u">${debito()?'debiti '+keur(debito()):'nessun debito'}</span></button>
+ <button data-act="gobil"><small>Patrimonio</small><b>${keur(patrimonio())}</b><span class="u">${it(ettari())} ettari</span></button>
+ <button data-act="lez" data-id="mercato"><small>Olio a Bari</small><b>${it(S.prezzo,2)} €</b><span class="u ${dp>0.005?'up':dp<-0.005?'down':''}">${dp>0.005?'▲':dp<-0.005?'▼':'='} ${it(Math.abs(dp),2)} €/kg</span></button></section>`}
+function pRow(p){const T=TIPI[p.tipo],c=p.salute>=75?'var(--green)':p.salute>=55?'var(--orange)':'var(--red)';
+ return`<button class="row" data-act="parc" data-id="${p.id}"><span class="em">${p.tipo==='nudo'?'🟫':p.tipo==='tradizionale'?'🌳':'🌿'}</span><span class="t"><b style="font-weight:600">${esc(p.nome)}</b><small>${it(p.ha)} ha · ${T.n}${p.tipo!=='nudo'?' · '+p.var:''}${p.irriguo?' · 💧':''}${p.possesso==='affitto'?' · in affitto':''}</small>${p.tipo!=='nudo'?`<span class="hb" style="--c:${c}"><i style="width:${p.salute}%"></i></span>`:''}</span><span class="v">${p.tipo==='nudo'?'<span class="tag">da impiantare</span>':T.eta&&p.eta<T.eta.length-1?`<span class="tag">giovane · ${p.eta} anni</span>`:`<span class="tag">${p.carica?'carica':'scarica'}</span>`}</span></button>`}
+function vAzienda(){if(!S||!S.started)return vBenvenuto();if(S.fallito)return`<section class="welcome"><div style="font-size:64px">📉</div><h1 style="margin:0">Azienda chiusa</h1><p class="mut">Debiti più alti di tutto quello che possiedi: l’azienda non regge. Rileggi il Manuale e riprova: ogni agricoltore ha imparato così.</p><button class="btn" data-act="restart">Nuova partita</button></section>`;
+ const D=decisioni(),fatte=D.filter(d=>S.dec[d.id]!=null).length,s=STAGIONI[S.st],nx=STAGIONI[(S.st+1)%4];
+ return`<h1><small>Anno ${S.anno} · ${esc(S.nome)}</small>${s.e} ${titoloAnno()}</h1><div class="seasons">${STAGIONI.map((x,i)=>`<span class="${i<S.st?'on':i===S.st?'now':''}"></span>`).join('')}</div>
+ ${kpiBar()}
+ ${S.xy===1?`<div class="banner"><span style="font-size:24px">🦠</span><p>Sei in zona cuscinetto Xylella: in primavera le lavorazioni del terreno sono obbligatorie.</p></div>`:''}
+ ${!S.parcelle.length?`<div class="card" style="margin-top:12px;text-align:center"><div style="font-size:44px">🗺️</div><h3 style="margin:6px 0">Ti servono dei terreni</h3><p class="mut" style="font-size:15px">Compra o prendi in affitto un oliveto al Mercato. Puoi anche far passare la stagione e aspettare offerte migliori.</p><button class="btn" data-act="gomerc">Vai al Mercato</button></div>`:''}
+ ${D.length?`<h2>Da decidere<small>${fatte}/${D.length}</small></h2>${D.map(decCard).join('')}`:`<h2>${s.n}</h2><div class="card"><p class="mut" style="font-size:15px">${S.parcelle.length?'Niente da decidere in questa stagione.':'Nessun lavoro in campo per ora.'}</p></div>`}
+ <button class="btn" data-act="avanza" ${fatte<D.length?'disabled':''}>${S.st===3?'🫒 Raccogli e chiudi l’anno':`${nx.e} Vai a ${nx.n.toLowerCase()}`}</button>
+ ${S.parcelle.length?`<h2>I tuoi terreni<small>${it(ettari())} ha</small></h2><div class="list">${S.parcelle.map(pRow).join('')}</div>`:''}
+ ${S.stock.kg>0?`<h2>Magazzino</h2><div class="list"><button class="row chev" data-act="gomerc"><span class="em">🫙</span><span class="t">${it(S.stock.kg)} kg di olio ${S.stock.cat.toLowerCase()}<small>vale oggi ${eur(valoreStock())}</small></span></button></div>`:''}`}
+function decCard(d){const sel=S.dec[d.id];return`<section class="card dec${sel!=null?' done':''}"><div class="dh"><span class="em">${d.e}</span><span class="t"><b>${d.t}</b><small>${d.sub}</small></span>${sel!=null?'<span class="ok">✓</span>':''}</div><p class="dt">${d.txt}</p>
+ <div class="opts">${d.o.map(o=>`<button class="opt" data-act="pick" data-d="${d.id}" data-v="${o.v}" aria-pressed="${sel===o.v}"${o.c>S.cassa&&o.c>0&&sel!==o.v?' title="Cassa insufficiente"':''}><span class="ck">${sel===o.v?'✓':''}</span><span class="t">${o.l}${o.s?`<small>${o.s}</small>`:''}</span><em>${o.c?eur(o.c):'—'}</em></button>`).join('')}</div>
+ <button class="lnk" data-act="lez" data-id="${d.lez}" style="margin-top:6px">📘 Perché conta</button></section>`}
+function vMercato(){if(!S||!S.started)return vBenvenuto();const nudi=S.parcelle.filter(p=>p.tipo==='nudo');
+ return`<h1><small>${titoloAnno()} · cassa ${eur(S.cassa)}</small>Mercato</h1>
+ ${S.stock.kg>0?`<h2>Il tuo olio</h2><div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>${it(S.stock.kg)} kg · ${S.stock.cat}</span><b>${eur(valoreStock())}</b></div><p class="mut" style="font-size:13px;margin-top:4px">Prezzo di oggi a Bari: ${it(S.prezzo,2)} €/kg</p><button class="btn" data-act="vendistock">Vendi tutto adesso</button></div>`:''}
+ <h2>Terreni in vendita<small>cambiano ogni anno</small></h2>${S.offerte.length?S.offerte.map(o=>{const T=TIPI[o.tipo];return`<section class="card" style="margin-bottom:10px"><div class="dh"><span class="em">${o.tipo==='nudo'?'🟫':o.tipo==='tradizionale'?'🌳':'🌿'}</span><span class="t"><b>${esc(o.nome)}</b><small>${it(o.ha)} ha · ${T.n}${o.tipo!=='nudo'?' · '+o.var+' · '+o.eta+' anni':''}${o.irriguo?' · irriguo 💧':' · in asciutto'}${o.natura?' · Natura 2000':''}</small></span></div>
+  ${o.tipo!=='nudo'?`<span class="hb" style="--c:${o.salute>=75?'var(--green)':'var(--orange)'};margin:8px 0 2px;display:block"><i style="width:${o.salute}%"></i></span><small class="mut">salute ${o.salute}%</small>`:'<p class="mut" style="font-size:13px;margin-top:6px">Terreno nudo: dopo l’acquisto puoi impiantare un oliveto nuovo.</p>'}
+  <div class="two" style="margin-top:10px"><button class="btn sm" style="width:100%" data-act="compra" data-id="${o.id}" ${o.ha*o.prezzoHa*(1+COSTI.notaio)>S.cassa?'disabled':''}>Compra ${keur(o.ha*o.prezzoHa)}</button><button class="btn sm sec" style="width:100%;background:var(--fill)" data-act="affitta" data-id="${o.id}">Affitta ${eur(o.ha*o.affitto)}/anno</button></div></section>`}).join(''):'<div class="card"><p class="mut">Nessuna offerta: torneranno il prossimo anno.</p></div>'}
+ <p class="hint">Comprando paghi anche circa il 4% di imposte e notaio. L’affitto si paga a fine anno.</p>
+ ${nudi.length?`<h2>Da impiantare</h2><div class="list">${nudi.map(p=>`<button class="row chev" data-act="impianta" data-id="${p.id}"><span class="em">🌱</span><span class="t">${esc(p.nome)}<small>${it(p.ha)} ha · scegli sistema e varietà</small></span></button>`).join('')}</div>`:''}
+ <h2>Macchine</h2><div class="list">${MACCHINE.map(m=>{const has=S.macchine[m.id],ok=!m.req||S.macchine[m.req];return`<div class="row"><span class="em">${m.e}</span><span class="t">${m.n}<small>${m.d}${!ok?' · serve il trattore':''}</small></span><span class="v">${has?'<span class="ok">✓ tua</span>':`<button class="btn sm" data-act="macchina" data-id="${m.id}" ${!ok||m.p>S.cassa?'disabled':''}>${keur(m.p)}</button>`}</span></div>`}).join('')}</div>
+ <h2>Finanziamenti</h2><div class="list">${S.mutui.map(m=>`<div class="row"><span class="em">🏦</span><span class="t">${esc(m.n)}<small>${it(m.tasso*100,1)}% · rata ${eur(m.rata)}/anno</small></span><span class="v"><b>${keur(m.residuo)}</b></span></div>`).join('')}
+  <button class="row chev" data-act="mutuo"><span class="em">➕</span><span class="t" style="color:var(--acc)">Chiedi un mutuo</span></button></div>
+ <h2>Qualità e vendita</h2><div class="list">
+  <div class="row"><span class="em">🏷️</span><span class="t">Il tuo marchio<small>${S.marchio.ok?`clienti per ${it(S.marchio.domanda)} L l’anno`:'etichetta, bottiglie, primi clienti'}</small></span><span class="v">${S.marchio.ok?`<button class="btn sm sec" style="background:var(--fill)" data-act="marketing" ${S.cassa<2000?'disabled':''}>Promuovi 2.000 €</button>`:`<button class="btn sm" data-act="marchio" ${S.cassa<3000?'disabled':''}>3.000 €</button>`}</span></div>
+  <div class="row"><span class="em">🌿</span><span class="t">Biologico<small>${S.bio>=3?'certificato':S.bioOn?`conversione: anno ${S.bio} di 3`:'3 anni di conversione, 600 €/anno'}</small></span><span class="v">${S.bioOn?'<span class="ok">✓</span>':'<button class="btn sm" data-act="bio">Avvia</button>'}</span></div>
+  <div class="row"><span class="em">📜</span><span class="t">DOP Terra di Bari<small>${S.dop?'aderisci al disciplinare':'olio più pregiato, 500 €/anno'}</small></span><span class="v">${S.dop?'<span class="ok">✓</span>':`<button class="btn sm" data-act="dop" ${!olivi().length?'disabled':''}>Aderisci</button>`}</span></div></div>`}
+function vBilancio(){if(!S||!S.started)return vBenvenuto();const A=S.anni;
+ return`<h1><small>${esc(S.nome)}</small>Bilancio</h1>
+ <section class="kpi"><div><small>Patrimonio</small><b>${keur(patrimonio())}</b></div><div><small>Utile totale</small><b class="${A.reduce((a,x)=>a+x.utile,0)<0?'down':''}">${keur(A.reduce((a,x)=>a+x.utile,0))}</b></div><div><small>Olio prodotto</small><b>${it(A.reduce((a,x)=>a+x.kg,0))}</b><span class="u">kg in ${A.length} ${A.length===1?'anno':'anni'}</span></div></section>
+ <h2>Patrimonio e cassa</h2><div class="card"><div class="seg" style="margin-bottom:4px">${[['patr','Patrimonio'],['cassa','Cassa'],['prezzo','Prezzo olio']].map(([k,l])=>`<button data-act="gser" data-v="${k}" aria-pressed="${(S.ui||'patr')===k}">${l}</button>`).join('')}</div><div class="fig" id="chP"></div></div>
+ ${A.length?`<h2>Utile per anno</h2><div class="card"><div class="fig" id="chU"></div></div>
+ <h2>Gli anni</h2><div class="list">${[...A].reverse().map((a,i)=>`<button class="row chev" data-act="anno" data-i="${A.length-1-i}"><span class="em">${a.stelle>=4?'🏆':a.utile>0?'🫒':'🍂'}</span><span class="t">${a.anno}<small>${it(a.kg)} kg di olio · ${a.cat}</small></span><span class="v"><b class="${a.utile<0?'down':'up'}">${a.utile<0?'':'+'}${keur(a.utile)}</b><br><small>${'★'.repeat(a.stelle)}</small></span></button>`).join('')}</div>`:'<p class="hint">Il primo bilancio arriva dopo il raccolto d’autunno.</p>'}
+ <h2>Partita</h2><div class="list"><button class="row chev" data-act="export"><span class="t">Salva su file<small>per spostarla o tenerla da parte</small></span></button><button class="row chev" data-act="imp"><span class="t">Carica da file</span></button><button class="row chev" data-act="restart"><span class="t" style="color:var(--red)">Nuova partita</span></button></div><p class="hint">Uliveto ${VER} · la partita è salvata su questo dispositivo.</p>`}
+function vManuale(){if(!S||!S.started)return vBenvenuto();const{L,N}=xpLiv(),ids=Object.keys(LEZ),open=ids.filter(i=>S.lez[i]).length;
+ return`<h1><small>impara il mestiere</small>Manuale</h1>
+ <section class="card lvl"><span class="ic">${L[2]}</span><span style="flex:1"><b style="font-size:20px">${L[1]}</b><br><small class="mut">${it(S.xp)} punti esperienza${N?` · prossimo: ${N[1]} a ${N[0]}`:''}</small><div class="pb"><i style="width:${N?clamp((S.xp-L[0])/(N[0]-L[0])*100,0,100):100}%"></i></div></span></section>
+ <p class="hint">Guadagni esperienza leggendo le lezioni, rispondendo alle domande e chiudendo bene ogni anno.</p>
+ <h2>Lezioni<small>${open}/${ids.length}</small></h2><div class="list">${ids.map(i=>{const l=LEZ[i],u=S.lez[i];return u?`<button class="row chev" data-act="lez" data-id="${i}"><span class="em">${l.e}</span><span class="t">${l.t}<small>${u.q?'✓ domanda superata':u.r?'letta':'<b style="color:var(--acc)">nuova</b>'}</small></span></button>`:`<div class="row"><span class="em" style="filter:grayscale(1);opacity:.4">${l.e}</span><span class="t mut">🔒 ${l.t}<small>si sblocca giocando</small></span></div>`}).join('')}</div>
+ <h2>Obiettivi<small>${Object.keys(S.goals).length}/${OBIETTIVI.length}</small></h2><section class="card"><div class="goals">${OBIETTIVI.map(g=>`<button class="goal${S.goals[g[0]]?' on':''}" data-act="goal" data-id="${g[0]}"><i>${g[1]}</i><small>${g[2]}</small></button>`).join('')}</div></section>`}
+const V={azienda:vAzienda,mercato:vMercato,bilancio:vBilancio,manuale:vManuale};
+function render(){const h=location.hash.slice(1),k=V[h]?h:'azienda',v=$('#view');document.querySelectorAll('#tabs a').forEach(a=>{a.classList.toggle('on',a.getAttribute('href')==='#'+k);const nb=a.querySelector('.nb');if(nb)nb.remove()});
+ if(S&&S.started&&S.nuove){const a=$('#tabs a[href="#manuale"]');a.insertAdjacentHTML('beforeend',`<span class="nb">${S.nuove}</span>`)}
+ Object.keys(CH).forEach(x=>delete CH[x]);v.innerHTML=V[k]();
+ if(k!==LASTV){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');LASTV=k;countUp(v)}else v.classList.remove('enter');
+ if(k==='bilancio'&&S&&S.started)charts();if(sheetFn)$('#sc').innerHTML=sheetFn()}
+function charts(){const H=S.hist,k=S.ui||'patr',col={patr:'var(--acc)',cassa:'var(--blue)',prezzo:'var(--oil)'}[k];
+ if(H.length)chart('chP',{vals:H.map(h=>h[k]),labels:H.map(h=>h.t),color:col,label:'Andamento',tip:i=>`${H[i].t}<br><b>${k==='prezzo'?it(H[i].prezzo,2)+' €/kg':eur(H[i][k])}</b>`});
+ if(S.anni.length)chart('chU',{bar:1,vals:S.anni.map(a=>Math.round(a.utile)),labels:S.anni.map(a=>String(a.anno)),color:'var(--acc)',label:'Utile per anno',tip:i=>`${S.anni[i].anno}<br><b>${eur(S.anni[i].utile)}</b>`})}
+
+/* ============ fogli ============ */
+function openSh(fn){sheetFn=fn;$('#sc').innerHTML=fn();$('#sheet').hidden=false;$('#sc').scrollTop=0}
+function closeSh(){BLOCK=false;sheetFn=null;$('#sheet').hidden=true;render()}
+const navF=(t,lab='Fine',act='close')=>`<div class="navb"><span></span><b>${t}</b><button data-act="${act}">${lab}</button></div>`,navC=(t,act,lab)=>`<div class="navb"><button data-act="close">Annulla</button><b>${t}</b><button data-act="${act}">${lab}</button></div>`;
+function shLez(id){const l=LEZ[id],u=S.lez[id]||{};return navF('Manuale')+`<div class="ev"><div class="e">${l.e}</div><h3>${l.t}</h3></div><div class="card txt">${l.p.map(x=>`<p>${x}</p>`).join('')}</div>
+ <h2>Numeri chiave</h2><div class="card nums">${l.n.map(x=>`<div>${x}</div>`).join('')}</div>
+ <h2>Mettiti alla prova</h2><div class="card"><p style="font-weight:600;margin-bottom:10px">${l.q.d}</p><div class="opts">${l.q.o.map((o,i)=>`<button class="opt" data-act="quiz" data-id="${id}" data-v="${i}" ${u.qa!=null?'disabled':''} style="${u.qa!=null&&i===l.q.a?'background:var(--green);color:#fff;opacity:1':u.qa===i?'background:var(--red);color:#fff;opacity:1':''}"><span class="t">${o}</span></button>`).join('')}</div>${u.qa!=null?`<p class="txt" style="margin-top:10px">${u.qa===l.q.a?'✅ ':'❌ '}${l.q.s}</p>`:''}</div>`}
+function shEvento(c){if(c.ev){const e=c.ev;return`<div class="navb"><span></span><b>${STAGIONI[S.st].n}</b><span></span></div><div class="ev"><div class="e">${e.e}</div><h3>${e.t}</h3></div><div class="card txt"><p>${e.x}</p></div><div class="opts" style="margin-top:12px">${e.scelte.map((s,i)=>`<button class="opt" data-act="evsc" data-i="${i}" style="background:var(--card)"><span class="t"><b>${s.l}</b></span></button>`).join('')}</div><button class="lnk" data-act="lez" data-id="${e.lez}" style="margin-top:8px">📘 Cosa insegna</button>`}
+ return navF(STAGIONI[S.st].n,'Continua','next')+`<div class="ev"><div class="e">${c.e}</div><h3>${c.t}</h3></div><div class="card txt"><p>${c.x}</p>${c.r?`<p><b>${c.r}</b></p>`:''}</div>${c.lez?`<button class="btn sec" data-act="lez" data-id="${c.lez}">📘 Cosa insegna</button>`:''}<button class="btn" data-act="next">Continua</button>`}
+function shRaccolto(R){return navF('Raccolto','Bilancio','chiudi')+`<div class="ev"><div class="e">🫒</div><h3>Il raccolto ${ANNO0+S.anno-1}</h3></div>
+ ${R.q>0?`<section class="kpi"><div><small>Olive</small><b data-cu="${Math.round(R.q)}">${it(R.q)}</b><span class="u">quintali</span></div><div><small>Resa</small><b>${it(R.resa,1)}%</b><span class="u">olio dalle olive</span></div><div><small>Olio</small><b data-cu="${Math.round(R.kg)}">${it(R.kg)}</b><span class="u">kg</span></div></section>
+ <div class="card" style="margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>Qualità</span><b class="${R.cat==='Extravergine'?'ok':'bad'}">${R.cat} · ${it(R.qual)}/100</b></div><div class="pb"><i style="width:${R.qual}%;background:${R.qual>=50?'var(--green)':'var(--red)'}"></i></div>${R.md>.15?`<p class="mut" style="font-size:13px;margin-top:6px">La mosca ha danneggiato circa il ${it(R.md*100)}% delle olive.</p>`:''}</div>
+ <div class="list" style="margin-top:8px">${R.parts.map(p=>`<div class="row"><span class="t">${esc(p.n)}</span><span class="v"><b>${it(p.q)}</b> q</span></div>`).join('')}</div>
+ ${R.desc?`<div class="card" style="margin-top:8px"><p>${R.desc}</p></div>`:''}`:`<div class="card"><p class="mut">Quest’anno non hai olive da raccogliere.</p></div>`}<button class="btn" data-act="chiudi">Chiudi l’anno e vedi il bilancio</button>`}
+function shAnno(A){const R=Object.entries(A.ric).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),C=Object.entries(A.cos).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...R.map(x=>x[1]),...C.map(x=>x[1])),tr=Object.values(A.ric).reduce((a,b)=>a+b,0),tc=Object.values(A.cos).reduce((a,b)=>a+b,0);
+ const bar=(n,v,c)=>`<div style="--c:${c}"><span>${n[0].toUpperCase()+n.slice(1)}</span><b>${eur(v)}</b><i style="width:${v/mx*100}%"></i></div>`;
+ return navF('Bilancio '+A.anno)+`<div class="ev"><div class="stars">${[1,2,3,4,5].map(i=>`<i class="${i>A.stelle?'off':''}" style="animation-delay:${i*.12}s">★</i>`).join('')}</div><p class="mut" style="margin-top:6px">Utile dell’anno</p><div class="big ${A.utile<0?'down':'up'}">${A.utile<0?'':'+'}${eur(A.utile)}</div></div>
+ ${A.notaGiovani?`<div class="banner" style="box-shadow:inset 0 0 0 1.5px var(--acc)"><span style="font-size:24px">🧑‍🌾</span><p>${A.notaGiovani}</p></div>`:''}
+ <h2>Entrate<small>${eur(tr)}</small></h2><div class="card bars">${R.map(x=>bar(x[0],x[1],'var(--acc)')).join('')||'<p class="mut">Nessuna entrata.</p>'}</div>
+ <h2>Uscite<small>${eur(tc)}</small></h2><div class="card bars">${C.map(x=>bar(x[0],x[1],'var(--orange)')).join('')}</div>
+ ${A.kg?`<p class="hint">Costo di produzione: ${it(tc/A.kg,2)} € per kg di olio · prezzo a Bari ${it(A.prezzo,2)} €/kg</p>`:''}
+ <h2>Il consiglio dell’agronomo</h2><div class="card txt">${A.consigli.map(c=>`<p>👨‍🌾 ${c}</p>`).join('')}</div>
+ ${S.anni[S.anni.length-1]===A?'<button class="btn" data-act="close">Inizia il nuovo anno</button>':''}`}
+function shParc(id){return()=>{const p=S.parcelle.find(x=>x.id===id);if(!p)return navF('');const T=TIPI[p.tipo],V=VAR[p.var];
+ return navF(esc(p.nome))+`<section class="kpi"><div><small>Superficie</small><b>${it(p.ha)} ha</b></div><div><small>Salute</small><b>${p.tipo==='nudo'?'—':p.salute+'%'}</b></div><div><small>Valore</small><b>${p.possesso==='affitto'?'affitto':keur(valoreParcella(p))}</b></div></section>
+ <div class="list" style="margin-top:8px"><div class="row"><span class="t">Sistema</span><span class="v">${T.n}${T.piante?' · '+T.piante:''}</span></div>${p.tipo!=='nudo'?`<div class="row"><span class="t">Varietà<small>${V.d}</small></span><span class="v"><b>${p.var}</b></span></div><div class="row"><span class="t">Età</span><span class="v">${p.eta} anni</span></div><div class="row"><span class="t">Quest’anno</span><span class="v">${p.carica?'annata di carica':'annata di scarica'}</span></div>`:''}
+ <div class="row"><span class="t">Acqua</span><span class="v">${p.irriguo?'irriguo 💧':'in asciutto'}</span></div><div class="row"><span class="t">Area Natura 2000</span><span class="v">${p.natura?'sì · eco-schemi +20%':'no'}</span></div>${p.possesso==='affitto'?`<div class="row"><span class="t">Canone</span><span class="v">${eur(p.ha*p.canone)}/anno</span></div>`:''}</div>
+ ${p.tipo==='nudo'?`<button class="btn" data-act="impianta" data-id="${p.id}">Impianta un oliveto</button>`:''}
+ <div class="two" style="margin-top:12px"><button class="btn sec" data-act="lez" data-id="${p.tipo==='nudo'?'impianti':'alternanza'}">📘 Impara</button>${p.possesso==='proprietà'?`<button class="btn del" data-act="vendi" data-id="${p.id}">Vendi ${keur(valoreParcella(p)*.95)}</button>`:`<button class="btn del" data-act="disdici" data-id="${p.id}">Disdici affitto</button>`}</div>`}}
+let IMP={sis:'intensivo',var:'Coratina'};
+function shImpianto(id){return()=>{const p=S.parcelle.find(x=>x.id===id),c=IMPIANTI[IMP.sis].costo*p.ha;return navC('Nuovo oliveto','doimpianto','Impianta')+`<p class="hint" style="margin:0 16px 10px">${esc(p.nome)} · ${it(p.ha)} ha</p>
+ <h2>Sistema</h2><div class="opts">${Object.entries(IMPIANTI).map(([k,v])=>`<button class="opt" data-act="isis" data-v="${k}" aria-pressed="${IMP.sis===k}"><span class="ck">${IMP.sis===k?'✓':''}</span><span class="t">${TIPI[k].n}<small>${TIPI[k].piante} · ${v.d}</small></span><em>${eur(v.costo)}/ha</em></button>`).join('')}</div>
+ <h2>Varietà</h2><div class="opts">${Object.entries(VAR).map(([k,v])=>`<button class="opt" data-act="ivar" data-v="${k}" aria-pressed="${IMP.var===k}"><span class="ck">${IMP.var===k?'✓':''}</span><span class="t">${k}<small>${v.d}${IMP.sis==='superintensivo'&&v.super<.9?' · poco adatta al superintensivo':''}</small></span></button>`).join('')}</div>
+ <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between"><span>Costo totale</span><b>${eur(c)}</b></div><p class="mut" style="font-size:13px;margin-top:4px">Primi raccolti dopo ${IMP.sis==='superintensivo'?'2':'3'} anni, piena produzione dopo ${IMP.sis==='superintensivo'?'4':'6'}.</p></div>
+ <button class="btn sec" data-act="lez" data-id="impianti">📘 Quale scegliere?</button>`}}
+let MUT={cap:100000,tipo:'banca'};
+function shMutuo(){const gio=S.eta<41,t=MUT.tipo==='giovani'&&gio?.015:.045,anni=MUT.tipo==='giovani'&&gio?15:10,r=MUT.cap*t/(1-Math.pow(1+t,-anni));
+ return navC('Mutuo','domutuo','Chiedi')+`<h2>Quanto</h2><div class="seg">${[50000,100000,200000,400000].map(v=>`<button data-act="mcap" data-v="${v}" aria-pressed="${MUT.cap===v}">${keur(v)}</button>`).join('')}</div>
+ <h2>Da chi</h2><div class="opts"><button class="opt" data-act="mtipo" data-v="banca" aria-pressed="${MUT.tipo==='banca'}"><span class="ck">${MUT.tipo==='banca'?'✓':''}</span><span class="t">Banca<small>4,5% per 10 anni</small></span></button>${gio?`<button class="opt" data-act="mtipo" data-v="giovani" aria-pressed="${MUT.tipo==='giovani'}"><span class="ck">${MUT.tipo==='giovani'?'✓':''}</span><span class="t">Mutuo agevolato giovani<small>tasso agevolato indicativo 1,5% per 15 anni, sotto i 41 anni</small></span></button>`:''}</div>
+ <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between"><span>Rata annuale</span><b>${eur(r)}</b></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span class="mut">Interessi totali</span><span>${eur(r*anni-MUT.cap)}</span></div></div><p class="hint">I debiti si pagano anche negli anni storti: non chiedere più di quanto riesci a rimborsare.</p>`}
+const shGoal=id=>()=>{const g=OBIETTIVI.find(x=>x[0]===id);return navF('Obiettivo')+`<div class="ev"><div class="e" style="${S.goals[id]?'':'filter:grayscale(1);opacity:.4'}">${g[1]}</div><h3>${g[2]}</h3><p class="mut">${S.goals[id]?'Raggiunto nel '+S.goals[id]:'Non ancora raggiunto'}</p></div>`};
+
+/* ============ azioni ============ */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,v=b.dataset.v;
+ const O={close:closeSh,next:prossimo,scrim:()=>{if(!BLOCK)closeSh()},
+  scen:()=>{ONB.scen=v;ONB.nome=($('#nome')||{}).value;ONB.eta=($('#eta')||{}).value;render()},
+  start:()=>{const nome=($('#nome').value||'').trim()||'La mia azienda',eta=clamp(parseInt($('#eta').value)||30,18,80);nuovaPartita(nome,eta,ONB.scen);location.hash='#azienda';LASTV='';render();setTimeout(()=>openSh(()=>shBenvenuto()),300)},
+  restart:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';(b.querySelector('.t')||b).textContent='Tocca di nuovo: perdi la partita attuale';return}localStorage.removeItem(KEY);S=null;closeSh();location.hash='#azienda';render()},
+  pick:()=>{S.dec[b.dataset.d]=v;save();const y=scrollY;render();scrollTo(0,y)},
+  avanza,lez:()=>{const was=!!S.lez[id],l=S.lez[id]||(S.lez[id]={});if(!l.r){l.r=1;addXP(10);if(was&&S.nuove)S.nuove--}save();openSh(()=>shLez(id))},
+  quiz:()=>{const l=S.lez[id],ok=+v===LEZ[id].q.a;l.qa=+v;if(ok){l.q=1;addXP(20);confetti(50)}save();openSh(()=>shLez(id))},
+  evsc:()=>{const c=CODA_ATT,s=c.ev.scelte[+b.dataset.i],r=s.run&&s.run();save();openSh(()=>shEvento({e:c.ev.e,t:c.ev.t,x:c.ev.x,r:r||'',lez:c.ev.lez}))},
+  chiudi:()=>{const A=chiudiAnno();closeSh();if(A.stelle>=4)setTimeout(()=>confetti(),400);openSh(()=>shAnno(A))},
+  gomerc:()=>{location.hash='#mercato'},gobil:()=>{location.hash='#bilancio'},parc:()=>openSh(shParc(id)),
+  compra:()=>{const o=S.offerte.find(x=>x.id===id),c=o.ha*o.prezzoHa*(1+COSTI.notaio);if(c>S.cassa){toast('Cassa insufficiente: chiedi un mutuo');return}S.cassa-=c;S.parcelle.push(daOfferta(o,'proprietà'));S.offerte=S.offerte.filter(x=>x!==o);save();checkGoals();toast(`${o.nome} è tuo!`);confetti(60);render()},
+  affitta:()=>{const o=S.offerte.find(x=>x.id===id);const p=daOfferta(o,'affitto');p.canone=o.affitto;S.parcelle.push(p);S.offerte=S.offerte.filter(x=>x!==o);save();checkGoals();toast(`Hai preso in affitto ${o.nome}`);render()},
+  vendi:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tocca di nuovo per vendere';return}const p=S.parcelle.find(x=>x.id===id);S.cassa+=valoreParcella(p)*.95;S.parcelle=S.parcelle.filter(x=>x!==p);save();closeSh()},
+  disdici:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tocca di nuovo per disdire';return}S.parcelle=S.parcelle.filter(x=>x.id!==id);save();closeSh()},
+  impianta:()=>{IMP={sis:'intensivo',var:'Coratina',id};openSh(shImpianto(id))},isis:()=>{IMP.sis=v;openSh(shImpianto(IMP.id))},ivar:()=>{IMP.var=v;openSh(shImpianto(IMP.id))},
+  doimpianto:()=>{const p=S.parcelle.find(x=>x.id===IMP.id),c=IMPIANTI[IMP.sis].costo*p.ha;if(c>S.cassa){toast('Cassa insufficiente');return}S.cassa-=c;Object.assign(p,{tipo:IMP.sis,var:IMP.var,eta:0,irriguo:true,salute:92,carica:false});unlock('impianti');save();closeSh();toast('Nuovo oliveto impiantato 🌱')},
+  macchina:()=>{const m=MACCHINE.find(x=>x.id===id);if(m.p>S.cassa)return;S.cassa-=m.p;S.macchine[id]=S.anno;save();checkGoals();toast(`${m.e} ${m.n} acquistato`);render()},
+  mutuo:()=>{MUT={cap:100000,tipo:S.eta<41?'giovani':'banca'};openSh(shMutuo)},mcap:()=>{MUT.cap=+v;openSh(shMutuo)},mtipo:()=>{MUT.tipo=v;openSh(shMutuo)},
+  domutuo:()=>{if(debito()+MUT.cap>Math.max(150000,patrimonio()*1.2)){toast('La banca dice no: sei già troppo indebitato');return}const g=MUT.tipo==='giovani'&&S.eta<41;S.mutui.push(nuovoMutuo(MUT.cap,g?.015:.045,g?15:10,g?'Mutuo agevolato giovani':'Mutuo bancario'));S.cassa+=MUT.cap;save();closeSh();toast(`+${eur(MUT.cap)} in cassa`)},
+  marchio:()=>{S.cassa-=3000;S.marchio={ok:true,domanda:600};unlock('qualita');save();toast('🏷️ Il tuo marchio è nato');render()},marketing:()=>{S.cassa-=2000;S.marchio.domanda+=300;save();toast('+300 L di domanda');render()},
+  bio:()=>{S.bioOn=true;S.bio=0;unlock('qualita');save();toast('🌿 Conversione al biologico avviata');render()},dop:()=>{S.dop=true;unlock('qualita');save();checkGoals();toast('📜 Aderisci alla DOP Terra di Bari');render()},
+  vendistock:()=>{const r=valoreStock();incassa(r,'olio dal magazzino');S.stock={kg:0,cat:'Extravergine'};save();toast(`+${eur(r)}`);render()},
+  gser:()=>{S.ui=v;save();render()},anno:()=>openSh(()=>shAnno(S.anni[+b.dataset.i])),goal:()=>openSh(shGoal(id)),
+  export:()=>{const f=new File([JSON.stringify(S)],'uliveto-'+(ANNO0+S.anno-1)+'.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}const u=document.createElement('a');u.href=URL.createObjectURL(f);u.download=f.name;document.body.appendChild(u);u.click();setTimeout(()=>u.remove(),1000)},
+  imp:()=>$('#impIn').click()};
+ if(O[a])O[a]()});
+function daOfferta(o,pos){return{id:uid(),nome:o.nome,tipo:o.tipo,ha:o.ha,var:o.var,eta:o.eta,irriguo:o.irriguo,salute:o.tipo==='nudo'?100:o.salute,possesso:pos,natura:o.natura,carica:Math.random()<.5}}
+const shBenvenuto=()=>navF('Benvenuto','Iniziamo')+`<div class="ev"><div class="e">🫒</div><h3>${esc(S.nome)}</h3></div><div class="card txt"><p>L’anno è diviso in quattro stagioni. In ognuna prendi le decisioni dell’azienda: potare, concimare, difendere gli olivi, raccogliere e vendere.</p><p>Ogni decisione ha un <b>📘 Perché conta</b>: è lì che impari il mestiere. Gli imprevisti arrivano come nella realtà.</p><p>In autunno raccogli e chiudi il bilancio: le stelle dicono come è andata.</p>${S.parcelle.length?'':'<p><b>Primo passo:</b> vai al Mercato e scegli i tuoi terreni.</p>'}</div><button class="btn" data-act="close">Iniziamo</button>`;
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='impIn'&&t.files[0]){const f=t.files[0];t.value='';f.text().then(x=>{const X=JSON.parse(x);if(!X||!X.started)throw 0;S=X;save();location.hash='#azienda';render();toast('Partita caricata')}).catch(()=>toast('File non valido'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden&&!BLOCK)closeSh()});
+addEventListener('hashchange',()=>{scrollTo(0,0);render()});
+render();if(S&&S.pending&&S.y.raccolto){BLOCK=true;openSh(()=>shRaccolto(S.y.raccolto))}
+if(!(window.claude&&claude.use)&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
