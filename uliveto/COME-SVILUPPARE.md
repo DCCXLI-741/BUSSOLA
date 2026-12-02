@@ -4,7 +4,9 @@ Uliveto è un unico file, `index.html`. Dentro ci sono tre parti, segnate da com
 
 1. **DATI**: numeri, terreni, varietà, macchine, costi, PAC, eventi, lezioni e obiettivi. Qui si lavora quasi sempre.
 2. **MOTORE**: come passano le stagioni, come si calcolano raccolto e bilancio.
-3. **INTERFACCIA**: le schermate (`vAzienda`, `vMercato`, `vBilancio`, `vManuale`), i fogli che salgono dal basso e i pulsanti (`data-act`).
+3. **INTERFACCIA**: le schermate (`vTenuta`, `vNegozio`, `vConti`, `vTrofei`), i fogli che salgono dal basso (`shRaccolta`, `shAzione`…) e i pulsanti (`data-act`).
+
+Le azioni di ogni stagione (le tessere con le icone) sono nella funzione `azioni()`; le squadre di raccolta in `const SQUADRE`; le missioni in `const MISSIONI`.
 
 ## Provarlo sul PC
 
@@ -28,7 +30,9 @@ Su github.com apri `uliveto/index.html`, tocca la matita ✏️, incolla il nuov
 
 **Missione 4, una lezione nuova.** In `const LEZ={` aggiungi una voce con `e`, `t`, `p` (paragrafi), `n` (numeri chiave) e `q` (domanda). Poi sbloccala da un evento con `lez:'nome-lezione'`.
 
-**Missione 5, la tua prima regola di gioco.** Fai in modo che con il trattore la potatura costi meno: cerca `potCost` dentro `decisioni()` e moltiplica per `mech()`.
+**Missione 5, la tua prima regola di gioco.** Fai in modo che con il trattore la potatura costi meno: dentro `azioni()` cerca `const pot=` e moltiplica il risultato per `mech()`.
+
+**Missione 6, una squadra nuova.** In `const SQUADRE` aggiungi una squadra di raccolta (per esempio una vendemmiatrice a noleggio) e mostrala nel foglio della raccolta.
 
 ## Regole d'oro
 
