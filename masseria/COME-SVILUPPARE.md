@@ -1,0 +1,27 @@
+# Masseria · come svilupparlo
+
+Masseria è un gioco 3D in prima persona fatto con un solo file, `index.html`, senza librerie: il motore 3D è scritto a mano con WebGL.
+Nel progetto di lavoro il file è diviso in parti, una per sezione (`/* ============ ... ============ */`):
+
+1. **MOTORE 3D** (`gl.js`): matrici, shader (luce del sole, cielo, nebbia), costruttore di mesh low-poly (`box`, `cyl`, `blob`, `beam`, `wheel`).
+2. **MODELLI** (`models.js`): olivo, mandorlo, filare di vite, persona, trattore, attrezzi, mietitrebbia.
+3. **DATI** (`data.js`): clima della Murgia, colture con il loro calendario di lavori (`CROPS`), prodotti del consorzio (`ITEMS`), prezzi (`PROD`), servizi da chiamare (`SERVIZI`).
+4. **SIMULAZIONE** (`sim.js`): calendario (6 giorni di gioco al mese), meteo con previsioni, ogni notte `giornoCampo()` fa crescere piante, erba e malattie; `calcResa()` calcola il raccolto moltiplicando tutte le tue scelte.
+5. **MONDO** (`world.js`): masseria, muretti a secco, strade, campi colorati cella per cella.
+6. **GIOCO** (`play.js`): joystick, collisioni, guida del trattore, celle lavorate, lavori a mano.
+7. **INTERFACCIA** (`ui.js`): barra in alto, nonno, telefono, fogli.
+8. **AVVIO** (`main.js`): luce del giorno, disegno di ogni fotogramma, pulsanti.
+
+## Prime missioni
+
+**1. Il clima.** In `CLIMA` cambia `pp` di luglio (indice 6) da `.12` a `.4`: estate piovosa. Cosa succede alla mosca e alla peronospora?
+
+**2. Un lavoro nuovo.** In `CROPS.olivo.ops` aggiungi un'operazione, per esempio `{id:'irrigazione',e:'💧',n:'Irrigazione di soccorso',win:[[6,1],[7,31]],best:[[6,15],[7,15]],why:'...'}`. Comparirà nell'agenda.
+
+**3. Un modello 3D.** In `models.js` crea un pagliaio con `m.cyl(...)` e disegnalo in `costruisciMondo()`.
+
+**4. Una coltura nuova.** Copia `mandorlo` in `CROPS`, chiamala `ciliegio`, cambia calendario e resa (Ferrovia, raccolta a maggio-giugno).
+
+## Regole d'oro
+- Una modifica alla volta, poi prova (F12 → Console per gli errori).
+- I numeri sono indicativi: scrivi accanto da dove vengono.
