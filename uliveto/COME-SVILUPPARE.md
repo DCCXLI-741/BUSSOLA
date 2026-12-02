@@ -8,6 +8,8 @@ Uliveto è un unico file, `index.html`. Dentro ci sono tre parti, segnate da com
 
 Le azioni di ogni stagione (le tessere con le icone) sono nella funzione `azioni()`; le squadre di raccolta in `const SQUADRE`; le missioni in `const MISSIONI`.
 
+La tenuta disegnata sta in `mappa()` (cielo, colline, masseria e campi) e `campo()` (muretto a secco, alberi e lavori in corso: potatori, trattore, gocce, mosche, reti). Un singolo olivo si disegna in `albero()`; cosa succede quando lo tocchi è in `tocca()`. I suoni sono in `sfx()`, le feste in `celebra()`. La vendita a metà (olive, olio, bottiglie, magazzino) è in `frantoio()`, `olioCalc()` e `vendiOlio()`.
+
 ## Provarlo sul PC
 
 1. Scarica `index.html` (su GitHub apri il file, poi il pulsante "Download raw file").
@@ -33,6 +35,8 @@ Su github.com apri `uliveto/index.html`, tocca la matita ✏️, incolla il nuov
 **Missione 5, la tua prima regola di gioco.** Fai in modo che con il trattore la potatura costi meno: dentro `azioni()` cerca `const pot=` e moltiplica il risultato per `mech()`.
 
 **Missione 6, una squadra nuova.** In `const SQUADRE` aggiungi una squadra di raccolta (per esempio una vendemmiatrice a noleggio) e mostrala nel foglio della raccolta.
+
+**Missione 7, un albero diverso.** In `albero()` aggiungi qualcosa che si vede solo in estate (`st===2`), per esempio una cicala 🦗 sul tronco. Poi in `tocca()` fai cadere un 🦗 quando tocchi l'albero d'estate.
 
 ## Regole d'oro
 

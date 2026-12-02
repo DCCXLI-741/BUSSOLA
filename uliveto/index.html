@@ -103,6 +103,53 @@ input.name{width:100%;font:700 20px -apple-system,system-ui,sans-serif;border:0;
 .tabs .nb{position:absolute;top:3px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:11px;border-radius:9px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translate(-50%,-8px);background:rgba(30,30,32,.95);color:#fff;padding:10px 16px;border-radius:14px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s;z-index:60;white-space:nowrap;max-width:92vw}#toast.on{opacity:1;transform:translate(-50%,0)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* mappa della tenuta */
+.map{position:relative;margin-top:10px;border-radius:22px;overflow:hidden;background:#86c35f;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.map>svg{display:block;width:100%;height:auto}
+.map .mt{position:absolute;left:14px;top:12px;z-index:2;color:#fff;pointer-events:none}
+.map .mt h1{margin:0;font-size:28px;font-weight:800;line-height:1.05;text-shadow:0 1px 8px rgba(0,0,0,.28)}.map .mt h1 small{display:block;font-size:13px;font-weight:700;opacity:.92;letter-spacing:.2px}
+.map .dots{position:static;margin-bottom:8px}
+.map .fx{animation-name:fall2;pointer-events:none}@keyframes fall2{from{top:-20px}to{top:100%;transform:translateX(30px) rotate(240deg)}}
+.fld{cursor:pointer}
+.tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite;cursor:pointer}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.tree.shake{animation:shake .6s ease}
+@keyframes shake{15%{transform:rotate(-10deg) scale(1.05)}35%{transform:rotate(8deg)}55%{transform:rotate(-5deg)}75%{transform:rotate(3deg)}}
+.cloud{animation:drift 60s linear infinite}.bird{animation:drift 26s linear infinite}@keyframes drift{from{transform:translateX(-130px)}to{transform:translateX(530px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 20s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.drive{transform-box:fill-box;transform-origin:center;animation:drive 8s linear infinite;pointer-events:none}
+@keyframes drive{0%{transform:translateX(0) scaleX(-1)}48%{transform:translateX(var(--d)) scaleX(-1)}52%{transform:translateX(var(--d)) scaleX(1)}100%{transform:translateX(0) scaleX(1)}}
+.drip{animation:drip 1.3s ease-in infinite;pointer-events:none}@keyframes drip{0%{transform:translateY(-5px);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+.buzz{animation:buzz 1.7s ease-in-out infinite;pointer-events:none}@keyframes buzz{25%{transform:translate(6px,-4px)}50%{transform:translate(-3px,-8px)}75%{transform:translate(-7px,-2px)}}
+.smoke{transform-box:fill-box;transform-origin:center;animation:smoke 2.6s ease-out infinite}@keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:.8}100%{transform:translate(7px,-22px) scale(1.9);opacity:0}}
+.hand{pointer-events:none;animation:tap 1.3s ease-in-out infinite}@keyframes tap{50%{transform:translateY(-6px)}}
+.fview{border-radius:18px;overflow:hidden;background:var(--card)}.fview svg{display:block;width:100%;height:auto}
+/* chicche */
+.pt{position:fixed;z-index:30;pointer-events:none;opacity:0;animation:pt .95s cubic-bezier(.25,.6,.5,1) both}
+@keyframes pt{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}25%{transform:translate(calc(-50% + var(--dx)*.4),calc(-50% - 18px)) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));opacity:0}}
+.combo{position:fixed;z-index:31;pointer-events:none;font-weight:900;color:var(--oil);text-shadow:0 1px 0 #000,0 2px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);animation:flo 1s ease-out forwards}
+.flyer{position:fixed;z-index:66;pointer-events:none;opacity:0;left:0;top:0}
+.res.hit{animation:hit .35s}@keyframes hit{50%{transform:scale(1.16)}}
+.res.cash.up{animation:upg .7s}.res.cash.dn{animation:dnr .7s}@keyframes upg{30%{transform:scale(1.07);color:var(--acc)}}@keyframes dnr{30%{transform:scale(.96);color:var(--red)}}
+.tile.just{animation:stamp .5s cubic-bezier(.3,1.6,.5,1)}.tile.just::after{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes stamp{0%{transform:scale(.9)}50%{transform:scale(1.08)}}
+.go.ready{animation:ready 1.8s ease-in-out infinite}@keyframes ready{50%{box-shadow:0 6px 28px rgba(77,122,31,.6);transform:scale(1.015)}}
+#cele{position:fixed;inset:0;z-index:65;display:grid;place-items:center;align-content:center;gap:2px;pointer-events:none;opacity:0;color:#fff;text-align:center}
+#cele.on{animation:cele 2.3s ease both}#cele::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.6),rgba(0,0,0,0) 65%);z-index:-1}
+#cele .ray{position:absolute;width:360px;height:360px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,10,.3) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);animation:spin 8s linear infinite;z-index:-1}
+#cele .e{font-size:100px;line-height:1.1;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}#cele b{font-size:34px;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.45)}#cele small{font-size:18px;font-weight:800;color:#ffd60a;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+@keyframes cele{0%{opacity:0;transform:scale(.85)}12%,78%{opacity:1;transform:none}100%{opacity:0}}
+/* cursori per dividere */
+.mix{background:var(--card);border-radius:18px;padding:12px 14px;margin-top:12px}
+.mixbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--fill)}.mixbar i{display:block;height:100%;transition:width .12s}
+.mixl{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-weight:800}.mixl>div{display:grid}.mixl .r{text-align:right;justify-items:end}.mixl em{font-style:normal;font-size:14px}.mixl small{color:var(--mut);font-weight:700;font-size:12px}
+.tri{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:8px;text-align:center}.tri div{display:grid;justify-items:center}.tri span{font-size:22px}.tri b{font-size:17px}.tri em{font-style:normal;font-weight:800;font-size:14px}
+.sl{display:flex;align-items:center;gap:8px;margin-top:4px}.sl span{font-size:22px;flex:none;min-width:auto}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;flex:1;width:100%;height:40px;margin:4px 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--fill)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 7px rgba(0,0,0,.32);margin-top:-11px;border:0}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--fill)}input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 7px rgba(0,0,0,.32)}
+.quick{display:flex;gap:8px;justify-content:center;margin-top:2px}
+span.tog{display:inline-block}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}#view.enter>*{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}#view.enter>:nth-child(2){animation-delay:.04s}#view.enter>:nth-child(3){animation-delay:.08s}#view.enter>:nth-child(n+4){animation-delay:.12s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -114,6 +161,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </div></nav>
 <div class="sheet" id="sheet" hidden><div class="scrim" data-act="scrim"></div><div class="panel" role="dialog" aria-modal="true" id="sc"></div></div>
 <div id="trans" aria-hidden="true"></div>
+<div id="cele" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <input type="file" id="impIn" accept="application/json,.json" hidden>
 <script>
@@ -125,7 +173,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
    ===================================================================== */
 
 /* ============ 1) DATI ============ */
-const VER='2.0',ANNO0=2027,PREZZO0=4.5,PREZZO_MEDIO=6.0; // €/kg olio EVO a Bari (Ismea, autunno 2026)
+const VER='2.1',ANNO0=2027,PREZZO0=4.5,PREZZO_MEDIO=6.0; // €/kg olio EVO a Bari (Ismea, autunno 2026)
 const STAGIONI=[{n:'Inverno',e:'❄️',fx:'❄️'},{n:'Primavera',e:'🌸',fx:'🌸'},{n:'Estate',e:'☀️',fx:'🐝'},{n:'Autunno',e:'🍂',fx:'🍂'}];
 const TIPI={tradizionale:{n:'Tradizionale',resa:40,resaIrr:60,potL:450,potC:900,affitto:400,valore:15000,valoreIrr:19000,alt:[1.25,.65]},
  intensivo:{n:'Intensivo',resa:90,resaIrr:90,potL:350,potC:700,affitto:700,valore:26000,alt:[1.1,.85],eta:[0,0,.1,.35,.6,.85,1]},
@@ -221,12 +269,12 @@ const catF=c=>({Extravergine:1,Vergine:.75,Lampante:.5}[c]||1),valoreStock=()=>S
 const patrimonio=()=>S.cassa+S.parcelle.reduce((a,p)=>a+valoreParcella(p),0)+valoreMacchine()+valoreStock()-debito();
 const mech=()=>S.macchine.trattore?.7:1,trat=()=>S.macchine.trattore&&S.macchine.atomizzatore?.7:1;
 const xpLiv=()=>{let i=0;LIVELLI.forEach((l,k)=>{if(S.xp>=l[0])i=k});return{i,L:LIVELLI[i],N:LIVELLI[i+1]}};
-function addXP(n){const b=xpLiv().i;S.xp+=n;const a=xpLiv();if(a.i>b)setTimeout(()=>{confetti();toast(`${a.L[2]} Livello ${a.i+1}: ${a.L[1]}`)},700)}
+function addXP(n){const b=xpLiv().i;S.xp+=n;const a=xpLiv();if(a.i>b)setTimeout(()=>celebra(a.L[2],'Livello '+(a.i+1),a.L[1]),700)}
 function unlock(id){if(id&&LEZ[id]&&!S.lez[id]){S.lez[id]={};S.nuove=(S.nuove||0)+1}}
 /* soldi che entrano ed escono, con l'animazione sulla barra */
 function floatMoney(v){const r=($('#cash')||{getBoundingClientRect:()=>({left:20,top:40,width:0})}).getBoundingClientRect(),f=document.createElement('div');f.className='float';f.style.left=(r.left+12)+'px';f.style.top=(r.top+r.height)+'px';f.style.color=v<0?'var(--red)':'var(--acc)';f.textContent=(v<0?'−':'+')+eur(Math.abs(v)).slice(2)+' €';document.body.appendChild(f);setTimeout(()=>f.remove(),1300)}
-const spendi=(v,cat,anim)=>{if(!v)return;S.cassa-=v;S.y.costi[cat]=(S.y.costi[cat]||0)+v;if(anim)floatMoney(-v)};
-const incassa=(v,cat,anim)=>{if(!v)return;S.cassa+=v;S.y.ricavi[cat]=(S.y.ricavi[cat]||0)+v;if(anim)floatMoney(v)};
+const spendi=(v,cat,anim)=>{if(!v)return;S.cassa-=v;S.y.costi[cat]=(S.y.costi[cat]||0)+v;if(anim){floatMoney(-v);sfx('buy')}};
+const incassa=(v,cat,anim)=>{if(!v)return;S.cassa+=v;S.y.ricavi[cat]=(S.y.ricavi[cat]||0)+v;if(anim)guadagno(v)};
 
 function nuovaPartita(nome,giovane,scen){
  S={v:2,nome,eta:giovane?28:45,scen,anno:1,st:0,cassa:0,prezzo:PREZZO0,parcelle:[],macchine:{},mutui:[],stock:{kg:0,cat:'Extravergine'},y:{},anni:[],hist:[],giovani:{stato:'no'},marchio:{ok:false,domanda:0},bio:0,bioOn:false,dop:false,xy:0,xp:0,lez:{},missioni:{},fl:{},offerte:[],evVisti:[],bonusPot:1,started:true};
@@ -242,7 +290,7 @@ function offerte(){const O=[],pick=a=>a[Math.random()*a.length|0],tipi=[['tradiz
    nome:pick(['Sant’Elia','Il Grillo','Petrosa','I Mandorli','Lupara','Belvedere','La Corte','Cicerone','San Magno','Le Murge','Jazzo','La Pezza'])})}return O}
 function nuovoAnno(){const r=Math.random();S.y={annata:r<.6?'normale':r<.85?'siccitosa':'piovosa',costi:{},ricavi:{},scelte:{}};S.y.moscaInt={normale:.25,siccitosa:.12,piovosa:.45}[S.y.annata];S.offerte=offerte();S.evVisti=[]}
 const snap=()=>({t:STAGIONI[S.st].n.slice(0,3)+' '+String(annoN()).slice(2),cassa:Math.round(S.cassa),patr:Math.round(patrimonio()),prezzo:+S.prezzo.toFixed(2)});
-function checkMissioni(silent){let fatto=null;MISSIONI.forEach(m=>{if(!S.missioni[m[0]]&&m[3]()){S.missioni[m[0]]=annoN();if(!silent){addXP(25);fatto=m}}});if(fatto){setTimeout(()=>{confetti(80);toast(`🎯 ${fatto[2]} · +25 ⭐`)},350)}save()}
+function checkMissioni(silent){let fatto=null;MISSIONI.forEach(m=>{if(!S.missioni[m[0]]&&m[3]()){S.missioni[m[0]]=annoN();if(!silent){addXP(25);fatto=m}}});if(fatto){setTimeout(()=>{confetti(80);sfx('chime');toast(`🎯 ${fatto[2]} · +25 ⭐`)},350)}save()}
 const missione=()=>MISSIONI.find(m=>!S.missioni[m[0]]);
 
 /* azioni di stagione: tessere con opzioni (icona, nome breve, costo) */
@@ -290,7 +338,7 @@ function xylella(p){const ha=Math.min(p.ha,Math.max(1,Math.round(p.ha*.3)));p.ha
  S.parcelle.push({id:uid(),nome:'Estirpato',tipo:'nudo',ha,var:'Coratina',eta:0,irriguo:p.irriguo,salute:100,possesso:p.possesso,natura:p.natura,carica:false});incassa(ha*3000,'indennizzi');S.xy=2;
  CODA.push({e:'🦠',t:'Xylella nei tuoi olivi',x:`${it(ha)} ha da estirpare. Reimpianta con Leccino o FS-17.`,r:'+'+eur(ha*3000)+' indennizzo',lez:'xylella'})}
 function prossimo(){const c=CODA.shift();if(!c){BLOCK=false;closeSh();return}BLOCK=true;CUR=c;openSh(()=>shEvento(c))}
-function transizione(cb){const s=STAGIONI[S.st],t=$('#trans');t.className='';t.style.background=`linear-gradient(${{0:'#7d93ad,#b9c7d6',1:'#5fb2ec,#bfe5ff',2:'#2f8fe0,#ffd889',3:'#c9733b,#f3c27b'}[S.st]})`;t.innerHTML=`<div class="e">${s.e}</div><b>${s.n} ${annoN()}</b>`;void t.offsetWidth;t.className='on';setTimeout(cb,matchMedia('(prefers-reduced-motion: reduce)').matches?0:900)}
+function transizione(cb){const s=STAGIONI[S.st],t=$('#trans');t.className='';t.style.background=`linear-gradient(${{0:'#7d93ad,#b9c7d6',1:'#5fb2ec,#bfe5ff',2:'#2f8fe0,#ffd889',3:'#c9733b,#f3c27b'}[S.st]})`;t.innerHTML=`<div class="e">${s.e}</div><b>${s.n} ${annoN()}</b>`;void t.offsetWidth;t.className='on';sfx('chime');setTimeout(cb,matchMedia('(prefers-reduced-motion: reduce)').matches?0:900)}
 
 /* ============ raccolta: il mini-gioco d'autunno ============ */
 let RC=null;
@@ -306,14 +354,22 @@ function eseguiRaccolta(){const y=S.y;y.epoca=RC.epoca;const C=capacita(),ol=oli
  let qual=clamp(75+({presto:15,giusto:0,tardi:-12}[RC.epoca])-md*60-(y.scelte.rame==='no'&&y.annata==='piovosa'?5:0)+(S.macchine.frantoio?5:0)+(S.macchine.cassoni?3:0)-ext*1.5,0,100);
  const cat=qual>=50?'Extravergine':qual>=30?'Vergine':'Lampante';
  RC.res={q,kg,resa:q?kg/q:0,qual,cat,md,giorni:tot,pioggia,costo,log,ext};y.raccolto={q,kg,kgProd:kg,cat,qual,litriBott:0};y.rres=RC.res;y.rstep=2;S.fl.racc=1;save()}
-function frantoio(v){const R=RC.res,y=S.y,mol=S.macchine.frantoio?COSTI.moliturapropria:COSTI.molitura;
- if(v==='olive'){const pq=Math.max(10,S.prezzo*R.resa*.8*catF(R.cat)-8);incassa(R.q*pq,'olive',true);RC.venduto=R.q*pq;S.fl.vendi=1;y.raccolto.kg=0;RC.step=4;y.rdone=1;RC.fine=`🫒 ${it(R.q)} q venduti`}
- else{spendi(R.q*mol,'molitura',true);RC.step=3;y.rstep=3}save();openSh(shRaccolta)}
-function vendiOlio(v){const R=RC.res,y=S.y;let kg=R.kg,tot=0;
- if(v==='magazzino'){S.stock.cat=S.stock.kg&&catF(S.stock.cat)<catF(R.cat)?S.stock.cat:R.cat;S.stock.kg+=kg;RC.fine=`🫙 ${it(kg)} kg in magazzino`}
- else{if(v==='bottiglie'){const L=Math.min(kg*1.09,S.marchio.domanda),pb=prezzoBott(R.qual),cf=S.macchine.imbottigliatrice?COSTI.confLinea:COSTI.conf;incassa(L*pb,'bottiglie');spendi(L*cf,'bottiglie vuote');tot+=L*(pb-cf);y.raccolto.litriBott=L;kg-=L/1.09}
-  if(kg>0){const pr=S.prezzo*catF(R.cat)*(S.bio>=3?1.15:1);incassa(kg*pr,'olio sfuso');tot+=kg*pr}floatMoney(tot);S.fl.vendi=1;RC.fine=`💰 +${eur(tot)}`}
- RC.step=4;y.rdone=1;save();openSh(shRaccolta)}
+const pqOlive=R=>Math.max(10,S.prezzo*R.resa*.8*catF(R.cat)-8),molCosto=()=>S.macchine.frantoio?COSTI.moliturapropria:COSTI.molitura;
+/* dopo la raccolta: una parte delle olive si vende, il resto va al frantoio (RC.pct = % al frantoio) */
+function frantoio(){const R=RC.res,y=S.y,pct=RC.pct??100,qO=R.q*pct/100,qV=R.q-qO;
+ if(qV>.05){const v=qV*pqOlive(R);incassa(v,'olive',true);S.fl.vendi=1;R.fineOl=`🫒 ${it(qV)} q · +${eur(v)}`}
+ R.kgO=R.kg*pct/100;y.raccolto.kg=R.kgO;
+ if(qO>.05){spendi(qO*molCosto(),'molitura',true);RC.step=3;y.rstep=3}else{RC.step=4;y.rdone=1;RC.fine=R.fineOl||''}
+ save();openSh(shRaccolta)}
+/* l'olio: bottiglie (RC.pb % del massimo), sfuso (RC.ps % del resto), il resto in magazzino */
+function olioCalc(){const R=RC.res,kg=R.kgO??R.kg,canB=S.marchio.ok&&R.cat==='Extravergine',maxL=canB?Math.min(kg*1.09,S.marchio.domanda):0,L=maxL*(RC.pb??100)/100,rem=Math.max(0,kg-L/1.09),kS=rem*(RC.ps??100)/100,kJ=rem-kS,pb=prezzoBott(R.qual),cf=S.macchine.imbottigliatrice?COSTI.confLinea:COSTI.conf,prS=S.prezzo*catF(R.cat)*(S.bio>=3?1.15:1);
+ return{kg,canB,maxL,L,kS,kJ,pb,cf,prS,vB:L*(pb-cf),vS:kS*prS}}
+function vendiOlio(){const R=RC.res,y=S.y,c=olioCalc();let tot=0;const msg=[];if(R.fineOl)msg.push(R.fineOl);
+ if(c.L>.5){incassa(c.L*c.pb,'bottiglie');spendi(c.L*c.cf,'bottiglie vuote');tot+=c.vB;y.raccolto.litriBott=c.L;msg.push(`🍾 ${it(c.L)} L`)}
+ if(c.kS>.5){incassa(c.kS*c.prS,'olio sfuso');tot+=c.vS;msg.push(`💰 ${it(c.kS)} kg`)}
+ if(tot>0){guadagno(tot);S.fl.vendi=1;msg.push(`<span class="gain">+${eur(tot)}</span>`)}
+ if(c.kJ>.5){S.stock.cat=S.stock.kg&&catF(S.stock.cat)<catF(R.cat)?S.stock.cat:R.cat;S.stock.kg+=c.kJ;msg.push(`🫙 ${it(c.kJ)} kg in magazzino`);setTimeout(()=>vola('🫒',7,LASTXY,'#jar',18),tot>0?250:0)}
+ RC.fine=msg.join('<br>');RC.step=4;y.rdone=1;save();openSh(shRaccolta)}
 const prezzoBott=q=>9+(S.bio>=3?2:0)+(S.dop?1.5:0)+(q>85?1:0);
 
 /* fine anno: PAC, costi fissi, rate, premio giovani, nuova annata */
@@ -328,14 +384,14 @@ function fineAnno(){const y=S.y,sc=y.scelte,ha=ettari(),ol=olivi(),haOl=haOlivo(
  if(S.bioOn&&S.bio<3)S.bio++;
  const R=y.raccolto||{kg:0,cat:'—',qual:0,litriBott:0},ric=Object.values(y.ricavi).reduce((a,b)=>a+b,0),cos=Object.values(y.costi).reduce((a,b)=>a+b,0),utile=ric-cos,sal=haOl?ol.reduce((a,p)=>a+p.salute*p.ha,0)/haOl:0;
  let st=1;if(utile>0)st++;if(utile/Math.max(1,ha)>400)st++;if(R.qual>=70)st++;if(sal>=80)st++;st=clamp(st,1,5);
- const A={anno:annoN(),ric:{...y.ricavi},cos:{...y.costi},ricT:ric,cosT:cos,utile,kg:R.kgProd||0,cat:R.cat,qual:R.qual,litriBott:R.litriBott||0,stelle:st,prezzo:S.prezzo,nota,tip:consiglio(R,cos,sc)};
+ const A={anno:annoN(),ric:{...y.ricavi},cos:{...y.costi},ricT:ric,cosT:cos,utile,kg:R.kgProd||0,cat:R.cat,qual:R.qual,litriBott:R.litriBott||0,stelle:st,prezzo:S.prezzo,nota,tip:consiglio(R,cos,sc),record:!!(y.rres&&y.rres.record)};
  S.parcelle.forEach(p=>{if(p.tipo==='nudo')return;p.eta++;p.carica=!p.carica;p.salute=clamp(p.salute+({nessuna:-6,leggera:0,completa:3}[sc.potatura]||0)+({nessuna:-3,minerale:0,organica:2}[sc.concime]||0)-(danniMosca(p)>.3?3:0)+1,30,100)});
  if(S.marchio.ok)S.marchio.domanda=Math.round(S.marchio.domanda*(R.qual>80?1.25:R.qual>60?1.1:.9));
  S.prezzo=clamp(S.prezzo+.3*(PREZZO_MEDIO-S.prezzo)+gauss()*.9,2.8,12);
  S.anni.push(A);addXP(20+st*10);S.anno++;S.st=0;nuovoAnno();S.hist.push(snap());if(patrimonio()<0&&S.cassa<0)S.fallito=true;checkMissioni();save();
- BLOCK=true;openSh(()=>shAnno(A));if(st>=4)setTimeout(()=>confetti(),500)}
-function consiglio(R,cos,sc){const costo=R.kg?cos/R.kg:0;
- if(R.kg&&costo>S.prezzo)return['📉',`Ogni kg ti costa ${it(costo,2)} €, il mercato paga ${it(S.prezzo,2)} €.`,'bilancio'];
+ BLOCK=true;openSh(()=>shAnno(A));const nn=$('#sc .mega .n');if(nn)countUp(nn,A.utile,A.utile<0?'€ ':'+€ ');for(let i=1;i<=st;i++)setTimeout(()=>sfx('star',i),150*i+120);if(st>=4)setTimeout(()=>confetti(),500)}
+function consiglio(R,cos,sc){const kgT=R.kgProd||R.kg,costo=kgT?cos/kgT:0;
+ if(kgT&&costo>S.prezzo)return['📉',`Ogni kg ti costa ${it(costo,2)} €, il mercato paga ${it(S.prezzo,2)} €.`,'bilancio'];
  if(sc.potatura==='nessuna')return['✂️','Senza potatura: meno olive l’anno prossimo.','potatura'];
  if(R.cat&&R.cat!=='Extravergine'&&R.cat!=='—')return['🪰','Olio non extravergine: raccogli prima e difenditi dalla mosca.','mosca'];
  if(!S.marchio.ok&&R.kg>800)return['🏷️','Con un tuo marchio l’olio vale il doppio.','qualita'];
@@ -343,6 +399,33 @@ function consiglio(R,cos,sc){const costo=R.kg?cos/R.kg:0;
  return['👍','Buona annata. Ora pensa a crescere.','bilancio']}
 
 /* ============ effetti ============ */
+const ridotto=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let AC=null,LASTXY=null,COMBO=0,LTAP=0;
+/* suoni sintetizzati: niente file da scaricare */
+function sfx(t,k=0){if(!S||S.audio===false)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+ const n=AC.currentTime,T=(f,d,st=0,ty='sine',vol=.12,f2)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,n+st);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+st+d);g.gain.setValueAtTime(0,n+st);g.gain.linearRampToValueAtTime(vol,n+st+.008);g.gain.exponentialRampToValueAtTime(.0001,n+st+d);o.connect(g);g.connect(AC.destination);o.start(n+st);o.stop(n+st+d+.03)};
+ const F={pop:()=>T(480*(1+Math.min(COMBO,12)*.07),.09,0,'sine',.16,820*(1+Math.min(COMBO,12)*.07)),coin:()=>{T(988,.07,0,'square',.045);T(1319,.22,.06,'square',.045)},buy:()=>T(420,.13,0,'triangle',.11,260),tick:()=>T(1500,.025,0,'sine',.035),
+  fanfare:()=>[523,659,784,1047].forEach((f,i)=>T(f,i===3?.55:.15,i*.11,'triangle',.13)),chime:()=>{T(880,.45,0,'sine',.06);T(1320,.55,.09,'sine',.045)},gold:()=>[1319,1568,2093,2637].forEach((f,i)=>T(f,.22,i*.06,'sine',.07)),star:()=>T(560+k*130,.18,0,'triangle',.1)};
+ (F[t]||(()=>{}))()}
+/* qualcosa che vola verso la barra (monete alla cassa, olive al magazzino) */
+function vola(e,n,from,sel,sz=20,snd){const t=$(sel);if(!t)return;if(ridotto()){if(snd)sfx(snd);return}const r=t.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2,f=from||{x:innerWidth/2,y:innerHeight*.6};
+ for(let i=0;i<n;i++){const d=document.createElement('div');d.className='flyer';d.textContent=e;d.style.fontSize=sz+'px';document.body.appendChild(d);const jx=rnd(-50,50),jy=rnd(-70,-25);
+  const a=d.animate([{transform:`translate(${f.x}px,${f.y}px) translate(-50%,-50%) scale(.4)`,opacity:0},{transform:`translate(${f.x+jx}px,${f.y+jy}px) translate(-50%,-50%) scale(1.15)`,opacity:1,offset:.3},{transform:`translate(${tx}px,${ty}px) translate(-50%,-50%) scale(.5)`,opacity:.9}],{duration:720+i*35,delay:i*55,easing:'cubic-bezier(.45,0,.75,1)',fill:'forwards'});
+  a.onfinish=()=>{d.remove();const h=$(sel);if(i===0&&snd)sfx(snd);if(h&&i===n-1){h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit')}}}}
+function guadagno(v){floatMoney(v);vola('🪙',clamp(Math.round(Math.log10(Math.max(10,v))*2),3,10),LASTXY,'#cash',20,'coin')}
+/* il momento di gloria: livello, macchina nuova, terreno, record */
+function celebra(e,t,sub){const c=$('#cele');c.innerHTML=`<i class="ray"></i><div class="e">${e}</div><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;c.className='';void c.offsetWidth;c.className='on';clearTimeout(c._t);c._t=setTimeout(()=>c.className='',2400);confetti();sfx('fanfare')}
+/* tocchi sugli alberi: foglie, fiori, olive che cadono; combo; oliva d'oro */
+function spruzzo(x,y,e,n){if(ridotto())return;for(let i=0;i<n;i++){const d=document.createElement('div');d.className='pt';d.textContent=Array.isArray(e)?e[i%e.length]:e;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',rnd(-44,44).toFixed(0)+'px');d.style.setProperty('--dy',rnd(34,80).toFixed(0)+'px');d.style.setProperty('--r',rnd(-220,220).toFixed(0)+'deg');d.style.animationDelay=i*28+'ms';d.style.fontSize=rnd(11,18).toFixed(0)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1150+i*28)}}
+function tocca(b){const now=Date.now();COMBO=now-LTAP<900?COMBO+1:1;LTAP=now;b.classList.remove('shake');void b.getBoundingClientRect();b.classList.add('shake');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('shake'),650);
+ const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.35,st=S.st,sc=S.y.scelte,mosche=(st===2||st===3&&!S.y.rdone)&&(!sc.mosca||sc.mosca==='nessuna');
+ const e=st===3?(S.y.rdone?['🍂','🍃']:['🫒','🫒','🍃']):st===1?['🌸','🍃']:st===2?(mosche?['🪰','🍃']:['🍃']):['🍃','❄️'];
+ spruzzo(x,y,e,4+Math.min(COMBO,8));sfx('pop');
+ if(COMBO>=3){const c=document.createElement('div');c.className='combo';c.textContent='×'+COMBO;c.style.left=x+'px';c.style.top=(r.top-6)+'px';c.style.fontSize=Math.min(16+COMBO*1.6,40)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),1000)}
+ S.taps=(S.taps||0)+1;const h=$('.hand');if(h)h.remove();
+ if(!S.y.oro&&S.taps>6&&Math.random()<.04){S.y.oro=1;addXP(5);setTimeout(()=>{spruzzo(x,y,['✨','🌟'],10);sfx('gold');toast('✨ Oliva d’oro · +5 ⭐');hud()},250);save()}
+ if(S.taps>=30&&!S.fl.amico){S.fl.amico=1;addXP(15);setTimeout(()=>{celebra('🫶','Amico degli ulivi','+15 ⭐');hud()},300);save()}
+ if(S.taps%10===0)save()}
 const CH={};
 function chart(id,cfg){const el=document.getElementById(id);if(!el)return;cfg.hover=null;CH[id]=cfg;drawC(id);if(el._b)return;el._b=1;
  const mv=e=>{const c=CH[id];if(!c||!c.n)return;const r=el.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;let i=c.bar?Math.floor(f*c.n):Math.round(f*(c.n-1));i=clamp(i,0,c.n-1);if(i!==c.hover){c.hover=i;requestAnimationFrame(()=>drawC(id))}};
@@ -364,9 +447,14 @@ function confetti(n=140){if(matchMedia('(prefers-reduced-motion: reduce)').match
 function countUp(el,to,pre='',suf=''){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=pre+it(to)+suf;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=pre+it(to*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
 
 /* ============ 3) INTERFACCIA ============ */
-let BACKFN=null,sheetFn=null,LASTV='',ONB={scen:'eredita',giovane:true};
+let BACKFN=null,sheetFn=null,LASTV='',JUST=null,ONB={scen:'eredita',giovane:true};
 function hud(){if(!S||!S.started||S.fallito){$('#hud').style.display='none';return}$('#hud').style.display='';const{L,N,i}=xpLiv(),pct=N?(S.xp-L[0])/(N[0]-L[0])*100:100;
- $('#hud').innerHTML=`<button class="res cash${S.cassa<0?' neg':''}" id="cash" data-act="tab" data-v="conti"><i>💶</i>${eur(S.cassa)}</button><button class="res" data-act="magazzino"><i>🫙</i>${it(S.stock.kg)}</button><button class="res" data-act="tab" data-v="conti"><i>📈</i>${it(S.prezzo,2)}</button><button class="res lv" data-act="tab" data-v="trofei"><i>${L[2]}</i>${i+1}<u style="width:${pct}%"></u></button>`}
+ $('#hud').innerHTML=`<button class="res cash${S.cassa<0?' neg':''}" id="cash" data-act="tab" data-v="conti"><i>💶</i><span id="cashv">${eur(SHOWN??S.cassa)}</span></button><button class="res" id="jar" data-act="magazzino"><i>🫙</i>${it(S.stock.kg)}</button><button class="res" data-act="tab" data-v="conti"><i>📈</i>${it(S.prezzo,2)}</button><button class="res lv" data-act="tab" data-v="trofei"><i>${L[2]}</i>${i+1}<u style="width:${pct}%"></u></button>`;cassaAnim()}
+/* la cassa conta da sola fino al nuovo valore */
+let SHOWN=null,CT=0;
+function cassaAnim(){const to=S.cassa;if(SHOWN==null||ridotto()){SHOWN=to;const x=$('#cashv');if(x)x.textContent=eur(to);return}const from=SHOWN;if(Math.abs(to-from)<1)return;
+ const tok=++CT,t0=performance.now()+(to>from?380:0),b=$('#cash');if(b){b.classList.remove('up','dn');void b.offsetWidth;b.classList.add(to>from?'up':'dn')}
+ (function f(t){if(tok!==CT)return;const k=clamp((t-t0)/750,0,1),e=1-Math.pow(1-k,3);SHOWN=from+(to-from)*e;const x=$('#cashv');if(x)x.textContent=eur(SHOWN);if(k<1)requestAnimationFrame(f);else SHOWN=to})(performance.now())}
 const hills=s=>`<svg class="hills" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 40 Q80 10 160 34 T320 28 T400 30 V70 H0Z" fill="${['#8fa58a','#7fbf5a','#a9b65a','#9a8a4a'][s]}" opacity=".85"/><path d="M0 55 Q100 35 200 52 T400 48 V70 H0Z" fill="${['#6f8a67','#5aa53b','#8a9a3a','#7d6a35'][s]}"/></svg>`;
 const fx=s=>Array.from({length:7},(_,i)=>`<span class="fx" style="left:${8+i*13}%;animation-duration:${4+i%3*1.5}s;animation-delay:${-i*.9}s">${STAGIONI[s].fx}</span>`).join('');
 function treesSVG(p){const n=p.tipo==='nudo'?0:clamp(Math.round(p.ha*(p.tipo==='superintensivo'?3:p.tipo==='intensivo'?2:1.4)),3,16),cols=Math.min(n,p.tipo==='tradizionale'?4:6),young=TIPI[p.tipo].eta&&p.eta<TIPI[p.tipo].eta.length-1,h=p.salute,leaf=`hsl(${70+(h-30)/70*30},${30+h/4}%,${40-(h-30)/10}%)`;
@@ -376,6 +464,63 @@ function treesSVG(p){const n=p.tipo==='nudo'?0:clamp(Math.round(p.ha*(p.tipo==='
   g+=`<ellipse cx="${x}" cy="${y+R*.9}" rx="${R*.9}" ry="${R*.3}" fill="#000" opacity=".12"/><rect x="${x-1.5}" y="${y}" width="3" height="${R}" fill="#6d4c2f"/><circle cx="${x}" cy="${y}" r="${R}" fill="${leaf}"/>`;
   if(S.st===3&&!young)for(let o=0;o<(p.carica?4:2);o++)g+=`<circle cx="${x-R*.5+o*R*.35}" cy="${y+(o%2?2:-3)}" r="2.2" fill="#3b2a4a"/>`}
  return`<svg viewBox="0 0 200 92" preserveAspectRatio="xMidYMid slice"><rect width="200" height="92" fill="${soil}"/>${g}</svg>`}
+/* ============ la tenuta vista dall'alto: si tocca tutto ============ */
+const hr=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)%1000/1000};
+const SKY=[['#7d93ad','#cdd7e2'],['#5fb2ec','#d4efff'],['#2f8fe0','#ffe4a0'],['#c9733b','#f6cf8e']],HILL=['#9fb09b','#8fcf6a','#c2c070','#b49a5e'],GRD=['#8fa58a','#7dbb55','#c2b162','#a8905a'],SOIL=['#aab595','#a5d46f','#ddc985','#cfae74'];
+function cielo(st){let s='';const sun=[null,[338,40,15,'#ffe27a'],[330,42,21,'#ffe066'],[322,74,17,'#ffb04d']][st];
+ if(sun){if(st===2)s+=`<g class="spin">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return`<line x1="${(sun[0]+Math.cos(a)*28).toFixed(1)}" y1="${(sun[1]+Math.sin(a)*28).toFixed(1)}" x2="${(sun[0]+Math.cos(a)*37).toFixed(1)}" y2="${(sun[1]+Math.sin(a)*37).toFixed(1)}" stroke="#ffe066" stroke-width="3" stroke-linecap="round" opacity=".85"/>`}).join('')}</g>`;
+  s+=`<circle cx="${sun[0]}" cy="${sun[1]}" r="${sun[2]+9}" fill="${sun[3]}" opacity=".25"/><circle cx="${sun[0]}" cy="${sun[1]}" r="${sun[2]}" fill="${sun[3]}"/>`}
+ const cl=[[3,'#e9edf2'],[2,'#fff'],[1,'#fff'],[2,'#fff3e0']][st];
+ for(let i=0;i<cl[0];i++)s+=`<g class="cloud" style="animation-duration:${55+i*19}s;animation-delay:-${i*23+8}s"><g transform="translate(0 ${24+i*19}) scale(${.8+i%2*.35})" fill="${cl[1]}" opacity=".93"><ellipse cx="0" cy="10" rx="26" ry="9"/><circle cx="-8" cy="4" r="10"/><circle cx="8" cy="1" r="13"/></g></g>`;
+ if(st===1||st===3)s+=`<g class="bird" style="animation-delay:-11s"><path d="M0 52 q4 -4 8 0 q4 -4 8 0 M22 45 q3 -3 6 0 q3 -3 6 0" stroke="#3a3a3a" stroke-width="1.3" fill="none" opacity=".6"/></g>`;
+ return s}
+function albero(R,p,leaf,st,young,done){const f=v=>(v*R).toFixed(1);let s=p.tipo==='tradizionale'&&!young?`<path d="M${f(-.24)} 0 C${f(-.04)} ${f(-.42)} ${f(-.36)} ${f(-.72)} ${f(-.12)} ${f(-1.08)} L${f(.14)} ${f(-1.08)} C${f(.32)} ${f(-.62)} ${f(.02)} ${f(-.4)} ${f(.26)} 0Z" fill="#6b4a2e"/>`:`<rect x="${f(-.07)}" y="${f(-1.05)}" width="${f(.14)}" height="${f(1.05)}" fill="#6b4a2e"/>`;
+ s+=`<g fill="${leaf}"><circle cx="${f(-.46)}" cy="${f(-1.28)}" r="${f(.62)}"/><circle cx="${f(.46)}" cy="${f(-1.32)}" r="${f(.6)}"/><circle cx="0" cy="${f(-1.66)}" r="${f(.7)}"/></g><circle cx="${f(-.22)}" cy="${f(-1.86)}" r="${f(.32)}" fill="#fff" opacity=".22"/>`;
+ if(!young&&st===3&&!done)[[-.5,-1.15],[.38,-1.22],[0,-1.5],[-.22,-1.95],[.5,-1.62],[-.72,-1.45]].slice(0,p.carica?6:3).forEach(([a,b],i)=>s+=`<circle cx="${f(a)}" cy="${f(b)}" r="${Math.max(1.3,R*.12).toFixed(1)}" fill="${i%3===2?'#7d8f2a':'#3b2647'}"/>`);
+ if(!young&&st===1)[[-.4,-1.4],[.3,-1.6],[.1,-1.15],[-.1,-1.92],[.55,-1.3]].forEach(([a,b])=>s+=`<circle cx="${f(a)}" cy="${f(b)}" r="${Math.max(1,R*.08).toFixed(1)}" fill="#fffbe6"/>`);
+ return s}
+const omino=(e,x,y,w,fs,id)=>`<text class="drive" x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs}" style="--d:${Math.max(10,w-fs).toFixed(0)}px;animation-delay:-${(hr(id+'w')*8).toFixed(1)}s">${e}</text>`;
+/* un campo: muretto a secco, alberi, lavori in corso (live = è un tuo campo quest'anno) */
+function campo(p,x,y,W,H,live,lab){const st=S.st,sc=live?S.y.scelte:{},T=TIPI[p.tipo],nudo=p.tipo==='nudo',young=!nudo&&T.eta&&p.eta<T.eta.length-1,h=p.salute||80,done=live&&S.y.rdone,I=2.5;
+ let leaf=`hsl(${75+(h-30)/70*25|0},${25+h/5|0}%,${44-(h-30)/14|0}%)`;
+ if(live&&sc.mosca==='caolino'&&(st===2||st===3&&!done))leaf='#dde2d2';else if(live&&st===1&&sc.rame==='si')leaf='#6e9f9a';
+ let g=`<rect x="${x+I}" y="${y+I}" width="${W-I*2}" height="${H-I*2}" rx="12" fill="${SOIL[st]}" stroke="#ddd3bf" stroke-width="5" stroke-dasharray="7 2.5"/><rect x="${x+I+3}" y="${y+I+3}" width="${W-I*2-6}" height="${H-I*2-6}" rx="9" fill="none" stroke="#9c927c" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>`;
+ const ax=x+12,ay=y+(lab?14:10),aw=W-24,ah=H-(lab?46:20);
+ for(let k=0;k<6;k++){const tx=(ax+hr(p.id+'t'+k)*aw).toFixed(1),ty=(ay+8+hr(p.id+'u'+k)*ah).toFixed(1);g+=`<path d="M${tx} ${ty} l-2 -4 M${tx} ${ty} l0 -5 M${tx} ${ty} l2 -4" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`}
+ if(nudo){for(let i=1;i<6;i++){const yy=(ay+i*ah/6).toFixed(1);g+=`<path d="M${ax} ${yy} Q${ax+aw/2} ${yy-4} ${ax+aw} ${yy}" stroke="#8d6e4a" stroke-width="2.5" fill="none" opacity=".45"/>`}g+=`<text x="${x+W/2}" y="${ay+ah/2+8}" font-size="${lab?22:34}" text-anchor="middle" opacity=".85">🌱</text>`}
+ else{const wide=W>150,n=clamp(Math.round(p.ha*(p.tipo==='superintensivo'?3:p.tipo==='intensivo'?2:1.2)),3,wide?12:8),ct=Math.min(n,p.tipo==='tradizionale'?(wide?4:3):(wide?6:4)),rows=Math.ceil(n/ct),cw=aw/ct,rh=ah/rows,Rm=lab?15:22,rowsY=[];
+  for(let k=0;k<n;k++){const r=k/ct|0,c=k%ct,R=Math.min(cw*.42,rh/2.45,Rm)*(young?.55:1)*(p.tipo==='superintensivo'?.85:1),tx=ax+(c+.5)*cw+(p.tipo==='tradizionale'?(r%2?.09:-.09)*cw:0),ty=ay+(r+.5)*rh+R*1.17;
+   if(c===0)rowsY.push(ty);
+   g+=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)})"><ellipse rx="${(R*.95).toFixed(1)}" ry="${(R*.24).toFixed(1)}" fill="#000" opacity=".16"/>${done&&st===3&&!young?`<ellipse rx="${(R*1.25).toFixed(1)}" ry="${(R*.42).toFixed(1)}" fill="#2f7d32" opacity=".45"/>`:''}<g class="tree" data-act="tree" data-id="${p.id}" style="animation-delay:-${(hr(p.id+k)*5).toFixed(2)}s">${albero(R,p,leaf,st,young,done)}</g></g>`}
+  if(live){const bot=ay+ah;
+   if(st===0&&sc.potatura&&sc.potatura!=='nessuna'){for(let i=0;i<3;i++){const bx=(ax+hr(p.id+'b'+i)*aw*.85).toFixed(1),by=(ay+ah*(.35+hr(p.id+'c'+i)*.6)).toFixed(1);g+=`<path d="M${bx} ${by} l7 -2 M${+bx+1} ${+by+1} l6 1 M${+bx+2} ${+by-1} l4 -3" stroke="#7a5638" stroke-width="1.4" stroke-linecap="round"/>`}g+=omino('🧑‍🌾',ax,bot,aw,13,p.id)}
+   if(st===1&&sc.concime&&sc.concime!=='nessuna')g+=omino('🚜',ax,bot+2,aw,16,p.id);
+   if(st===2&&p.irriguo&&sc.irrigazione&&sc.irrigazione!=='nessuna'){rowsY.forEach(yy=>g+=`<line x1="${ax}" y1="${(yy+1).toFixed(1)}" x2="${ax+aw}" y2="${(yy+1).toFixed(1)}" stroke="#1e88e5" stroke-width="1.3" opacity=".75"/>`);for(let i=0;i<(sc.irrigazione==='piena'?6:3);i++)g+=`<text class="drip" x="${(ax+hr(p.id+'d'+i)*aw).toFixed(1)}" y="${(rowsY[i%rowsY.length]+2).toFixed(1)}" font-size="7" style="animation-delay:-${(i*.37).toFixed(2)}s">💧</text>`}
+   if((st===2||st===3&&!done)&&(!sc.mosca||sc.mosca==='nessuna'))for(let i=0;i<Math.max(1,Math.round(S.y.moscaInt*8));i++)g+=`<text class="buzz" x="${(ax+hr(p.id+'f'+i)*aw).toFixed(1)}" y="${(ay+12+hr(p.id+'g'+i)*ah*.7).toFixed(1)}" font-size="9.5" style="animation-delay:-${(i*.41).toFixed(2)}s">🪰</text>`;
+   if(st===3&&done)g+=`<text x="${(x+W-34).toFixed(1)}" y="${bot.toFixed(1)}" font-size="13">🧺</text><text x="${(x+W-50).toFixed(1)}" y="${(bot+3).toFixed(1)}" font-size="13">🧺</text>`}}
+ if(lab){const mx=W>150?16:9,nm=p.nome.length>mx?p.nome.slice(0,mx-1)+'…':p.nome,by=y+H-28;
+  g+=`<rect x="${x+7}" y="${by}" width="${W-14}" height="20" rx="10" fill="rgba(255,255,255,.9)"/><text x="${x+15}" y="${by+14}" font-size="11.5" font-weight="800" fill="#1c1c1e">${esc(nm)}</text><text x="${x+W-15}" y="${by+14}" font-size="11" font-weight="700" fill="#6c6c70" text-anchor="end">${it(p.ha)} ha${p.irriguo&&W>150?' 💧':''}</text>`;
+  const bd=nudo?'🟫':young?'🌱':p.carica?'🫒':'🍃';g+=`<circle cx="${x+W-16}" cy="${y+16}" r="11" fill="rgba(255,255,255,.88)"/><text x="${x+W-16}" y="${y+20.5}" font-size="12" text-anchor="middle">${bd}</text>`;
+  if(p.possesso==='affitto')g+=`<circle cx="${x+16}" cy="${y+16}" r="11" fill="rgba(255,255,255,.88)"/><text x="${x+16}" y="${y+20.5}" font-size="11" text-anchor="middle">📝</text>`}
+ return g}
+const campoSVG=(p,live,W=360,H=170)=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.nome||'Campo')}">${campo(p,0,0,W,H,live,false)}</svg>`;
+function masseria(x,y,W,H){const m=MACCHINE.filter(z=>S.macchine[z.id]),bw=W*.56,bh=H*.42,bx=x+W*.1,by=y+18,chx=bx+bw*.78,I=2.5;
+ let g=`<rect x="${x+I}" y="${y+I}" width="${W-I*2}" height="${H-I*2}" rx="12" fill="#e9dfc6" stroke="#ddd3bf" stroke-width="5" stroke-dasharray="7 2.5"/>`;
+ for(let i=0;i<3;i++)g+=`<circle class="smoke" cx="${chx+2.5}" cy="${by-9}" r="3.2" fill="#fff" style="animation-delay:-${(i*.85).toFixed(2)}s"/>`;
+ g+=`<rect x="${chx}" y="${by-7}" width="5" height="8" fill="#d8ccb2"/><rect x="${bx}" y="${by+bh*.28}" width="${bw*.62}" height="${bh*.72}" fill="#f8f3e8" stroke="#cbbd9c"/><rect x="${bx+bw*.55}" y="${by}" width="${bw*.45}" height="${bh}" fill="#fcf9f1" stroke="#cbbd9c"/>
+ <path d="M${bx+bw*.14} ${by+bh} v${-bh*.3} a${bw*.09} ${bw*.09} 0 0 1 ${bw*.18} 0 v${bh*.3}Z" fill="#7a5638"/><rect x="${bx+bw*.66}" y="${by+bh*.2}" width="${bw*.1}" height="${bh*.16}" fill="#5b7083"/><rect x="${bx+bw*.82}" y="${by+bh*.2}" width="${bw*.1}" height="${bh*.16}" fill="#5b7083"/><rect x="${bx+bw*.74}" y="${by+bh*.58}" width="${bw*.12}" height="${bh*.2}" fill="#5b7083"/>`;
+ const R=Math.min(10,W*.07);g+=`<g transform="translate(${(x+W*.83).toFixed(1)} ${(by+bh).toFixed(1)})"><ellipse rx="${R}" ry="${R*.25}" fill="#000" opacity=".15"/><g class="tree" data-act="tree" data-id="m">${albero(R,{tipo:'tradizionale',carica:true},'hsl(95,40%,36%)',S.st,false,!!S.y.rdone)}</g></g>`;
+ if(m.length)g+=`<text x="${x+10}" y="${y+H-36}" font-size="${W>150?18:14}">${m.map(z=>z.e).join('')}</text>`;
+ const by2=y+H-28;g+=`<rect x="${x+7}" y="${by2}" width="${W-14}" height="20" rx="10" fill="rgba(255,255,255,.9)"/><text x="${x+15}" y="${by2+14}" font-size="11.5" font-weight="800" fill="#1c1c1e">Masseria</text><text x="${x+W-15}" y="${by2+14}" font-size="11" text-anchor="end">🛒</text>`;
+ return g}
+function mappa(){const st=S.st,ps=S.parcelle,n=ps.length+2,cols=n<=4?2:3,G=12,W=(400-G*(cols+1))/cols,H=cols===2?142:116,TOP=112,rows=Math.ceil(n/cols),HT=TOP+8+rows*(H+G)+2-((n-1)%cols===0?H-54:0),pos=i=>({x:G+(i%cols)*(W+G),y:TOP+8+Math.floor(i/cols)*(H+G)});
+ let s=`<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[st][0]}"/><stop offset="1" stop-color="${SKY[st][1]}"/></linearGradient></defs><rect width="400" height="${TOP+20}" fill="url(#skyg)"/>${cielo(st)}
+ <path d="M0 ${TOP-20} Q70 ${TOP-46} 150 ${TOP-22} T300 ${TOP-28} T400 ${TOP-24} V${TOP+10} H0Z" fill="${HILL[st]}" opacity=".95"/><path d="M0 ${TOP-4} Q110 ${TOP-24} 220 ${TOP-6} T400 ${TOP-8} V${HT} H0Z" fill="${GRD[st]}"/>`;
+ let o=pos(0);s+=`<g class="fld" data-act="tab" data-v="negozio">${masseria(o.x,o.y,W,H)}</g>`;
+ ps.forEach((p,i)=>{const q=pos(i+1);s+=`<g class="fld" data-act="parc" data-id="${p.id}">${campo(p,q.x,q.y,W,H,true,true)}</g>`});
+ o=pos(n-1);const solo=(n-1)%cols===0,aw2=solo?400-G*2:W,ah2=solo?54:H;s+=`<g class="fld" data-act="tab" data-v="negozio"><rect x="${o.x+3}" y="${o.y+3}" width="${aw2-6}" height="${ah2-6}" rx="12" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-dasharray="8 6"/>${solo?`<text x="${o.x+aw2/2}" y="${o.y+ah2/2+5}" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">🪧  ${ps.length?'Più terra':'Il primo campo'}</text>`:`<text x="${o.x+W/2}" y="${o.y+H/2}" font-size="30" text-anchor="middle">🪧</text><text x="${o.x+W/2}" y="${o.y+H/2+24}" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">${ps.length?'Più terra':'Il primo campo'}</text>`}</g>`;
+ const fi=ps.findIndex(p=>p.tipo!=='nudo');if(fi>=0&&!S.taps){const q=pos(fi+1);s+=`<text class="hand" x="${q.x+W*.5}" y="${q.y+H*.55}" font-size="24" text-anchor="middle">👆</text>`}
+ return`<section class="map">${fx(st)}<div class="mt"><div class="dots">${STAGIONI.map((x,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><h1><small>${esc(S.nome)} · anno ${S.anno}</small>${STAGIONI[st].n} ${annoN()}</h1></div><svg viewBox="0 0 400 ${HT}" role="img" aria-label="La tua tenuta">${s}</svg></section>`}
 function vBenvenuto(){return`<section style="text-align:center;padding:calc(env(safe-area-inset-top) + 30px) 0 6px"><div style="font-size:84px;animation:bob 3s ease-in-out infinite">🫒</div><h1 style="font-size:40px;font-weight:900;margin:6px 0 2px">Uliveto</h1><p class="mut" style="font-weight:600">La tua tenuta in Alta Murgia</p></section>
  <input class="name" id="nome" placeholder="Nome della tenuta" maxlength="22" value="${esc(ONB.nome||'')}">
  <h2>Come inizi</h2><div class="pick">${SCENARI.map(s=>`<button class="card2" data-act="scen" data-v="${s.id}" aria-pressed="${ONB.scen===s.id}"><span class="ic">${s.e}</span><b>${s.t}</b><small>${s.d}</small><em style="color:var(--oil)">${'★'.repeat(s.stelle)}<span style="color:var(--fill)">${'★'.repeat(3-s.stelle)}</span></em></button>`).join('')}</div>
@@ -383,16 +528,14 @@ function vBenvenuto(){return`<section style="text-align:center;padding:calc(env(
  <button class="go" data-act="start">▶ Gioca</button><button class="btn gray" data-act="imp">📂 Carica partita</button>`}
 function vTenuta(){if(!S||!S.started)return vBenvenuto();if(S.fallito)return`<section class="mega" style="padding-top:60px"><div class="e">📉</div><h3>Tenuta chiusa</h3><p class="mut">Debiti più alti di quello che possiedi.</p><button class="go" data-act="restart">↻ Nuova partita</button></section>`;
  const A=azioni(),m=missione(),done=A.filter(fatta).length,first=A.find(a=>!fatta(a)),nx=STAGIONI[(S.st+1)%4],hintId=m&&m[4]&&A.some(a=>a.id===m[4]&&!fatta(a))?m[4]:first&&first.id;
- return`<section class="scene s${S.st}">${fx(S.st)}<div class="dots">${STAGIONI.map((x,i)=>`<i class="${i<=S.st?'on':''}"></i>`).join('')}</div><span class="big">${STAGIONI[S.st].e}</span>${hills(S.st)}<h1><small>${esc(S.nome)} · anno ${S.anno}</small>${STAGIONI[S.st].n} ${annoN()}</h1></section>
+ return`${mappa()}
  ${m?`<button class="quest" data-act="quest"><span class="q">${m[1]}</span><span class="t"><small>Missione</small><b>${m[2]}</b></span><span class="rw">+25 ⭐</span></button>`:''}
  ${S.xy===1?`<button class="quest" data-act="lez" data-id="xylella" style="box-shadow:inset 0 0 0 2px var(--orange)"><span class="q">🦠</span><span class="t"><b>Zona Xylella</b></span><span class="rw" style="color:var(--orange)">!</span></button>`:''}
- ${A.length?`<div class="tiles">${A.map(a=>{const sel=S.y.scelte[a.id],o=sel!=null&&a.o?a.o.find(x=>x.v===sel):null;return`<button class="tile${fatta(a)?' done':' todo'}${a.id===hintId?' hint':''}" data-act="${a.speciale?'raccolta':'azione'}" data-id="${a.id}"><span class="ic">${o?o.e:a.e}</span><b>${a.l}</b><small>${a.speciale?(S.y.raccolto?it(S.y.raccolto.q||RC&&RC.res&&RC.res.q||0)+' q':'≈ '+it(stimaQ())+' q'):o?(o.c?keur(o.c):o.l):a.info||'tocca'}</small></button>`}).join('')}</div>`:''}
- <button class="go" data-act="avanza" ${done<A.length?'disabled':''}>${S.st===3?'🏁 Chiudi l’anno':`${nx.e} ${nx.n}`}</button>
- <h2>I tuoi campi<small>${it(ettari())} ha</small></h2><div class="farm">${S.parcelle.map(p=>`<button class="plot" data-act="parc" data-id="${p.id}">${treesSVG(p)}<span class="tag">${p.tipo==='nudo'?'🟫 da piantare':TIPI[p.tipo].eta&&p.eta<TIPI[p.tipo].eta.length-1?'🌱 giovane':(p.carica?'🫒 carica':'🍃 scarica')}${p.possesso==='affitto'?' · affitto':''}</span><span class="lab"><b>${esc(p.nome)}</b><small>${it(p.ha)} ha${p.irriguo?' 💧':''}</small></span></button>`).join('')}<button class="plot add" data-act="tab" data-v="negozio"><i>🪧</i>Terreni</button></div>
- ${Object.keys(S.macchine).length?`<h2>Il cortile</h2><button class="list row" data-act="tab" data-v="negozio" style="font-size:34px;letter-spacing:6px;justify-content:center">🏠 ${MACCHINE.filter(x=>S.macchine[x.id]).map(x=>x.e).join(' ')}</button>`:''}`}
+ ${A.length?`<div class="tiles">${A.map(a=>{const sel=S.y.scelte[a.id],o=sel!=null&&a.o?a.o.find(x=>x.v===sel):null;return`<button class="tile${fatta(a)?' done':' todo'}${a.id===hintId?' hint':''}${a.id===JUST?' just':''}" data-act="${a.speciale?'raccolta':'azione'}" data-id="${a.id}"><span class="ic">${o?o.e:a.e}</span><b>${a.l}</b><small>${a.speciale?(S.y.raccolto?it(S.y.raccolto.q||RC&&RC.res&&RC.res.q||0)+' q':'≈ '+it(stimaQ())+' q'):o?(o.c?keur(o.c):o.l):a.info||'tocca'}</small></button>`}).join('')}</div>`:''}
+ <button class="go${A.length&&done===A.length?' ready':''}" data-act="avanza" ${done<A.length?'disabled':''}>${S.st===3?'🏁 Chiudi l’anno':`${nx.e} ${nx.n}`}</button>`}
 function vNegozio(){if(!S||!S.started)return vBenvenuto();const nudi=S.parcelle.filter(p=>p.tipo==='nudo');
  return`<h1 style="font-size:32px;font-weight:900;margin:14px 0 4px">🛒 Negozio</h1>
- ${S.stock.kg>0?`<div class="list" style="margin-top:8px"><div class="row"><span class="ic">🫙</span><span class="t"><b>${it(S.stock.kg)} kg</b><small>${S.stock.cat}</small></span><button class="chip" data-act="vendistock">Vendi ${keur(valoreStock())}</button></div></div>`:''}
+ ${S.stock.kg>0?`<div class="list" style="margin-top:8px"><div class="row"><span class="ic">🫙</span><span class="t"><b>${it(S.stock.kg)} kg</b><small>${S.stock.cat}</small></span><button class="chip" data-act="magazzino">Vendi ${keur(valoreStock())}</button></div></div>`:''}
  <h2>Terreni<small>nuovi ogni anno</small></h2><div class="farm">${S.offerte.map(o=>{const p={...o,carica:true};return`<button class="plot" data-act="offerta" data-id="${o.id}">${treesSVG(p)}<span class="tag">${o.tipo==='nudo'?'🟫 nudo':o.tipo==='intensivo'?'🌿 intensivo':'🌳 secolare'}${o.irriguo?' 💧':''}</span><span class="lab"><b>${it(o.ha)} ha</b><small>${keur(o.ha*o.prezzoHa)}</small></span></button>`}).join('')}</div>
  ${nudi.length?`<h2>Da piantare</h2><div class="list">${nudi.map(p=>`<button class="row" data-act="impianta" data-id="${p.id}"><span class="ic">🌱</span><span class="t"><b>${esc(p.nome)}</b><small>${it(p.ha)} ha</small></span><span class="chip">Pianta</span></button>`).join('')}</div>`:''}
  <h2>Macchine</h2><div class="pick">${MACCHINE.map(m=>{const has=S.macchine[m.id],ok=!m.req||S.macchine[m.req];return`<button class="card2" data-act="macchina" data-id="${m.id}" ${has||!ok||m.p>S.cassa?'disabled':''} style="${has?'opacity:1;box-shadow:0 0 0 3px var(--acc)':''}"><span class="ic">${m.e}</span><b>${m.n}</b><small>${!ok?'serve 🚜':m.d}</small><em class="${has?'own':''}">${has?'✓ tua':keur(m.p)}</em></button>`}).join('')}</div>
@@ -406,7 +549,7 @@ function vConti(){if(!S||!S.started)return vBenvenuto();const A=S.anni,k=S.ui||'
  <div class="duo" style="margin-top:0"><div><small>Patrimonio</small><b>${keur(patrimonio())}</b></div><div><small>Debiti</small><b class="${debito()?'cost':''}">${keur(debito())}</b></div></div>
  <div class="list" style="padding:12px;margin-top:10px"><div class="seg">${[['patr','Patrimonio'],['cassa','Cassa'],['prezzo','Olio €/kg']].map(([v,l])=>`<button data-act="gser" data-v="${v}" aria-pressed="${k===v}">${l}</button>`).join('')}</div><div class="fig" id="chP"></div></div>
  ${A.length?`<h2>Gli anni</h2><div class="list" style="padding:12px"><div class="fig" id="chU"></div></div><div class="list" style="margin-top:10px">${[...A].reverse().map((a,i)=>`<button class="row" data-act="anno" data-i="${A.length-1-i}"><span class="ic">${a.utile>0?'🫒':'🍂'}</span><span class="t"><b>${a.anno}</b><small>${it(a.kg)} kg · ${a.cat}</small></span><span class="v"><span class="${a.utile<0?'cost':'gain'}">${a.utile<0?'':'+'}${keur(a.utile)}</span><br><small style="color:var(--oil)">${'★'.repeat(a.stelle)}</small></span></button>`).join('')}</div>`:''}
- <h2>Partita</h2><div class="list"><button class="row" data-act="export"><span class="ic">💾</span><span class="t"><b>Salva su file</b></span></button><button class="row" data-act="imp"><span class="ic">📂</span><span class="t"><b>Carica</b></span></button><button class="row" data-act="restart"><span class="ic">↻</span><span class="t"><b style="color:var(--red)">Nuova partita</b></span></button></div><p class="mut" style="font-size:12px;text-align:center;margin-top:10px">Uliveto ${VER} · numeri indicativi 2025-2026</p>`}
+ <h2>Partita</h2><div class="list"><button class="row" data-act="audio"><span class="ic">${S.audio===false?'🔇':'🔊'}</span><span class="t"><b>Suoni</b></span><span class="tog" aria-pressed="${S.audio!==false}"></span></button><button class="row" data-act="export"><span class="ic">💾</span><span class="t"><b>Salva su file</b></span></button><button class="row" data-act="imp"><span class="ic">📂</span><span class="t"><b>Carica</b></span></button><button class="row" data-act="restart"><span class="ic">↻</span><span class="t"><b style="color:var(--red)">Nuova partita</b></span></button></div><p class="mut" style="font-size:12px;text-align:center;margin-top:10px">Uliveto ${VER} · numeri indicativi 2025-2026</p>`}
 function vTrofei(){if(!S||!S.started)return vBenvenuto();const{L,N,i}=xpLiv(),ids=Object.keys(LEZ);
  return`<h1 style="font-size:32px;font-weight:900;margin:14px 0 8px">🏆 Trofei</h1>
  <div class="list row" style="cursor:default"><span class="ic" style="font-size:40px">${L[2]}</span><span class="t"><b style="font-size:20px">Livello ${i+1} · ${L[1]}</b><small>${it(S.xp)} ⭐${N?' · prossimo a '+N[0]:''}</small><span style="display:block;height:8px;border-radius:4px;background:var(--fill);margin-top:6px;overflow:hidden"><i style="display:block;height:100%;width:${N?clamp((S.xp-L[0])/(N[0]-L[0])*100,0,100):100}%;background:var(--acc)"></i></span></span></div>
@@ -415,14 +558,14 @@ function vTrofei(){if(!S||!S.started)return vBenvenuto();const{L,N,i}=xpLiv(),id
 const V={tenuta:vTenuta,negozio:vNegozio,conti:vConti,trofei:vTrofei};
 function render(){const h=location.hash.slice(1),k=V[h]?h:'tenuta',v=$('#view');hud();document.querySelectorAll('#tabs a').forEach(a=>{a.classList.toggle('on',a.getAttribute('href')==='#'+k);const nb=a.querySelector('.nb');if(nb)nb.remove()});
  if(S&&S.started&&S.nuove)$('#tabs a[href="#trofei"]').insertAdjacentHTML('beforeend',`<span class="nb">${S.nuove}</span>`);
- Object.keys(CH).forEach(x=>delete CH[x]);v.innerHTML=V[k]();if(k!==LASTV){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');LASTV=k}else v.classList.remove('enter');
+ Object.keys(CH).forEach(x=>delete CH[x]);v.innerHTML=V[k]();JUST=null;if(k!==LASTV){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');LASTV=k}else v.classList.remove('enter');
  if(k==='conti'&&S&&S.started)charts();if(sheetFn)$('#sc').innerHTML=sheetFn()}
 function charts(){const H=S.hist,k=S.ui||'patr',col={patr:'var(--acc)',cassa:'var(--blue)',prezzo:'var(--oil)'}[k];
  chart('chP',{vals:H.map(h=>h[k]),labels:H.map(h=>h.t),color:col,tip:i=>`${H[i].t}<br><b>${k==='prezzo'?it(H[i].prezzo,2)+' €/kg':eur(H[i][k])}</b>`});
  if(S.anni.length)chart('chU',{bar:1,vals:S.anni.map(a=>Math.round(a.utile)),labels:S.anni.map(a=>String(a.anno)),color:'var(--acc)',tip:i=>`${S.anni[i].anno}<br><b>${eur(S.anni[i].utile)}</b>`})}
 
 /* ============ fogli ============ */
-function openSh(fn){sheetFn=fn;$('#sc').innerHTML=fn();$('#sheet').hidden=false;$('#sc').scrollTop=0}
+function openSh(fn){sheetFn=fn;$('#sc').innerHTML=fn();$('#sheet').hidden=false;$('#sc').scrollTop=0;if(S&&S.started)hud()}
 function closeSh(){BLOCK=false;BACKFN=null;sheetFn=null;$('#sheet').hidden=true;render()}
 const head=(ic,t,lez)=>`<div class="grab"></div><div class="sh"><span class="ic">${ic}</span><h3>${t}</h3>${lez?`<button class="qm" data-act="lez" data-id="${lez}" aria-label="Perché conta">📘</button>`:''}</div>`;
 function shAzione(id){return()=>{const a=azioni().find(x=>x.id===id),sel=S.y.scelte[id];return head(a.e,a.l,a.lez)+`<div class="pick">${a.o.map(o=>`<button class="card2" data-act="scegli" data-id="${id}" data-v="${o.v}" aria-pressed="${sel===o.v}"><span class="ic">${o.e}</span><b>${o.l}</b>${o.s?`<small>${o.s}</small>`:''}<em class="${o.c?'cost':'free'}">${o.c?eur(o.c):'gratis'}</em></button>`).join('')}</div>`}}
@@ -440,16 +583,24 @@ function shRaccolta(){const st=RC.step,dots=`<div class="steps">${[0,1,2,3,4].ma
   <button class="btn" data-act="raccogli" ${ok?'':'disabled'}>🧺 Raccogli!</button>`}
  if(st===2){const R=RC.res;return`<div class="grab"></div>${dots}<div class="field" id="field"><span class="tr" style="left:8%">🌳</span><span class="tr" style="left:38%">🌳</span><span class="tr" style="left:68%">🌳</span><span class="wk" style="left:20%">👷</span>${RC.ct||RC.mio?'<span class="wk" style="left:52%;animation-duration:1.6s">🚜</span>':''}</div>
   <div class="prog"><i id="rprog" style="width:${RC.animDone?100:0}%"></i></div><div style="display:flex;justify-content:space-between;font-weight:800"><span id="rday">${RC.animDone?'Giorno '+R.giorni:'Giorno 0'}</span><span id="rq">${RC.animDone?it(R.q)+' q':'0 q'}</span></div><p class="log" id="rlog"></p><div id="rfine">${RC.animDone?finRaccolta(R):''}</div>`}
- if(st===3){const R=RC.res,md=R.cat==='Extravergine'?['🥇','#ffd60a']:R.cat==='Vergine'?['🥈','#c0c0c0']:['🥉','#cd7f32'];return`<div class="grab"></div>${dots}<div class="mega"><div class="e">🏭</div><h3>Il tuo olio</h3><div class="n" id="kg">${it(R.kg)} kg</div><div class="medal" style="background:${md[1]}33">${md[0]} ${R.cat}</div><p class="mut" style="font-weight:700;margin-top:6px">resa ${it(R.resa,1)}% · qualità ${it(R.qual)}</p></div>
-  <div class="pick" style="margin-top:12px"><button class="card2" data-act="vendi" data-v="sfuso"><span class="ic">💰</span><b>Vendi</b><small>${it(S.prezzo*catF(R.cat),2)} €/kg</small><em class="gain">+${keur(R.kg*S.prezzo*catF(R.cat)*(S.bio>=3?1.15:1))}</em></button>
-  <button class="card2" data-act="vendi" data-v="magazzino"><span class="ic">🫙</span><b>Tieni</b><small>aspetta il prezzo</small><em class="free">in magazzino</em></button>
-  ${S.marchio.ok&&R.cat==='Extravergine'?`<button class="card2" data-act="vendi" data-v="bottiglie"><span class="ic">🍾</span><b>Bottiglie</b><small>${it(Math.min(R.kg*1.09,S.marchio.domanda))} L a ${it(prezzoBott(R.qual),2)} €</small><em class="gain">+${keur(Math.min(R.kg*1.09,S.marchio.domanda)*(prezzoBott(R.qual)-(S.macchine.imbottigliatrice?COSTI.confLinea:COSTI.conf))+Math.max(0,R.kg-S.marchio.domanda/1.09)*S.prezzo*catF(R.cat))}</em></button>`:''}</div>`}
- return`<div class="grab"></div>${dots}<div class="mega"><div class="e">🎉</div><h3>Raccolta finita</h3><div class="n" style="font-size:32px">${RC.fine||''}</div></div><button class="btn" data-act="rfine">Torna alla tenuta</button>`}
-const finRaccolta=R=>`<div class="mega"><div class="n">${it(R.q)} q</div><p class="mut" style="font-weight:700">${R.pioggia?R.pioggia+' giorni di pioggia · ':''}costo ${eur(R.costo)}</p></div><div class="pick"><button class="card2" data-act="fr" data-v="olive"><span class="ic">🫒</span><b>Vendi le olive</b><em class="gain">+${keur(R.q*Math.max(10,S.prezzo*R.resa*.8*catF(R.cat)-8))}</em></button><button class="card2" data-act="fr" data-v="olio"><span class="ic">🏭</span><b>Fai l’olio</b><em class="cost">−${keur(R.q*(S.macchine.frantoio?COSTI.moliturapropria:COSTI.molitura))}</em></button></div>`;
+ if(st===3){const R=RC.res,c=olioCalc(),md=R.cat==='Extravergine'?['🥇','#ffd60a']:R.cat==='Vergine'?['🥈','#c0c0c0']:['🥉','#cd7f32'];return`<div class="grab"></div>${dots}<div class="mega"><div class="e">🏭</div><div class="n" id="kg">${it(c.kg)} kg</div><div class="medal" style="background:${md[1]}33">${md[0]} ${R.cat}</div><p class="mut" style="font-weight:700;margin-top:6px">resa ${it(R.resa,1)}% · qualità ${it(R.qual)}</p></div>
+  <div class="mix"><div id="mixL">${mix3()}</div>
+  ${c.canB?`<label class="sl"><span style="opacity:.35">🍾</span><input type="range" id="sb" min="0" max="100" step="5" value="${RC.pb??100}" aria-label="Olio in bottiglia"><span>🍾</span></label>`:''}
+  <label class="sl"><span>🫙</span><input type="range" id="sv" min="0" max="100" step="5" value="${RC.ps??100}" aria-label="Olio da vendere sfuso"><span>💰</span></label>
+  <p class="mut" style="text-align:center;font-size:13px;font-weight:700">💰 ${it(c.prS,2)} €/kg${c.canB?' · 🍾 '+it(c.pb,2)+' €/L':''} · ${S.prezzo>=PREZZO_MEDIO?'📈 prezzo alto':'📉 prezzo basso'}</p></div>
+  <button class="btn" data-act="vendi">Conferma ▶</button>`}
+ return`<div class="grab"></div>${dots}<div class="mega"><div class="e">🎉</div><h3>Raccolta finita</h3><div style="font-size:21px;font-weight:800;line-height:1.5">${RC.fine||''}</div></div><button class="btn" data-act="rfine">Torna alla tenuta</button>`}
+function mixSp(){const R=RC.res,p=RC.pct??100,qO=R.q*p/100,qV=R.q-qO;
+ return`<div class="mixbar"><i style="width:${100-p}%;background:#7d8f2a"></i><i style="width:${p}%;background:var(--oil)"></i></div>
+ <div class="mixl"><div><span>🫒 ${it(qV)} q</span><em class="gain">${qV>.05?'+'+keur(qV*pqOlive(RC.res)):'—'}</em></div><div class="r"><span>🏭 ${it(qO)} q</span><em class="cost">${qO>.05?'−'+keur(qO*molCosto()):'—'}</em><small>≈ ${it(R.kg*p/100)} kg di olio</small></div></div>`}
+const finRaccolta=R=>{const p=RC.pct??100;return`<div class="mega"><div class="n">${it(R.q)} q</div><p class="mut" style="font-weight:700">${R.pioggia?R.pioggia+' 🌧️ · ':''}costo ${eur(R.costo)}</p>${R.record?'<div class="medal" style="background:#ffd60a44">🏆 Record</div>':''}</div>
+ <div class="mix"><div id="mixL">${mixSp()}</div><label class="sl"><span>🫒</span><input type="range" id="sp" min="0" max="100" step="5" value="${p}" aria-label="Quante olive al frantoio"><span>🏭</span></label>
+ <div class="quick"><button class="chip sec" data-act="spq" data-v="0">Tutte vendute</button><button class="chip sec" data-act="spq" data-v="50">Metà</button><button class="chip sec" data-act="spq" data-v="100">Tutto olio</button></div></div>
+ <button class="btn" id="frb" data-act="fr">${p>0?'🏭 Al frantoio ▶':'💰 Vendi le olive ▶'}</button>`};
 function animaRaccolta(){const R=RC.res,days=R.giorni,step=Math.min(450,2600/days);let d=0;const pl=R.log.slice();
- const tick=()=>{d++;const f=d/days,el=$('#rprog');if(!el)return;el.style.width=f*100+'%';$('#rday').textContent='Giorno '+d+' / '+days;$('#rq').textContent=it(R.q*f)+' q';const lg=pl.find(x=>x.d===d);$('#rlog').textContent=lg?lg.t:['🧺 Cassoni pieni','🚚 Al frantoio','👷 Si raccoglie','🫒 Olive a terra… raccolte!'][d%4];
+ const tick=()=>{d++;const f=d/days,el=$('#rprog');if(!el)return;el.style.width=f*100+'%';$('#rday').textContent='Giorno '+d+' / '+days;$('#rq').textContent=it(R.q*f)+' q';sfx('tick');const lg=pl.find(x=>x.d===d);$('#rlog').textContent=lg?lg.t:['🧺 Cassoni pieni','🚚 Al frantoio','👷 Si raccoglie','🫒 Olive a terra… raccolte!'][d%4];
   const fd=$('#field');if(fd){const o=document.createElement('span');o.className='ol';o.textContent='🫒';o.style.left=(10+Math.random()*75)+'%';o.style.top='30px';fd.appendChild(o);setTimeout(()=>o.remove(),900)}
-  if(d<days)setTimeout(tick,step);else setTimeout(()=>{RC.animDone=1;$('#rfine').innerHTML=finRaccolta(R);floatMoney(-R.costo);hud()},400)};
+  if(d<days)setTimeout(tick,step);else setTimeout(()=>{RC.animDone=1;const best=Math.max(0,...S.anni.map(a=>a.kg||0));if(S.anni.length&&R.kg>best&&!R.record){R.record=1;save();setTimeout(()=>celebra('🏆','Raccolto record',it(R.kg)+' kg di olio'),350)}const rf=$('#rfine');if(rf)rf.innerHTML=finRaccolta(R);floatMoney(-R.costo);sfx('buy');hud()},400)};
  setTimeout(tick,300)}
 function shAnno(A){return`<div class="grab"></div><div class="mega"><p class="mut" style="font-weight:800">${A.anno}</p><div class="stars">${[1,2,3,4,5].map(i=>`<i class="${i>A.stelle?'off':''}" style="animation-delay:${i*.15}s">★</i>`).join('')}</div><div class="n ${A.utile<0?'cost':'gain'}">${A.utile<0?'':'+'}${eur(A.utile)}</div><p class="mut" style="font-weight:700">utile dell’anno</p></div>
  <div class="duo"><div><small>Entrate</small><b class="gain">${keur(A.ricT)}</b></div><div><small>Uscite</small><b class="cost">${keur(A.cosT)}</b></div></div>
@@ -457,12 +608,12 @@ function shAnno(A){return`<div class="grab"></div><div class="mega"><p class="mu
  <button class="btn" data-act="${S.anni[S.anni.length-1]===A&&BLOCK?'nuovoanno':'close'}">${S.anni[S.anni.length-1]===A&&BLOCK?'❄️ Nuovo anno':'Chiudi'}</button>`}
 function shLez(id){const l=LEZ[id],u=S.lez[id]||{};return head(l.e,l.t)+`<div class="list txt" style="padding:14px">${l.p.map(x=>`<p>${x}</p>`).join('')}</div>
  <h2>Quiz<small>+20 ⭐</small></h2><p style="font-weight:700;margin:0 4px 10px">${l.q.d}</p><div class="pick" style="grid-template-columns:1fr">${l.q.o.map((o,i)=>`<button class="card2" data-act="quiz" data-id="${id}" data-v="${i}" ${u.qa!=null?'disabled':''} style="opacity:1;${u.qa!=null&&i===l.q.a?'box-shadow:0 0 0 3px var(--green)':u.qa===i?'box-shadow:0 0 0 3px var(--red)':''}"><b>${o}</b></button>`).join('')}</div>${u.qa!=null?`<p class="txt" style="margin:10px 4px">${u.qa===l.q.a?'✅':'❌'} ${l.q.s}</p>`:''}<button class="btn gray" data-act="${BACKFN?'back':'close'}">${BACKFN?'◀ Indietro':'Chiudi'}</button>`}
-function shParc(id){return()=>{const p=S.parcelle.find(x=>x.id===id);if(!p)return'';const T=TIPI[p.tipo];return`<div class="grab"></div><div class="plot" style="cursor:default">${treesSVG(p)}</div><div class="sh" style="margin-top:12px"><span class="ic">${p.tipo==='nudo'?'🟫':VAR[p.var].e}</span><h3>${esc(p.nome)}</h3><button class="qm" data-act="lez" data-id="${p.tipo==='nudo'?'impianti':'alternanza'}">📘</button></div>
+function shParc(id){return()=>{const p=S.parcelle.find(x=>x.id===id);if(!p)return'';const T=TIPI[p.tipo];return`<div class="grab"></div><div class="fview">${campoSVG(p,true)}</div><div class="sh" style="margin-top:12px"><span class="ic">${p.tipo==='nudo'?'🟫':VAR[p.var].e}</span><h3>${esc(p.nome)}</h3><button class="qm" data-act="lez" data-id="${p.tipo==='nudo'?'impianti':'alternanza'}">📘</button></div>
  <div class="est"><div><b>${it(p.ha)}</b><small>ettari</small></div><div><b>${p.tipo==='nudo'?'—':p.salute+'%'}</b><small>salute</small></div><div><b>${p.tipo==='nudo'?'—':it(resaParcella(p,true)*p.ha)}</b><small>q attesi</small></div></div>
  <p class="mut" style="text-align:center;font-weight:700;margin-top:10px">${T.n}${p.tipo!=='nudo'?' · '+p.var+' · '+p.eta+' anni':''}${p.irriguo?' · 💧':' · asciutto'}${p.natura?' · Natura 2000':''}</p>
  ${p.tipo==='nudo'?`<button class="btn" data-act="impianta" data-id="${p.id}">🌱 Pianta</button>`:''}
  ${p.possesso==='proprietà'?`<button class="btn red" data-act="vendip" data-id="${p.id}">Vendi ${keur(valoreParcella(p)*.95)}</button>`:`<button class="btn red" data-act="disdici" data-id="${p.id}">Disdici affitto (${eur(p.ha*p.canone)}/anno)</button>`}`}}
-function shOfferta(id){return()=>{const o=S.offerte.find(x=>x.id===id);if(!o)return'';const c=o.ha*o.prezzoHa*(1+COSTI.notaio);return`<div class="grab"></div><div class="plot" style="cursor:default">${treesSVG({...o,carica:true})}</div><div class="sh" style="margin-top:12px"><span class="ic">🪧</span><h3>${esc(o.nome)}</h3><button class="qm" data-act="lez" data-id="${o.tipo==='nudo'?'impianti':'bilancio'}">📘</button></div>
+function shOfferta(id){return()=>{const o=S.offerte.find(x=>x.id===id);if(!o)return'';const c=o.ha*o.prezzoHa*(1+COSTI.notaio);return`<div class="grab"></div><div class="fview">${campoSVG({...o,carica:true},false)}</div><div class="sh" style="margin-top:12px"><span class="ic">🪧</span><h3>${esc(o.nome)}</h3><button class="qm" data-act="lez" data-id="${o.tipo==='nudo'?'impianti':'bilancio'}">📘</button></div>
  <div class="est"><div><b>${it(o.ha)}</b><small>ettari</small></div><div><b>${o.tipo==='nudo'?'—':o.salute+'%'}</b><small>salute</small></div><div><b>${o.tipo==='nudo'?'—':it(TIPI[o.tipo][o.irriguo?'resaIrr':'resa']*o.ha*o.salute/100)}</b><small>q/anno</small></div></div>
  <p class="mut" style="text-align:center;font-weight:700;margin-top:10px">${TIPI[o.tipo].n}${o.tipo!=='nudo'?' · '+o.var:''}${o.irriguo?' · 💧':' · asciutto'}${o.natura?' · Natura 2000':''}</p>
  <div class="pick" style="margin-top:12px"><button class="card2" data-act="compra" data-id="${o.id}" ${c>S.cassa?'disabled':''}><span class="ic">🔑</span><b>Compra</b><em class="cost">${keur(c)}</em></button><button class="card2" data-act="affitta" data-id="${o.id}"><span class="ic">📝</span><b>Affitta</b><em class="cost">${eur(o.ha*o.affitto)}/anno</em></button></div>${c>S.cassa?'<button class="btn gray" data-act="mutuo">🏦 Chiedi un mutuo</button>':''}`}}
@@ -474,17 +625,22 @@ let MUT={cap:100000,g:true};
 function shMutuo(){const g=MUT.g&&S.eta<41,t=g?.015:.045,n=g?15:10,r=MUT.cap*t/(1-Math.pow(1+t,-n));return head('🏦','Mutuo','bilancio')+`<div class="pick">${[50000,100000,200000].map(v=>`<button class="card2" data-act="mcap" data-v="${v}" aria-pressed="${MUT.cap===v}"><span class="ic">💶</span><b>${keur(v)}</b></button>`).join('')}</div>
  ${S.eta<41?`<div class="seg" style="margin-top:12px"><button data-act="mg" data-v="1" aria-pressed="${MUT.g}">Giovani 1,5%</button><button data-act="mg" data-v="0" aria-pressed="${!MUT.g}">Banca 4,5%</button></div>`:''}
  <div class="duo"><div><small>Rata/anno</small><b class="cost">${eur(r)}</b></div><div><small>Per</small><b>${n} anni</b></div></div><button class="btn" data-act="domutuo">Firma</button>`}
-const shMag=()=>head('🫙','Magazzino','mercato')+`<div class="mega"><div class="n">${it(S.stock.kg)} kg</div><p class="mut" style="font-weight:700">${S.stock.cat} · ${it(S.prezzo,2)} €/kg oggi</p></div>${S.stock.kg?`<button class="btn" data-act="vendistock">💰 Vendi ${eur(valoreStock())}</button>`:''}`;
+function mix3(){const c=olioCalc(),w=k=>(c.kg?k/c.kg*100:0).toFixed(1);
+ return`<div class="mixbar">${c.canB?`<i style="width:${w(c.L/1.09)}%;background:var(--oil)"></i>`:''}<i style="width:${w(c.kS)}%;background:var(--acc)"></i><i style="width:${w(c.kJ)}%;background:#8d6e4a"></i></div>
+ <div class="tri">${c.canB?`<div><span>🍾</span><b>${it(c.L)} L</b><em class="gain">${c.L>.5?'+'+keur(c.vB):'—'}</em></div>`:''}<div><span>💰</span><b>${it(c.kS)} kg</b><em class="gain">${c.kS>.5?'+'+keur(c.vS):'—'}</em></div><div><span>🫙</span><b>${it(c.kJ)} kg</b><em class="free">${c.kJ>.5?'in attesa':'—'}</em></div></div>`}
+let MG=100;
+const mixMag=()=>{const k=S.stock.kg*MG/100;return`<div class="mixbar"><i style="width:${100-MG}%;background:#8d6e4a"></i><i style="width:${MG}%;background:var(--acc)"></i></div><div class="mixl"><div><span>🫙 ${it(S.stock.kg-k)} kg</span><small>tieni</small></div><div class="r"><span>💰 ${it(k)} kg</span><em class="gain">${k>.5?'+'+keur(k*S.prezzo*catF(S.stock.cat)):'—'}</em></div></div>`};
+const shMag=()=>head('🫙','Magazzino','mercato')+`<div class="mega"><div class="n">${it(S.stock.kg)} kg</div><p class="mut" style="font-weight:700">${S.stock.cat} · ${it(S.prezzo,2)} €/kg ${S.prezzo>=PREZZO_MEDIO?'📈':'📉'}</p></div>${S.stock.kg>.5?`<div class="mix"><div id="mixL">${mixMag()}</div><label class="sl"><span>🫙</span><input type="range" id="sm" min="0" max="100" step="5" value="${MG}" aria-label="Quanto olio vendere"><span>💰</span></label></div><button class="btn" data-act="vendistock">💰 Vendi</button>`:''}`;
 
 /* ============ azioni ============ */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,v=b.dataset.v;
  const O={scrim:()=>{if(!BLOCK)closeSh()},close:closeSh,next:prossimo,back:()=>{const f=BACKFN;BACKFN=null;f?openSh(f):closeSh()},tab:()=>{closeSh();location.hash='#'+v},
   scen:()=>{ONB.scen=v;ONB.nome=$('#nome').value;render()},giov:()=>{ONB.giovane=v==='1';ONB.nome=$('#nome').value;render()},
-  start:()=>{nuovaPartita(($('#nome').value||'').trim()||'La mia tenuta',ONB.giovane,ONB.scen);location.hash='#tenuta';LASTV='';transizione(()=>render())},
-  restart:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';(b.querySelector('b')||b).textContent='Tocca ancora: perdi la partita';return}localStorage.removeItem(KEY);S=null;closeSh();location.hash='#tenuta';render()},
+  start:()=>{SHOWN=null;nuovaPartita(($('#nome').value||'').trim()||'La mia tenuta',ONB.giovane,ONB.scen);location.hash='#tenuta';LASTV='';transizione(()=>render())},
+  restart:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';(b.querySelector('b')||b).textContent='Tocca ancora: perdi la partita';return}localStorage.removeItem(KEY);S=null;SHOWN=null;closeSh();location.hash='#tenuta';render()},
   azione:()=>openSh(shAzione(id)),
   scegli:()=>{const A=azioni().find(x=>x.id===id),prev=A.o.find(x=>x.v===S.y.scelte[id]),o=A.o.find(x=>x.v===v);if(prev&&prev.c){S.cassa+=prev.c;S.y.costi[cat(id)]-=prev.c}
-   S.y.scelte[id]=v;S.y[id]=v;spendi(o.c,cat(id),true);if(id==='potatura'&&v!=='nessuna')S.fl.pota=1;if(id==='concime'&&v!=='nessuna')S.fl.conc=1;if(id==='pac'&&v!=='no')S.fl.pac=1;if(id==='mosca'&&v!=='nessuna')S.fl.mosca=1;
+   S.y.scelte[id]=v;S.y[id]=v;spendi(o.c,cat(id),true);if(!o.c)sfx('pop');JUST=id;if(id==='potatura'&&v!=='nessuna')S.fl.pota=1;if(id==='concime'&&v!=='nessuna')S.fl.conc=1;if(id==='pac'&&v!=='no')S.fl.pac=1;if(id==='mosca'&&v!=='nessuna')S.fl.mosca=1;
    closeSh();checkMissioni();save()},
   avanza,quest:()=>{const m=missione();if(!m)return;if(m[4]==='negozio'){location.hash='#negozio';return}const t=document.querySelector(`.tile[data-id="${m[4]}"]`);if(t){t.click()}else toast(m[1]+' '+m[2])},
   lez:()=>{BACKFN=sheetFn;const was=!!S.lez[id],l=S.lez[id]||(S.lez[id]={});if(!l.r){l.r=1;addXP(10);if(was&&S.nuove)S.nuove--}save();openSh(()=>shLez(id));hud()},
@@ -492,21 +648,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   evsc:()=>{const s=CUR.ev.scelte[+b.dataset.i],r=s.run&&s.run();CUR={e:CUR.ev.e,t:CUR.ev.t,x:CUR.ev.x,r:r||'',lez:CUR.ev.lez};save();hud();openSh(()=>shEvento(CUR))},
   raccolta:()=>{if(S.y.raccolto){toast('🧺 Raccolta già fatta');return}apriRaccolta()},epoca:()=>{RC.epoca=v;openSh(shRaccolta)},rstep:()=>{RC.step=+v;openSh(shRaccolta)},
   sq:()=>{RC.mano=clamp(RC.mano+ +v,0,8);openSh(shRaccolta)},tct:()=>{RC.ct=!RC.ct;openSh(shRaccolta)},tmio:()=>{RC.mio=!RC.mio;openSh(shRaccolta)},
-  raccogli:()=>{eseguiRaccolta();RC.step=2;BLOCK=true;openSh(shRaccolta);animaRaccolta()},fr:()=>frantoio(v),vendi:()=>vendiOlio(v),rfine:()=>{BLOCK=false;checkMissioni();closeSh()},
+  raccogli:()=>{eseguiRaccolta();RC.step=2;BLOCK=true;openSh(shRaccolta);animaRaccolta()},fr:()=>frantoio(),vendi:()=>vendiOlio(),spq:()=>{RC.pct=+v;sfx('tick');openSh(shRaccolta)},tree:()=>tocca(b),audio:()=>{S.audio=S.audio===false;save();render();sfx('pop')},rfine:()=>{BLOCK=false;checkMissioni();closeSh()},
   nuovoanno:()=>{BLOCK=false;sheetFn=null;$('#sheet').hidden=true;transizione(()=>render())},
   parc:()=>openSh(shParc(id)),offerta:()=>openSh(shOfferta(id)),
-  compra:()=>{const o=S.offerte.find(x=>x.id===id),c=o.ha*o.prezzoHa*(1+COSTI.notaio);if(c>S.cassa)return;S.cassa-=c;floatMoney(-c);S.parcelle.push(daOff(o,'proprietà'));S.offerte=S.offerte.filter(x=>x!==o);confetti(70);closeSh();checkMissioni();toast('🔑 '+o.nome+' è tuo')},
-  affitta:()=>{const o=S.offerte.find(x=>x.id===id),p=daOff(o,'affitto');p.canone=o.affitto;S.parcelle.push(p);S.offerte=S.offerte.filter(x=>x!==o);closeSh();checkMissioni();toast('📝 '+o.nome+' in affitto')},
+  compra:()=>{const o=S.offerte.find(x=>x.id===id),c=o.ha*o.prezzoHa*(1+COSTI.notaio);if(c>S.cassa)return;S.cassa-=c;floatMoney(-c);S.parcelle.push(daOff(o,'proprietà'));S.offerte=S.offerte.filter(x=>x!==o);closeSh();location.hash='#tenuta';checkMissioni();celebra('🔑',o.nome,it(o.ha)+' ha · tuoi')},
+  affitta:()=>{const o=S.offerte.find(x=>x.id===id),p=daOff(o,'affitto');p.canone=o.affitto;S.parcelle.push(p);S.offerte=S.offerte.filter(x=>x!==o);closeSh();location.hash='#tenuta';checkMissioni();sfx('chime');toast('📝 '+o.nome+' in affitto')},
   vendip:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tocca ancora per vendere';return}const p=S.parcelle.find(x=>x.id===id),r=valoreParcella(p)*.95;S.cassa+=r;floatMoney(r);S.parcelle=S.parcelle.filter(x=>x!==p);save();closeSh()},
   disdici:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tocca ancora per disdire';return}S.parcelle=S.parcelle.filter(x=>x.id!==id);save();closeSh()},
   impianta:()=>{IMP={id,sis:'intensivo',var:'Coratina'};openSh(shImpianto)},isis:()=>{IMP.sis=v;openSh(shImpianto)},ivar:()=>{IMP.var=v;openSh(shImpianto)},
-  doimp:()=>{const p=S.parcelle.find(x=>x.id===IMP.id),c=IMPIANTI[IMP.sis].costo*p.ha;S.cassa-=c;floatMoney(-c);Object.assign(p,{tipo:IMP.sis,var:IMP.var,eta:0,irriguo:true,salute:92,nome:p.nome==='Estirpato'?'Nuovo impianto':p.nome});unlock('impianti');closeSh();save();toast('🌱 Piantato!')},
-  macchina:()=>{const m=MACCHINE.find(x=>x.id===id);if(S.macchine[id]||m.p>S.cassa)return;S.cassa-=m.p;floatMoney(-m.p);S.macchine[id]=S.anno;if(id==='frantoio')unlock('frantoio');confetti(60);toast(m.e+' '+m.n+'!');checkMissioni();render()},
+  doimp:()=>{const p=S.parcelle.find(x=>x.id===IMP.id),c=IMPIANTI[IMP.sis].costo*p.ha;S.cassa-=c;floatMoney(-c);Object.assign(p,{tipo:IMP.sis,var:IMP.var,eta:0,irriguo:true,salute:92,nome:p.nome==='Estirpato'?'Nuovo impianto':p.nome});unlock('impianti');closeSh();save();location.hash='#tenuta';celebra('🌱','Piantato!',it(p.ha)+' ha di '+p.var)},
+  macchina:()=>{const m=MACCHINE.find(x=>x.id===id);if(S.macchine[id]||m.p>S.cassa)return;S.cassa-=m.p;floatMoney(-m.p);S.macchine[id]=S.anno;if(id==='frantoio')unlock('frantoio');celebra(m.e,m.n,'nella masseria');checkMissioni();render()},
   mutuo:()=>{MUT={cap:100000,g:S.eta<41};openSh(shMutuo)},mcap:()=>{MUT.cap=+v;openSh(shMutuo)},mg:()=>{MUT.g=v==='1';openSh(shMutuo)},
   domutuo:()=>{if(debito()+MUT.cap>Math.max(150000,patrimonio()*1.2)){toast('🏦 La banca dice no');return}const g=MUT.g&&S.eta<41;S.mutui.push(mutuo(MUT.cap,g?.015:.045,g?15:10,g?'Mutuo giovani':'Mutuo'));S.cassa+=MUT.cap;closeSh();floatMoney(MUT.cap);save()},
   marchio:()=>{S.cassa-=3000;floatMoney(-3000);S.marchio={ok:true,domanda:600};unlock('qualita');confetti(60);checkMissioni();render()},marketing:()=>{S.cassa-=2000;floatMoney(-2000);S.marchio.domanda+=300;toast('🍾 +300 L richiesti');save();render()},
   bio:()=>{S.bioOn=true;S.bio=0;unlock('qualita');toast('🌿 Conversione avviata');save();render()},dop:()=>{S.dop=true;unlock('qualita');toast('📜 DOP Terra di Bari');save();render()},
-  magazzino:()=>openSh(shMag),vendistock:()=>{const r=valoreStock();incassa(r,'olio dal magazzino',true);S.stock={kg:0,cat:'Extravergine'};S.fl.vendi=1;closeSh();checkMissioni();save()},
+  magazzino:()=>{MG=100;openSh(shMag)},vendistock:()=>{const k=S.stock.kg*MG/100;if(k<.5)return;incassa(k*S.prezzo*catF(S.stock.cat),'olio dal magazzino',true);S.stock.kg-=k;if(S.stock.kg<.5)S.stock={kg:0,cat:'Extravergine'};S.fl.vendi=1;MG=100;closeSh();checkMissioni();save()},
   gser:()=>{S.ui=v;save();render()},anno:()=>openSh(()=>shAnno(S.anni[+b.dataset.i])),trof:()=>{const m=MISSIONI.find(x=>x[0]===id);toast(`${m[1]} ${m[2]}${S.missioni[id]?' ✓ '+S.missioni[id]:''}`)},
   export:async()=>{const name='uliveto-'+annoN()+'.json',data=JSON.stringify(S);if(window.claude&&claude.use){try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:name,data});toast('💾 Salvata');return}}catch(x){}toast('Non disponibile qui');return}
    const f=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}const u=document.createElement('a');u.href=URL.createObjectURL(f);u.download=name;document.body.appendChild(u);u.click();setTimeout(()=>u.remove(),1000)},
@@ -515,6 +671,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 const cat=id=>({potatura:'lavori in campo',concime:'lavori in campo',rame:'lavori in campo',mosca:'lavori in campo',irrigazione:'lavori in campo',lavori:'lavori in campo',pac:'pratiche',giovani:'pratiche',assicurazione:'assicurazione'}[id]||'altro');
 function daOff(o,pos){return{id:uid(),nome:o.nome,tipo:o.tipo,ha:o.ha,var:o.var,eta:o.eta,irriguo:o.irriguo,salute:o.tipo==='nudo'?100:o.salute,possesso:pos,natura:o.natura,carica:Math.random()<.5}}
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='impIn'&&t.files[0]){const f=t.files[0];t.value='';f.text().then(x=>{const X=JSON.parse(x);if(!X||!X.started||X.v!==2)throw 0;S=X;save();location.hash='#tenuta';render();toast('📂 Partita caricata')}).catch(()=>toast('File non valido'))}});
+document.addEventListener('input',e=>{const t=e.target,v=+t.value,F={sp:()=>{RC.pct=v;const b=$('#frb');if(b)b.textContent=v>0?'🏭 Al frantoio ▶':'💰 Vendi le olive ▶';return mixSp()},sb:()=>{RC.pb=v;return mix3()},sv:()=>{RC.ps=v;return mix3()},sm:()=>{MG=v;return mixMag()}}[t.id];if(!F)return;const m=$('#mixL');if(m)m.innerHTML=F();sfx('tick')});
+document.addEventListener('pointerdown',e=>{LASTXY={x:e.clientX,y:e.clientY}},{capture:true,passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden&&!BLOCK)closeSh()});
 addEventListener('hashchange',()=>{scrollTo(0,0);render()});
 render();if(S&&S.started&&S.y&&S.y.rres&&!S.y.rdone){RC={step:S.y.rstep||2,res:S.y.rres,animDone:1,epoca:S.y.epoca};BLOCK=true;openSh(shRaccolta)}
