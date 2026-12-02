@@ -10,7 +10,8 @@ Nel progetto di lavoro il file è diviso in parti, una per sezione (`/* ========
 5. **MONDO** (`world.js`): masseria, muretti a secco, strade, campi colorati cella per cella.
 6. **GIOCO** (`play.js`): joystick, collisioni, guida del trattore, celle lavorate, lavori a mano.
 7. **INTERFACCIA** (`ui.js`): barra in alto, nonno, telefono, fogli.
-8. **AVVIO** (`main.js`): luce del giorno, disegno di ogni fotogramma, pulsanti.
+8. **IMPRESA** (`impresa.js`): il tempo che scorre (`nuovoGiorno`), le decisioni (`cercaDecisioni`, `shDecisione`), chi fa i lavori e quanto costa (`opzioni`, `assegna`), l'avanzamento giorno per giorno (`giornoLavori`), il raccolto trasformato (`processa`), gli investimenti (`STRUTTURE`, `STAFF`, `IMPIANTI`, `shInvesti`) e il bilancio (`shAzienda`).
+9. **AVVIO** (`main.js`): luce del giorno, disegno di ogni fotogramma, pulsanti.
 
 ## Prime missioni
 
