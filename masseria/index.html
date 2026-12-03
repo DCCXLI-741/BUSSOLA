@@ -376,7 +376,13 @@ function nuovaPartita(nome,crop){const ha={olivo:5,grano:6,vite:4,mandorlo:5}[cr
 const campo=id=>S.campi.find(f=>f.id===id);
 const tuoi=()=>S.campi.filter(f=>f.mine);
 /* ---- lavori finiti: data giusta o sbagliata, effetti sul campo ---- */
-function opDef(f,id){return(CROPS[f.crop]||{ops:[]}).ops.find(o=>o.id===id)}
+/* i trattamenti che puoi fare quando vuoi, se vedi una malattia */
+const CURE={cura_rame:{id:'cura_rame',e:'🔵',n:'Trattamento col rame',prod:'rame',impl:'atomizzatore',win:[[0,1],[11,31]],best:[[0,1],[11,31]],dyn:1,why:'Il rame ferma i funghi (occhio di pavone, peronospora, monilia). Le foglie già macchiate restano, ma la malattia non va avanti. Meglio darlo prima della pioggia.'},
+ cura_zolfo:{id:'cura_zolfo',e:'🟡',n:'Trattamento con lo zolfo',prod:'zolfo',impl:'atomizzatore',win:[[0,1],[11,31]],best:[[0,1],[11,31]],dyn:1,why:'Lo zolfo ferma l’oidio, la polvere bianca su foglie e acini. Funziona col caldo.'},
+ cura_fung:{id:'cura_fung',e:'🍄',n:'Trattamento col fungicida',prod:'fungicida',impl:'atomizzatore',win:[[0,1],[11,31]],best:[[0,1],[11,31]],dyn:1,why:'Il fungicida ferma la septoria, le macchie marroni sulle foglie del grano.'}};
+const CURA_DI={pavone:'cura_rame',pero:'cura_rame',monilia:'cura_rame',oidio:'cura_zolfo',sept:'cura_fung'},CURA_PROT={cura_rame:'rame',cura_zolfo:'zolfo',cura_fung:'fung'};
+const cureDi=c=>({olivo:['cura_rame'],vite:['cura_rame','cura_zolfo'],mandorlo:['cura_rame'],grano:['cura_fung']}[c]||[]);
+function opDef(f,id){return(CROPS[f.crop]||{ops:[]}).ops.find(o=>o.id===id)||CURE[id]}
 function tempismo(f,id){const o=opDef(f,id),{doy}=oggi();if(!o)return[1,''];if(inWin(doy,...o.best))return[1,'al momento giusto'];if(inWin(doy,...o.win))return[.95,'un po’ fuori dal periodo migliore'];return[.85,'nel periodo sbagliato']}
 function fattore(f,t,m){f.st.F.push([t,m])}
 function fineLavoro(f,id,how){const st=f.st,o=opDef(f,id),[m,txt]=tempismo(f,id),d=fmtData(S.day);st.fatti[id]=S.day||.1;const nm=o?o.n:id;
@@ -389,7 +395,8 @@ function fineLavoro(f,id,how){const st=f.st,o=opDef(f,id),[m,txt]=tempismo(f,id)
  ['rame','rame2'].includes(id)&&(st.prot.rame=S.day,st.wash.rame=0);
  if(id==='zolfo'){st.prot.zolfo=S.day;st.wash.zolfo=0}
  if(id==='fungicida'){st.prot.fung=S.day;st.wash.fung=0}
- if(id==='mosca'){const p=S.trat.prod||'caolino';st.prot[p]=S.day;st.wash[p]=0}
+ if(id==='mosca'){const p=(S.trat&&S.trat.prod)||'caolino';st.prot[p]=S.day;st.wash[p]=0;st.mosca=(st.mosca||0)*(p==='insetticida'?.6:.9)}
+ if(CURE[id]){const k=CURA_PROT[id];st.prot[k]=S.day;st.wash[k]=0;st.avv=st.avv||{};Object.keys(CURA_DI).forEach(d=>{if(CURA_DI[d]===id&&st.sev[d]){st.sev[d]*=.6;st.avv[d]=st.sev[d]}})}
  if(id==='potatura'){st.potata=1}
  if(id==='sfogliatura'){st.sfoglia=1}
  // il tempismo pesa sulle operazioni che lo richiedono
@@ -754,7 +761,7 @@ function tickProg(){if(!BUSY)return;const k=(performance.now()-BUSY.t0)/BUSY.dur
 function hud(){if(!S)return;const w=wx(),t=$('#top');
  if(!t.firstChild)t.innerHTML=`<button class="pill big gl" data-act="phone" data-v="meteo"><span id="hT"></span><small id="hD"></small></button><span class="pill gl vel">${['⏸','▶','⏩'].map((e,i)=>`<button data-act="vel" data-v="${i}" id="v${i}">${e}</button>`).join('')}</span><button class="pill gl" data-act="azienda"><i>💶</i><span id="hM"></span></button>`;
  const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
- set('hT',`${w.ic} ${w.tmax}° ${w.rain?'· '+w.rain+' mm':''}`);set('hD',`${fmtData(S.day)} ${oggi().y} · anno ${S.anno}`);set('hM',keur(S.soldi));const nb=document.getElementById('nbm');if(nb){const n=nonLetti();nb.textContent=n?String(n):''}$('#hM').style.color=S.soldi<0?'#ff6b60':'';
+ set('hT',`${w.ic} ${w.tmax}° ${w.rain?'· '+w.rain+' mm':''}`);set('hD',attesa()?`⏸ tocca a te · ${fmtData(S.day)}`:`${fmtData(S.day)} ${oggi().y} · anno ${S.anno}`);set('hM',keur(S.soldi));const nb=document.getElementById('nbm');if(nb){const n=nonLetti();nb.textContent=n?String(n):''}$('#hM').style.color=S.soldi<0?'#ff6b60':'';
  [0,1,2].forEach(i=>{const b=document.getElementById('v'+i);if(b)b.classList.toggle('on',S.vel===i)})}
 
 /* il primo anno è guidato dal nonno */
@@ -763,7 +770,7 @@ function prossimoLavoro(f){const c=CROPS[f.crop];if(!c)return null;const{doy}=og
 function needDyn(f,o){const st=f.st,{doy}=oggi();if(!inWin(doy,...o.win))return true;if(o.id==='mosca')return st.cattura>=5&&!protetto(st,'caolino',4,20)&&!protetto(st,'insetticida',3,40);
  if(o.id==='rame'&&f.crop==='vite')return!protetto(st,'rame',2);if(o.id==='zolfo')return!protetto(st,'zolfo',2,15);if(o.id==='fungicida')return(st.sev.sept||0)>4&&!protetto(st,'fung',4);return true}
 /* in alto: solo l'ultimo messaggio importante non letto. Il resto della mappa resta libero */
-function obiettivo(){if(!S)return null;const m=(S.msgs||[]).find(x=>!x.letto&&x.imp);if(!m)return null;const G=GENTE[m.chi]||GENTE.nonno;return{e:G.e,t:G.n,sub:m.t.replace(/<br>/g,' ').replace(/<[^>]+>/g,'').slice(0,90)+(m.t.length>90?'…':''),go:()=>apri(shMessaggi)}}
+function obiettivo(){if(!S)return null;const p=pendenti()[0];if(p)return{e:'👴',t:'Nonno Vito · tocca a te',sub:p.t.replace(/<br>/g,' ').replace(/<[^>]+>/g,'').slice(0,80)+'…',go:()=>apri(()=>shNonno(p.id))};const m=(S.msgs||[]).find(x=>!x.letto&&x.imp);if(!m)return null;const G=GENTE[m.chi]||GENTE.nonno;return{e:G.e,t:G.n,sub:m.t.replace(/<br>/g,' ').replace(/<[^>]+>/g,'').slice(0,90)+(m.t.length>90?'…':''),go:()=>apri(shMessaggi)}}
 let OBJ=null;
 function parlaNonno(){S.tut.done.parla=1;const o=null,f=S.campi[0],n=prossimoLavoro(f);let t;
  if(!S.tut.saluto){S.tut.saluto=1;t=`Benvenuto, ${esc(S.nome)}. Questa terra adesso è tua: ${f.ha} ettari di ${CROPS[f.crop].n.toLowerCase()}. Il primo anno ti sto vicino io. Poi te la cavi da solo.`}
@@ -873,7 +880,7 @@ const lavoroSu=(f,op)=>(S.jobs||[]).find(j=>j.f===f.id&&j.op===op&&j.st!=='fatto
 /* chi può fare un lavoro, quanto costa, quanti giorni */
 function opzioni(f,o){const O=[],ha=f.ha,c=f.crop,a=piante(f),k=chiaveOp(o.id),left=a.length?a.filter(x=>!x[k]).length/a.length:1;
  if(o.impl){const L=LAVORI[o.impl],prods=o.prod?o.prod.split('|'):[],prod=prods[0],need=prod?ITEMS[prod].dose*ha:0,mat=L.l*ha*ITEMS.gasolio.p+(prod?need*ITEMS[prod].p:0),gg=Math.max(1,Math.ceil(L.h*ha/ORE_GG));
-  O.push({k:'io',tipo:'trattore',e:'🚜',t:'Coi miei mezzi',d:`${gg} giorn${gg>1?'i':'o'} · gasolio${prod?' e '+ITEMS[prod].n.toLowerCase():''}`,c:mat,gg,ore:L.h*ha,prod});
+  prods.length>1?prods.forEach((p,i)=>{const n2=ITEMS[p].dose*ha,m2=L.l*ha*ITEMS.gasolio.p+n2*ITEMS[p].p;O.push({k:i?'io'+(i+1):'io',tipo:'trattore',e:'🚜',t:'Coi miei mezzi · '+ITEMS[p].n.toLowerCase(),d:`${gg} giorn${gg>1?'i':'o'} · ${({caolino:'previene: argilla bianca che le tiene lontane',insetticida:'uccide le larve già dentro le olive'})[p]||'gasolio e prodotto'}`,c:m2,gg,ore:L.h*ha,prod:p})}):O.push({k:'io',tipo:'trattore',e:'🚜',t:'Coi miei mezzi',d:`${gg} giorn${gg>1?'i':'o'} · gasolio${prod?' e '+ITEMS[prod].n.toLowerCase():''}`,c:mat,gg,ore:L.h*ha,prod});
   if(SERVIZI.ctlavori.ha[o.impl])O.push({k:'ct',tipo:'servizio',e:'🧑‍🌾',t:'Contoterzista',d:'1 giorno · fa tutto lui, prodotto compreso',c:SERVIZI.ctlavori.ha[o.impl]*ha+(prod?need*ITEMS[prod].p:0),gg:1})}
  const mh=MANO_HA[o.id]&&MANO_HA[o.id][c];
  if(mh){const ore=mh*ha*left,gg=Math.max(1,Math.ceil(ore/ORE_GG));O.push({k:'io',tipo:'mano',e:'👷',t:'Coi miei operai',d:`${gg} giorni a mano`,c:0,gg,ore});
@@ -887,11 +894,11 @@ function opzioni(f,o){const O=[],ha=f.ha,c=f.crop,a=piante(f),k=chiaveOp(o.id),l
 const DECIDI_TU=['potatura','raccolta','vendemmia','trebbiatura'];
 function assegna(f,o,x,quiet){if(!x||x.c>S.soldi)return false;S.jobs=S.jobs||[];const id='j'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
  paga(x.c,x.tipo==='servizio'?'servizi':'materiali');S.jobs.push({id,f:f.id,op:o.id,k:x.k,tipo:x.tipo,ore:x.ore||1,fatte:0,gg:x.gg,giorni:0,dal:S.day+(x.tipo==='servizio'?1:0),st:'attesa',prod:x.prod,e:x.e,chi:x.t});
- S.dec=(S.dec||[]).filter(d=>!(d.f===f.id&&d.op===o.id));if(!quiet)sfx('buy');save();return true}
+ S.dec=(S.dec||[]).filter(d=>!(d.f===f.id&&d.op===o.id));(S.msgs||[]).forEach(m=>{if(!m.fatto&&m.az&&m.az.some(z=>z.a==='assegna'&&z.f===f.id&&z.op===o.id))m.fatto=1});if(!quiet)sfx('buy');save();return true}
 /* ogni giorno: i lavori avanzano (se il tempo lo permette) */
 function giornoLavori(){S.jobs=S.jobs||[];const wet=bagnato();let slot=1+(S.staff.operaio||0),trat=1+(S.edifici.trattore2?1:0);
- S.jobs.forEach(j=>{if(j.st==='fatto'||S.day<j.dal)return;const f=campo(j.f),o=f&&opDef(f,j.op);if(!f||!o){j.st='fatto';return}
-  const bisognaAsciutto=j.tipo==='trattore'||j.k==='ct'||j.k==='trebbia'||j.k==='ctscuot',blocca=bisognaAsciutto?wet:wx().rain>10;if(blocca){if(j.st!=='pioggia')feed(`🌧️ ${o.n} · ${f.nome}: terreno bagnato, riparte col sole`);j.st='pioggia';return}
+ const spr=j=>{const f=campo(j.f),o=f&&opDef(f,j.op);return o&&o.impl==='atomizzatore'?1:0};S.jobs.slice().sort((a,b)=>spr(b)-spr(a)).forEach(j=>{if(j.st==='fatto'||S.day<j.dal)return;const f=campo(j.f),o=f&&opDef(f,j.op);if(!f||!o){j.st='fatto';return}
+  const bisognaAsciutto=j.tipo==='trattore'||j.k==='ct'||j.k==='trebbia'||j.k==='ctscuot',blocca=o.impl==='atomizzatore'?wx().rain>4:bisognaAsciutto?wet:wx().rain>10;if(blocca){if(j.st!=='pioggia')feed(`🌧️ ${o.n} · ${f.nome}: terreno bagnato, riparte col sole`);j.st='pioggia';return}
   if(j.op==='trebbiatura'&&f.st.gr<1){if(j.st!=='aspetta')feed(`🌾 ${f.nome}: il grano non è ancora maturo, la trebbia aspetta`);j.st='aspetta';return}
   if(j.tipo!=='servizio'){if(slot<1){j.st='coda';return}if(j.tipo==='trattore'&&trat<1){j.st='coda';return}slot--;if(j.tipo==='trattore')trat--}
   j.st='lavora';j.giorni++;const prima=j.fatte/j.ore;j.fatte=Math.min(j.ore,j.fatte+(j.tipo==='servizio'?j.ore/j.gg:ORE_GG));const ora=j.fatte/j.ore,fr=ora-prima;j.p0=prima;j.p1=ora;j.pd=S.day;avanza(f,o,j,prima,ora,fr);
@@ -904,7 +911,7 @@ function avanza(f,o,j,prima,ora,fr){const a=piante(f),k=chiaveOp(o.id);
 function finito(f,o,j){const a=piante(f);
  if(isRacc(f,o.id)){a.forEach(t=>t.h=1);const ol=f.st.oilKg||0;const rep=chiudiRaccolto(f);const eff=rep.base?rep.q/rep.base:0;msg(f.crop==='olivo'?'michele':'nonno',f.crop==='olivo'?`Ho finito di molire le olive di ${f.nome}: ${it(rep.q)} q di olive, ${it(ol)} kg di olio. Hai reso il ${Math.round(eff*100)}% del potenziale.`:`${o.e} ${f.nome}: raccolto finito, ${it(rep.q)} q. Hai reso il ${Math.round(eff*100)}% del potenziale${eff<.8?': guarda lo scontrino, le righe rosse dicono cosa cambiare':''}.`,{imp:1,az:[{l:'🧾 Lo scontrino delle scelte',a:'rep',v:'0'}]});if(f.st)f.st.oilKg=0;return}
  if(o.impl)delete f.cov[o.impl];if(a.length&&(o.id==='potatura'||o.id==='sfogliatura'))a.forEach(t=>t[chiaveOp(o.id)]=1);
- fineLavoro(f,o.id,j.k);if(o.id==='sfogliatura')f.st.sfoglia=1;const[m,txt]=tempismo(f,o.id);f._dirty=1;
+ S.trat=Object.assign(S.trat||{},{prod:j.prod});fineLavoro(f,o.id,j.k);if(o.id==='sfogliatura')f.st.sfoglia=1;const[m,txt]=tempismo(f,o.id);f._dirty=1;
  feed(`✅ ${o.e} ${o.n} · ${f.nome}: ${o.dyn?'fatto':txt+(m<1?` (−${Math.round((1-m)*100)}%)`:' (+2%)')}`)}
 /* il raccolto si trasforma da solo: olive al frantoio, uva in cantina, grano nei silos o venduto */
 function processa(f,q){if(!q)return;const s=S.stock,P=S.prezzi;
@@ -915,10 +922,11 @@ function processa(f,q){if(!q)return;const s=S.stock,P=S.prezzi;
  if(f.crop==='mandorlo')feed(`🌰 ${f.nome}: ${it(q*100)} kg di mandorle in magazzino`)}
 /* le decisioni: quando un lavoro arriva al momento giusto, il gioco si ferma e ti chiede chi lo fa */
 function cercaDecisioni(){S.dec=S.dec||[];S.decVisti=S.decVisti||{};const{doy}=oggi(),n0=S.dec.length;
- tuoi().forEach(f=>{if(!CROPS[f.crop])return;CROPS[f.crop].ops.forEach(o=>{if(lavoroSu(f,o.id))return;const F=f.st.fatti;if(F[o.id]!=null&&!o.dyn)return;if(o.after&&F[o.after]==null)return;if(isRacc(f,o.id)&&giaRaccolto(f))return;if(o.id==='trebbiatura'&&f.st.gr<.95)return;
+ tuoi().forEach(f=>{if(!CROPS[f.crop])return;CROPS[f.crop].ops.forEach(o=>{if(lavoroSu(f,o.id))return;const F=f.st.fatti;if(F[o.id]!=null&&!o.dyn)return;if(o.after&&F[o.after]==null)return;if(isRacc(f,o.id)&&giaRaccolto(f))return;if(o.id==='trebbiatura'&&f.st.gr<.95)return;if(!isRacc(f,o.id)&&lavoroSu(f,RID[f.crop]))return;
   if(!inWin(doy,...o.win))return;if(o.dyn&&!needDyn(f,o))return;const urg=!inWin(doy+15,...o.win);if(!inWin(doy,...o.best)&&!urg&&!o.dyn)return;
   const key=`${f.id}:${o.id}:${f.rDay||0}:${o.dyn?Math.floor(S.day/5):F[o.id]||0}`;if(S.decVisti[key])return;S.decVisti[key]=1;
   const O=opzioni(f,o),best=O.find(y=>y.cons)||O[0];
+  if(!S.auto){chiediNonno(f,o,key);return}
   if(!DECIDI_TU.includes(o.id)||S.staff.fattore){if(best&&assegna(f,o,best,1))feed(`${o.e} ${o.n} · ${f.nome}: ${best.t.toLowerCase()}`);return}
   msg('tonino',`${o.e} ${f.nome}: è il momento ${o.id==='potatura'?'di potare':'del raccolto'}. Come facciamo?`,{imp:1,scade:S.day+2,key,az:O.map(x=>({l:`${x.e} ${x.t}`,sub:`${x.d} · ${x.c?eur(x.c):'gratis'}`,a:'assegna',f:f.id,op:o.id,v:x.k,cons:x.cons}))});
   })});const nuove=0;S.dec=S.dec.filter(d=>{const f=campo(d.f);return f&&!lavoroSu(f,d.op)});return nuove}
@@ -947,7 +955,7 @@ function shMercato(){const P=S.prezzi,s=S.stock,v=s.vino||{L:0,qual:0},tr=k=>{co
 /* ---- azienda: bilancio, rese, banca ---- */
 function patrimonio(){const terra=tuoi().reduce((a,f)=>a+f.ha*(TERRENI_HA[f.crop]||13000)+(f.irr?f.ha*3000:0),0),str=Object.keys(S.edifici).reduce((a,k)=>a+(S.edifici[k]?STRUTTURE[k].p*.8:0),0),P=S.prezzi,s=S.stock,mag=s.olio.kg*P.olio+(s.vino?s.vino.L*P.vino:0)+s.grano.q*P.grano+s.mandorle.kg*P.mandorle,deb=S.mutui.reduce((a,m)=>a+m.res,0);return{terra,str,mag,deb,tot:S.soldi+terra+str+mag-deb}}
 function shAzienda(){const y=S.y||{ric:{},cos:{}},R=Object.entries(y.ric),C=Object.entries(y.cos),tr=R.reduce((a,b)=>a+b[1],0),tc=C.reduce((a,b)=>a+b[1],0),pt=patrimonio(),{doy}=oggi(),pacOk=inWin(doy,[1,1],[4,15]),ha=tuoi().reduce((a,f)=>a+f.ha,0);
- return head('📊',esc(S.nome)+' · Azienda')+`<div class="wx" style="grid-template-columns:1fr 1fr"><div><small>Patrimonio</small><b style="font-size:20px">${keur(pt.tot)}</b></div><div><small>Quest’anno</small><b style="font-size:20px" class="${tr-tc<0?'cost':'gain'}">${tr-tc<0?'':'+'}${keur(tr-tc)}</b></div></div>
+ return head('📊',esc(S.nome)+' · Azienda')+`${S.anno>1?`<button class="row" data-act="auto" data-v="${S.auto?0:1}" style="margin-bottom:10px"><span class="ic">${S.auto?'👨‍🌾':'👴'}</span><span class="t"><b>${S.auto?'Routine: la fa Tonino':'Routine: scegli tu col nonno'}</b><small>Tocca per ${S.auto?'tornare a decidere tutto tu':'lasciare a Tonino concime, trattamenti ed erba'}</small></span></button>`:''}<div class="wx" style="grid-template-columns:1fr 1fr"><div><small>Patrimonio</small><b style="font-size:20px">${keur(pt.tot)}</b></div><div><small>Quest’anno</small><b style="font-size:20px" class="${tr-tc<0?'cost':'gain'}">${tr-tc<0?'':'+'}${keur(tr-tc)}</b></div></div>
  <p class="mut" style="font-weight:700;margin:8px 4px">${it(ha)} ettari · ${tuoi().length} campi · ${1+(S.staff.operaio||0)} persone${S.staff.fattore?' + fattore':''}</p>
  <h4>Entrate<span>${eur(tr)}</span></h4><div class="rcpt">${R.length?R.map(([k,v])=>`<div class="l"><span>${k}</span><b class="gain">+${eur(v)}</b></div>`).join(''):'<div class="l"><span class="mut">Niente ancora</span></div>'}</div>
  <h4>Uscite<span>${eur(tc)}</span></h4><div class="rcpt">${C.length?C.map(([k,v])=>`<div class="l"><span>${k}</span><b class="cost">−${eur(v)}</b></div>`).join(''):'<div class="l"><span class="mut">Niente ancora</span></div>'}</div>
@@ -969,7 +977,7 @@ function nuovoGiorno(){const d0=oggi();S.notte=[];dormi();cercaDecisioni();S.cam
  (S.notte||[]).forEach(l=>feed(l[0]+(l[1]?' '+l[1]:'')));NOTIF.forEach(t=>feed(t));NOTIF=[];
  const w=wx();if(w.grand)msg('nonno','🌨️ Grandine stanotte. Speriamo che le piante abbiano retto.',{imp:1});if(w.tmin<0&&!S.geloVisto&&tuoi().some(f=>f.crop==='mandorlo')&&!(S.visti||(S.visti={}))['gelo'+Math.floor(S.day/72)]){S.visti['gelo'+Math.floor(S.day/72)]=1;S.geloVisto=1;msg('nonno',`🥶 Gelata: ${w.tmin} °C. Se i mandorli sono in fiore, perdiamo frutti.`,{imp:1})}if(w.tmin>=0)S.geloVisto=0;
  vitaGiorno();
- if(S.anno!==S.annoVisto){S.annoVisto=S.anno;if(S.anno>1){const y=S.yPrec||{ric:{},cos:{}},u=Object.values(y.ric).reduce((a,b)=>a+b,0)-Object.values(y.cos).reduce((a,b)=>a+b,0);const mg=patrimonio().mag||0;msg('nonno',`🏆 Anno ${S.anno-1} chiuso: utile di cassa ${u<0?'':'+'}${eur(u)}${mg>500?`, e in magazzino hai ancora ${eur(mg)} di prodotto da vendere`:''}. ${u+mg>0?'Bravo. Ora reinvesti.':'In perdita: guarda dove abbiamo perso.'}`,{imp:1,az:[{l:'📊 Il bilancio',a:'anno'}]})}}
+ if(S.anno!==S.annoVisto){S.annoVisto=S.anno;if(S.anno===2&&!S.auto)msg('nonno','Il primo anno è finito: adesso sai come funziona. Vuoi che da ora i lavori di tutti i giorni (concime, trattamenti, erba, aratura) li decida Tonino da solo? Tu sceglieresti solo potatura e raccolta, e penseresti a investire.',{imp:1,az:[{l:'👨‍🌾 Sì, pensa Tonino alla routine',a:'auto',v:'1',cons:1},{l:'👴 No, decido ancora tutto io',a:'auto',v:'0'}]});if(S.anno>1){const y=S.yPrec||{ric:{},cos:{}},u=Object.values(y.ric).reduce((a,b)=>a+b,0)-Object.values(y.cos).reduce((a,b)=>a+b,0);const mg=patrimonio().mag||0;msg('nonno',`🏆 Anno ${S.anno-1} chiuso: utile di cassa ${u<0?'':'+'}${eur(u)}${mg>500?`, e in magazzino hai ancora ${eur(mg)} di prodotto da vendere`:''}. ${u+mg>0?'Bravo. Ora reinvesti.':'In perdita: guarda dove abbiamo perso.'}`,{imp:1,az:[{l:'📊 Il bilancio',a:'anno'}]})}}
  if(S.soldi<-5000&&!S.avvRosso){S.avvRosso=1;msg('banca','⚠️ Il conto è in rosso. Vendi qualcosa o chiedi un mutuo.',{imp:1,az:[{l:'💰 Mercato',a:'mercato'},{l:'🏦 Mutuo',a:'azienda'}]})}else if(S.soldi>0)S.avvRosso=0;
  S.lastTs=Date.now();hud();save()}
 function shAnno(){const st=S.storia&&S.storia[S.storia.length-1],y=S.yPrec||{ric:{},cos:{}},tr=Object.values(y.ric).reduce((a,b)=>a+b,0),tc=Object.values(y.cos).reduce((a,b)=>a+b,0),pt=patrimonio();
@@ -979,7 +987,7 @@ function shAnno(){const st=S.storia&&S.storia[S.storia.length-1],y=S.yPrec||{ric
 function mostraFeed(){}
 /* una partita da imprenditore: si parte con due campi e un trattore */
 function inizioImpresa(){S.vel=1;S.acc=0;S.msgs=[];S.cam={a:.7,d:150,x:20,z:-15};S.lastTs=Date.now();S.jobs=[];S.dec=[];S.decVisti={};S.staff={operaio:0,fattore:0};S.edifici={};S.feed=[];S.y={ric:{},cos:{}};S.annoVisto=1;S.soldi=60000;S.stock.vino={L:0,qual:0};
- msg('nonno',`Benvenuto, ${esc(S.nome)}. La masseria adesso è tua. Ti scrivo io quando serve: tu pensa a far rendere ogni ettaro, poi allargati.`,{imp:1});msg('tonino','Sono Tonino, il caposquadra. I lavori di tutti i giorni (concime, trattamenti, erba) li faccio io coi tuoi mezzi. Per raccolta e potatura ti chiedo prima.');cercaDecisioni()}
+ msg('tonino','Sono Tonino, il caposquadra. Io e i miei uomini facciamo i lavori: tu ci dici cosa e come.');msg('nonno',`Benvenuto, ${esc(S.nome)}. La masseria adesso è tua. Il primo anno ti seguo io: ogni volta che c’è un lavoro da fare ti spiego perché e scegli tu come farlo. Finché non scegli, il tempo aspetta. Dal secondo anno, se vuoi, i lavori di tutti i giorni li fa Tonino da solo.`,{imp:1});cercaDecisioni()}
 /* dove si trova chi lavora, istante per istante (per vederlo nel campo) */
 function posLavoro(id){const j=(S.jobs||[]).find(x=>x.id===id);if(!j||j.st!=='lavora'||j.pd!==S.day)return null;const f=campo(j.f);if(!f)return null;
  const ph=clamp((S.acc||0)/VEL[S.vel||1],0,1),fr=clamp(lerp(j.p0||0,j.p1||0,ph),0,.999),o=opDef(f,j.op);
@@ -989,15 +997,36 @@ function veicoli(){const V=[];(S.jobs||[]).forEach(j=>{const p=posLavoro(j.id);i
  if(j.k==='trebbia'||j.k==='miatreb')V.push({k:'treb',mia:j.k==='miatreb',...p});
  else if(o.impl||j.k==='scuot'||j.k==='ctscuot')V.push({k:'trat',impl:o.impl||'scuotitore',...p});
  else{const n=j.tipo==='servizio'?5:1+(S.staff.operaio||0);for(let i=0;i<Math.min(n,6);i++)V.push({k:'op',c:i%2,x:p.x+(i%3)*2.2,z:p.z+Math.floor(i/3)*5.5-2,yaw:p.yaw+i})}});return V}
-function shBenvenuto(){return`<div class="grab"></div><div style="text-align:center;padding:4px 0 8px"><div style="font-size:56px">👴</div><h3 style="margin:4px 0;font-size:24px;font-weight:900">La masseria è tua</h3><p class="mut" style="font-weight:700">Tu decidi e investi, la tua gente lavora</p></div>
- <div class="rcpt"><div class="l"><span>⏱️ Il tempo scorre: un giorno ogni 45 secondi, e va avanti anche quando chiudi.</span></div><div class="l"><span>📨 Ti scrivono il nonno, Tonino il caposquadra, Michele del frantoio e Ruggiero il commerciante. Rispondi con un tocco: se non rispondi, decide Tonino.</span></div><div class="l"><span>👆 Un dito sposta la mappa, due dita zoom e rotazione. Tocca un campo per vederlo.</span></div><div class="l"><span>🏗️ Con i guadagni compra terreni, pianta, costruisci, assumi.</span></div></div>
- <button class="btn" data-act="close">▶ Inizia</button>`}
+function shBenvenuto(){return`<div class="grab"></div><div style="text-align:center;padding:4px 0 8px"><div style="font-size:56px">👴</div><h3 style="margin:4px 0;font-size:24px;font-weight:900">La masseria è tua</h3><p class="mut" style="font-weight:700">Il primo anno ti segue il nonno</p></div>
+ <div class="rcpt"><div class="l"><span>👴 Ogni lavoro te lo spiega il nonno: perché si fa, quando, e chi lo può fare. Scegli tu, ⭐ è quello che farebbe lui.</span></div><div class="l"><span>⏸ Finché non scegli il tempo si ferma. Poi un giorno passa in circa 45 secondi, anche a gioco chiuso.</span></div><div class="l"><span>🗺️ In <b>Campi</b> vedi come stanno, e con <b>🧪 Lavori</b> puoi fare un trattamento quando vuoi (per esempio se vedi la mosca o una malattia).</span></div><div class="l"><span>👆 Un dito sposta la mappa, due dita zoom e rotazione.</span></div><div class="l"><span>👨‍🌾 Dal secondo anno puoi lasciare la routine a Tonino e pensare a investire.</span></div></div>
+ <button class="btn" data-act="inizia">▶ Inizia</button>`}
 
 /* ============ 10) LA GENTE DELLA MASSERIA: messaggi, consigli, offerte, animazioni ============ */
 const GENTE={nonno:{n:'Nonno Vito',e:'👴',c:'#8d6e4a'},tonino:{n:'Tonino, caposquadra',e:'👨‍🌾',c:'#4d7a1f'},michele:{n:'Michele del frantoio',e:'🏭',c:'#c99400'},ruggiero:{n:'Ruggiero, commerciante',e:'💼',c:'#2c6fb3'},banca:{n:'La banca',e:'🏦',c:'#5a5a5e'}};
 /* un messaggio: chi lo scrive, il testo, i pulsanti, la scadenza (se non rispondi decide Tonino) */
-function msg(chi,t,o={}){S.msgs=S.msgs||[];const m={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),chi,t,d:S.day,letto:false,az:o.az||null,scade:o.scade,imp:!!o.imp,key:o.key};S.msgs.unshift(m);if(S.msgs.length>60)S.msgs.pop();if(m.imp){sfx('chime');OBJK='~'}return m}
+function msg(chi,t,o={}){S.msgs=S.msgs||[];const m={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),chi,t,d:S.day,letto:false,az:o.az||null,scade:o.scade,imp:!!o.imp,key:o.key,dec:o.dec&&!S.auto?1:0};S.msgs.unshift(m);if(S.msgs.length>60)S.msgs.pop();if(m.imp){sfx('chime');OBJK='~'}return m}
 const nonLetti=()=>(S.msgs||[]).filter(m=>!m.letto).length;
+/* la guida del nonno: ogni lavoro te lo chiede lui, e il tempo aspetta la tua scelta */
+const pendenti=()=>S&&!S.auto?(S.msgs||[]).filter(m=>m.dec&&!m.fatto).reverse():[],attesa=()=>pendenti().length>0;
+const azOp=(f,o,O)=>O.map(x=>({l:`${x.e} ${x.t}`,sub:`${x.d} · ${x.c?eur(x.c):'gratis'}`,a:'assegna',f:f.id,op:o.id,v:x.k,cons:x.cons}));
+function chiediNonno(f,o,key){const O=opzioni(f,o),[m,txt]=tempismo(f,o.id),st=f.st,c=CROPS[f.crop];
+ let t=`${o.e} <b>${o.n}</b> · ${c.e} ${esc(f.nome)}<br>${o.why}`;
+ if(o.id==='mosca')t+=`<br>Nelle trappole ${Math.round(st.cattura||0)} mosche a settimana: il caolino le tiene lontane, l’insetticida uccide le larve già dentro le olive.`;
+ if(!o.dyn)t+=`<br><i>${m>=1?'⭐ Adesso è il momento giusto.':`Siamo ${txt}: conviene non aspettare.`}</i>`;
+ msg('nonno',t,{imp:1,dec:1,key,az:azOp(f,o,O).concat(o.dyn?[{l:'🚫 Per ora no',sub:'vediamo cosa succede',a:'salta'}]:[])})}
+function guida(){if(!S||S.auto||PAUSA)return;const m=pendenti()[0];if(m&&$('#sheet').hidden)apri(()=>shNonno(m.id))}
+function shNonno(id){const m=(S.msgs||[]).find(x=>x.id===id);if(!m||m.fatto)return head('👴','Nonno Vito')+'<p class="mut">Fatto.</p>';m.letto=true;const G=GENTE[m.chi]||GENTE.nonno,n=pendenti().length;
+ return`<div class="grab"></div><div class="msg" style="background:none;padding:2px 0 8px"><div class="av" style="background:${G.c};width:54px;height:54px;font-size:30px">${G.e}</div><div class="bd"><div class="who"><b>${G.n}</b><span>${fmtData(m.d)}</span></div><p style="font-size:16px">${m.t}</p></div></div>
+ <div class="list">${m.az.map(a=>`<button class="row" data-act="${a.a}" data-f="${a.f||''}" data-op="${a.op||''}" data-v="${a.v||''}" data-msg="${m.id}"><span class="t"><b>${a.l}${a.cons?' <span style="color:var(--oil)">⭐ il nonno consiglia</span>':''}</b>${a.sub?`<small>${a.sub}</small>`:''}</span></button>`).join('')}</div>
+ <p class="mut" style="text-align:center;font-weight:700;margin-top:10px">⏸ Il tempo aspetta la tua scelta${n>1?` · poi altre ${n-1}`:''}</p>`}
+/* tutti i lavori che puoi fare adesso su un campo, trattamenti compresi */
+function shLavoriCampo(fid){const f=campo(fid),c=CROPS[f.crop],{doy}=oggi(),st=f.st;if(!c)return head('🧪','Lavori')+'<p class="mut">Prima devi piantare qualcosa.</p>';
+ const ops=c.ops.filter(o=>inWin(doy,...o.win)&&!lavoroSu(f,o.id)&&(o.dyn||st.fatti[o.id]==null)&&!(isRacc(f,o.id)&&giaRaccolto(f))&&!(o.after&&st.fatti[o.after]==null)&&!(o.id==='trebbiatura'&&st.gr<.95));
+ const mal=Object.entries(st.sev||{}).filter(([k,v])=>v>3&&CURA_DI[k]),nomi={pavone:'occhio di pavone',pero:'peronospora',monilia:'monilia',oidio:'oidio',sept:'septoria'};
+ const cure=cureDi(f.crop).filter(k=>!lavoroSu(f,k)).map(k=>CURE[k]);
+ const riga=o=>`<button class="row" data-act="decidi" data-f="${f.id}" data-v="${o.id}"><span class="ic">${o.e}</span><span class="t"><b>${o.n}</b><small>${o.why.slice(0,90)}${o.why.length>90?'…':''}</small></span><span class="v">›</span></button>`;
+ return head('🧪','Lavori · '+esc(f.nome))+`<div class="rcpt" style="margin-bottom:10px">${f.crop==='olivo'?`<div class="l"><span>🪰 Trappole</span><b>${Math.round(st.cattura||0)} mosche/sett.</b></div><div class="l"><span>Olive punte</span><b class="${(st.mosca||0)>10?'cost':''}">${Math.round(st.mosca||0)}%</b></div>`:''}${mal.length?mal.map(([k,v])=>`<div class="l"><span>🍂 ${nomi[k]}</span><b class="${v>14?'cost':''}">${v>14?'grave':v>8?'media':'lieve'}</b></div>`).join(''):'<div class="l"><span>🍃 Malattie</span><b class="gain">nessuna</b></div>'}</div>
+ ${ops.length?`<h4>Del calendario, adesso</h4><div class="list">${ops.map(riga).join('')}</div>`:''}<h4>Trattamenti quando vuoi</h4><div class="list">${cure.map(riga).join('')}${f.crop==='olivo'&&!ops.some(o=>o.id==='mosca')&&!lavoroSu(f,'mosca')&&inWin(doy,[5,1],[9,20])?riga(opDef(f,'mosca')):''}</div>`}
 /* ogni giorno: scadenze, sete, malattie, offerte, resoconto del mese */
 function vitaGiorno(){const{m,g}=oggi();S.visti=S.visti||{};
  // scadenze: se non rispondi, Tonino fa la cosa consigliata
@@ -1008,10 +1037,11 @@ function vitaGiorno(){const{m,g}=oggi();S.visti=S.visti||{};
   // la sete: d'estate gli alberi e la vigna vogliono acqua
   if(c.vita!=='field'&&m>=5&&m<=7&&st.acqua<30&&!S.visti['sete'+f.id+Math.floor(S.day/4)]){S.visti['sete'+f.id+Math.floor(S.day/4)]=1;
    const az=f.irr?[{l:'💧 Irriga con la goccia',sub:eur(f.ha*40),a:'irriga',f:f.id,v:'goccia',cons:1}]:[{l:'🚛 Acqua con la botte',sub:eur(f.ha*160)+' · aiuta per qualche giorno',a:'irriga',f:f.id,v:'botte',cons:1},{l:'🔧 Metti l’irrigazione a goccia',sub:keur(f.ha*3000)+' · per sempre',a:'irrimp',f:f.id}];
-   msg('nonno',`${c.e} ${f.nome} ha sete: acqua nel terreno al ${Math.round(st.acqua)}%. Senza acqua d’estate il raccolto cala.`,{imp:1,scade:S.day+2,az})}
-  // malattie gravi: il nonno spiega
-  [['pero','La peronospora','pioggia e caldo umido: il rame va dato prima della pioggia'],['oidio','L’oidio','caldo senza pioggia: serve lo zolfo'],['pavone','L’occhio di pavone','piogge tiepide: il rame previene'],['monilia','La monilia','pioggia sui fiori: rame prima della fioritura'],['sept','La septoria','aprile piovoso: fungicida se le foglie si macchiano']].forEach(([k,n,why])=>{if((st.sev[k]||0)>14&&!S.visti[k+f.id+f.rDay]){S.visti[k+f.id+f.rDay]=1;msg('nonno',`🍂 ${n} su ${f.nome}. Succede con ${why}. Tonino tratta, ma un po’ di raccolto l’abbiamo perso.`,{imp:1})}});
-  if(f.crop==='olivo'&&st.mosca>20&&!S.visti['mosca'+f.id+f.rDay]){S.visti['mosca'+f.id+f.rDay]=1;msg('nonno',`🪰 La mosca ha punto il ${Math.round(st.mosca)}% delle olive di ${f.nome}. L’olio sarà meno buono.`,{imp:1})}});
+   msg('nonno',`${c.e} ${f.nome} ha sete: acqua nel terreno al ${Math.round(st.acqua)}%. Senza acqua d’estate il raccolto cala.`,S.auto?{imp:1,scade:S.day+2,az}:{imp:1,dec:1,az:az.concat([{l:'🚫 Per ora no',sub:'speriamo che piova',a:'salta'}])})}
+  // malattie: il nonno le vede e ti propone il trattamento
+  [['pero','La peronospora','pioggia e caldo umido'],['oidio','L’oidio','caldo senza pioggia'],['pavone','L’occhio di pavone','piogge tiepide'],['monilia','La monilia','pioggia sui fiori'],['sept','La septoria','primavera piovosa']].forEach(([k,n,why])=>{const v=st.sev[k]||0,cu=CURA_DI[k],key=k+f.id+Math.floor(S.day/10);st.avv=st.avv||{};if(v<=(S.auto?14:7)||v<(st.avv[k]||0)+8||!cureDi(f.crop).includes(cu)||lavoroSu(f,cu)||protetto(st,CURA_PROT[cu],3)||S.visti[key])return;S.visti[key]=1;st.avv[k]=v;const o=CURE[cu];
+   msg('nonno',`🍂 ${n} su ${c.e} ${esc(f.nome)}: le foglie si macchiano (viene con ${why}). ${v>14?'È già forte: ':''}Se trattiamo adesso fermiamo il danno, se aspettiamo il raccolto cala. ${o.why.split('.')[0]}.`,{imp:1,dec:1,az:azOp(f,o,opzioni(f,o)).concat([{l:'🚫 Non tratto',sub:'rischio',a:'salta'}])})});
+  if(f.crop==='olivo'&&st.mosca>15&&!S.visti['mosca'+f.id+Math.floor(S.day/8)]&&!lavoroSu(f,'mosca')&&!lavoroSu(f,RID[f.crop])&&!giaRaccolto(f)&&!protetto(st,'insetticida',3,40)){S.visti['mosca'+f.id+Math.floor(S.day/8)]=1;const o=opDef(f,'mosca'),O=opzioni(f,o);O.forEach(x=>x.cons=x.prod==='insetticida'&&x.c<=S.soldi);if(!O.some(x=>x.cons)&&O[0])O[0].cons=1;msg('nonno',`🪰 La mosca ha punto il ${Math.round(st.mosca)}% delle olive di ${esc(f.nome)}: l’olio viene peggiore e qualche oliva cade. Con l’insetticida uccidiamo le larve dentro le olive.`,{imp:1,dec:1,az:azOp(f,o,O).concat([{l:'🚫 Non tratto',sub:'rischio',a:'salta'}])})}});
  // offerte: Michele per l'olio, Ruggiero per il resto
  const s=S.stock;if(S.day%9===4&&Math.random()<.7){const C=[['olio',s.olio.kg,'michele','kg'],['grano',s.grano.q,'ruggiero','q'],['mandorle',s.mandorle.kg,'ruggiero','kg'],['vino',s.vino?s.vino.L:0,'ruggiero','L']].filter(x=>x[1]>(x[3]==='q'?5:100));
   if(C.length){const[k,q,chi,u]=C[Math.floor(Math.random()*C.length)],p=S.prezzi[k]*rnd(1.06,1.16);msg(chi,`Ti compro ${it(q)} ${u} di ${PROD[k].n.toLowerCase()} a ${it(p,2)} €/${u} (oggi il mercato fa ${it(S.prezzi[k],2)}). Vale per 3 giorni.`,{imp:1,scade:S.day+3,az:[{l:`🤝 Accetto · +${keur(q*p)}`,a:'offerta',v:k,p}]})}}
@@ -1039,11 +1069,11 @@ function shMessaggi(){const M=S.msgs||[];setTimeout(()=>{M.forEach(m=>m.letto=tr
 function shCampi(){return head('🗺️','I tuoi campi')+tuoi().map(f=>{const c=CROPS[f.crop]||{e:'🟫',n:'Terreno nudo'},st=f.st,r=CROPS[f.crop]?calcResa(f):null,j=(S.jobs||[]).find(x=>x.f===f.id&&x.st!=='fatto'),o=j&&opDef(f,j.op),n=CROPS[f.crop]&&prossimoLavoro(f),{m}=oggi();
  return`<div class="fcard"><div class="fh"><span class="ic">${c.e}</span><div><b>${esc(f.nome)}</b><small>${f.ha} ha · ${c.n}${f.var?' '+f.var:''}${f.irr?' · 💧':''}${f.eta<3&&c.vita!=='field'&&CROPS[f.crop]?' · giovane':''}</small></div><button class="chip sec" data-act="vai" data-f="${f.id}">📍 Vedi</button></div>
   ${r?`<div class="fbars"><div><small>💧 Acqua</small><div class="bar2"><i style="width:${st.acqua}%;background:${st.acqua<25?'var(--red)':'var(--blue)'}"></i></div></div><div><small>🧪 Azoto</small><div class="bar2"><i style="width:${st.N}%;background:${st.N<30?'var(--red)':'var(--acc)'}"></i></div></div><div><small>📈 Resa prevista</small><b>${it(r.q)} q</b></div></div>`:''}
-  <p class="mut" style="font-size:13px;font-weight:700;margin:6px 0 0">${j?`${j.e} ${o.n} in corso · ${Math.round(j.fatte/j.ore*100)}%`:n?(n.wait?`Prossimo: ${n.o.e} ${n.o.n} dal ${fmtDoy(n.o.win[0])}`:`${n.o.e} ${n.o.n}: ${DECIDI_TU.includes(n.o.id)?'ti scrive Tonino':'ci pensa Tonino'}`):CROPS[f.crop]?'Tutto a posto':'Da piantare: 🏗️ Investi → Impianti'}</p>
-  <div class="maz">${r?`<button class="sec" data-act="guarda" data-f="${f.id}">🔍 Dettagli</button>`:''}${r&&c.vita!=='field'&&m>=4&&m<=8?`<button class="sec" data-act="irriga" data-f="${f.id}" data-v="${f.irr?'goccia':'botte'}">💧 Irriga · ${eur(f.irr?f.ha*40:f.ha*160)}</button>`:''}${n&&!n.wait&&!j&&DECIDI_TU.includes(n.o.id)?`<button data-act="decidi" data-f="${f.id}" data-v="${n.o.id}">${n.o.e} Organizza</button>`:''}</div></div>`}).join('')}
+  <p class="mut" style="font-size:13px;font-weight:700;margin:6px 0 0">${j?`${j.e} ${o.n} in corso · ${Math.round(j.fatte/j.ore*100)}%`:n?(n.wait?`Prossimo: ${n.o.e} ${n.o.n} dal ${fmtDoy(n.o.win[0])}`:`${n.o.e} ${n.o.n}: ${!S.auto?'te lo chiede il nonno':DECIDI_TU.includes(n.o.id)?'ti scrive Tonino':'ci pensa Tonino'}`):CROPS[f.crop]?'Tutto a posto':'Da piantare: 🏗️ Investi → Impianti'}</p>
+  <div class="maz">${r?`<button class="sec" data-act="guarda" data-f="${f.id}">🔍 Dettagli</button>`:''}${r&&c.vita!=='field'&&m>=4&&m<=8?`<button class="sec" data-act="irriga" data-f="${f.id}" data-v="${f.irr?'goccia':'botte'}">💧 Irriga · ${eur(f.irr?f.ha*40:f.ha*160)}</button>`:''}${r?`<button data-act="lavcampo" data-f="${f.id}">🧪 Lavori</button>`:''}${n&&!n.wait&&!j&&S.auto&&DECIDI_TU.includes(n.o.id)?`<button data-act="decidi" data-f="${f.id}" data-v="${n.o.id}">${n.o.e} Organizza</button>`:''}</div></div>`}).join('')}
 /* tornare in partita: il tempo è passato anche senza di te */
-function recupera(){const ms=Date.now()-(S.lastTs||Date.now()),gg=Math.min(14,Math.floor(ms/600000));if(gg<1)return;const s0=S.soldi,n0=(S.msgs||[]).length,d0=S.day;for(let i=0;i<gg;i++)nuovoGiorno();
- const nuovi=(S.msgs||[]).length-n0;msg('nonno',`Mentre eri via sono passati ${gg} giorni (dal ${fmtData(d0)} al ${fmtData(S.day)}). Soldi: ${S.soldi-s0>=0?'+':''}${eur(S.soldi-s0)}.${nuovi>0?` Hai ${nuovi} messaggi.`:''}`,{imp:1})}
+function recupera(){const ms=Date.now()-(S.lastTs||Date.now()),gg=Math.min(14,Math.floor(ms/600000));if(gg<1)return;const s0=S.soldi,n0=(S.msgs||[]).length,d0=S.day;let fatti=0;for(let i=0;i<gg;i++){if(attesa())break;nuovoGiorno();fatti++}if(!fatti)return;
+ const nuovi=(S.msgs||[]).length-n0;msg('nonno',`Mentre eri via sono passati ${fatti} giorni (dal ${fmtData(d0)} al ${fmtData(S.day)}). Soldi: ${S.soldi-s0>=0?'+':''}${eur(S.soldi-s0)}.${nuovi>0?` Hai ${nuovi} messaggi.`:''}`,{imp:1})}
 
 /* ============ 8) AVVIO: luce del giorno, disegno, comandi ============ */
 const mPecora=(()=>{const m=new Mesh();m.blob(0,.62,0,.38,.3,.55,hex('#f2efe6'),7,.2,2);m.blob(0,.78,-.55,.13,.14,.18,hex('#3a3430'),5,0);[[-.18,-.3],[.18,-.3],[-.18,.3],[.18,.3]].forEach(([x,z])=>m.box(x,0,z,.07,.42,.07,hex('#3a3430')));return m.up()})(),
@@ -1099,7 +1129,7 @@ function etichette(){const L=[],d=VISTA.d||150;
 function aggiornaAzioni(){ACTS=S.watch?[{e:'✕',l:'Torna alla tenuta',fn:()=>{S.watch=null}}]:[];const k=ACTS.map(a=>a.l).join('|');if(k===ACTK)return;ACTK=k;$('#acts').innerHTML=ACTS.map((a,i)=>`<button class="act sec" data-act="az" data-v="${i}"><i>${a.e}</i>${a.l}</button>`).join('')}
 let OBJK='';function aggiornaObiettivo(){OBJ=obiettivo();const d=$('#obj>div'),k=OBJ?OBJ.e+OBJ.t+OBJ.sub:'';if(k!==OBJK){OBJK=k;d.innerHTML=OBJ?`<button class="gl" data-act="obj"><i>${OBJ.e}</i><span><b>${OBJ.t}</b><small>${OBJ.sub||''}</small></span><span class="go">›</span></button>`:''}const ph=document.querySelector('[data-act="phone"][aria-label]');if(ph)ph.style.boxShadow=OBJ&&OBJ.at==='phone'?'0 0 0 3px #ffd60a':''}
 function frame(t){const dt=Math.min(.05,(t-LAST)/1000);LAST=t;
- if(S&&S.started&&WORLD){if(!PAUSA&&S.vel){S.acc=(S.acc||0)+dt;const L=VEL[S.vel];S.min=7*60+11*60*Math.min(1,S.acc/L);if(S.acc>=L){S.acc=0;nuovoGiorno()}}
+ if(S&&S.started&&WORLD){if(!PAUSA&&S.vel&&!attesa()){S.acc=(S.acc||0)+dt;const L=VEL[S.vel];S.min=7*60+11*60*Math.min(1,S.acc/L);if(S.acc>=L){S.acc=0;nuovoGiorno();guida()}}
   if(performance.now()-(S.saveT||0)>5000){S.saveT=performance.now();S.lastTs=Date.now();save()}
   tickProg();if(SHAKE){SHAKE.k+=dt*1.1;if(SHAKE.k>=1)SHAKE=null}render();
   if(t-TAGT>90){TAGT=t;etichette()}if(t-ACTT>160){ACTT=t;if(!PAUSA)aggiornaAzioni()}if(t-OBJT>400){OBJT=t;hud();aggiornaObiettivo();$('#rain').style.opacity=wx().rain?.8:0}
@@ -1111,11 +1141,11 @@ function notteDormi(crollato){const fd=$('#fade');PAUSA=true;if(S.drive){S.drive
   if(S.anno===2&&!S.addio){S.addio=1;NOTIF.push('👴 Il nonno: «Un anno è passato. Da oggi decidi tu.»')}
   setTimeout(()=>{fd.classList.remove('on');PAUSA=false;sfx('rooster');hud();ACTK='~';OBJK='';if(S.notte.length||mostraRep){const L=[[`${w.ic} Oggi`,`${w.tmin}°/${w.tmax}°${w.rain?` · ${w.rain} mm`:''}`],...S.notte];if(S.soldi!==s0)L.push(['💶 Soldi',`${S.soldi-s0>0?'+':''}${eur(S.soldi-s0)}`,S.soldi<s0?'cost':'gain']);const r=mostraRep;mostraRep=null;S.notte=[];esito({e:'☀️',t:'Buongiorno! Il resoconto',sub:fmtData(S.day,1),L,rep:r,subito:1})}},1900)},700)}
 /* tutti i tocchi sui pulsanti */
-const fatto=b=>{const id=b.dataset.msg;if(id){const m=(S.msgs||[]).find(x=>x.id===id);if(m)m.fatto=1}};
+const fatto=b=>{const id=b.dataset.msg;if(id){const m=(S.msgs||[]).find(x=>x.id===id);if(m)m.fatto=1}OBJK='~';setTimeout(guida,/assegna|irriga|irrimp/.test(b.dataset.act)?4200:500)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v,F=()=>campo(b.dataset.f);
  const O={close:chiudi,az:()=>{const x=ACTS[+v];if(x){ACTK='~';x.fn()}},phone:()=>{APP=v||'home';apri(shPhone)},app:()=>{APP=v;rifai()},clearnot:()=>{NOTIF=[];rifai()},obj:()=>{if(OBJ&&OBJ.go)OBJ.go()},
   vel:()=>{S.vel=+v;sfx('pop');hud()},lavori:()=>apri(shLavori),investi:()=>apri(shInvesti),mercato:()=>apri(shMercato),azienda:()=>apri(shAzienda),
-  messaggi:()=>apri(shMessaggi),campi:()=>apri(shCampi),anno:()=>apri(shAnno),vai:()=>{const f=F();chiudi();S.cam.x=(f.x0+f.x1)/2;S.cam.z=(f.z0+f.z1)/2;S.cam.d=Math.min(S.cam.d,80)},
+  messaggi:()=>apri(shMessaggi),salta:()=>{fatto(b);chiudi();toast('👴 Va bene, vediamo')},auto:()=>{S.auto=+v;fatto(b);if(S.auto)(S.msgs||[]).forEach(m=>{if(m.dec)m.dec=0});toast(S.auto?'👨‍🌾 La routine la fa Tonino':'👴 Decidi tutto tu');save();rifai()},lavcampo:()=>apri(()=>shLavoriCampo(b.dataset.f)),nonno:()=>apri(()=>shNonno(v)),inizia:()=>{chiudi();setTimeout(guida,700)},campi:()=>apri(shCampi),anno:()=>apri(shAnno),vai:()=>{const f=F();chiudi();S.cam.x=(f.x0+f.x1)/2;S.cam.z=(f.z0+f.z1)/2;S.cam.d=Math.min(S.cam.d,80)},
   irriga:()=>{const f=F();chiudi();irriga(f,v);fatto(b)},irrimp:()=>{const f=F(),c=f.ha*3000;if(c>S.soldi){toast('💶 Non bastano i soldi');return}paga(c,'irrigazione');f.irr=true;fatto(b);chiudi();irriga(f,'goccia')},
   offerta:()=>{const k=v,p=+b.dataset.p,s=S.stock;let q=0;if(k==='olio'){q=s.olio.kg;s.olio.kg=0}if(k==='grano'){q=s.grano.q;s.grano.q=0}if(k==='mandorle'){q=s.mandorle.kg;s.mandorle.kg=0}if(k==='vino'){q=s.vino.L;s.vino.L=0}const r=q*p;incassa(r,PROD[k].n.toLowerCase());fatto(b);sfx('coin');floatTxt('+'+eur(r),'#8cc152');save();rifai()},
   decidi:()=>apri(()=>shDecisione(b.dataset.f,v)),guarda:()=>apri(()=>shGuarda(F(),{})),guarda2:()=>{S.watch=v;chiudi();sfx('pop')},rep:()=>apri(()=>shRep(S.rep[+v])),
@@ -1136,7 +1166,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 async function salvaFile(){const name='masseria-'+S.day+'.json',data=JSON.stringify(S);if(window.claude&&claude.use){try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:name,data});toast('💾 Salvata');return}}catch(x){}}const f=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}const u=document.createElement('a');u.href=URL.createObjectURL(f);u.download=name;u.click()}
 function avvia(){$('#start').hidden=true;if(!S.jobs)inizioImpresa();if(!S.msgs)S.msgs=[];if(!S.vel)S.vel=1;recupera();S.drive=false;S.watch=null;costruisciMondo();PAUSA=false;hud();mostraFeed();ACTK='~';sfx('rooster')}
 addEventListener('resize',resize);resize();
-window.__dbg={get CINE(){return CINE},get VISTA(){return VISTA},get S(){return S},set S(v){S=v},nuovoGiorno,cercaDecisioni,opzioni,assegna,patrimonio,costruisciMondo,dormi,notteDormi,get PAUSA(){return PAUSA},fineLavoro,raccogliParte,chiudiRaccolto,calcResa,campo,prossimoLavoro,opDef,oggi,campoFinito,get NOTIF(){return NOTIF},obiettivo,giornoServizi,inWin,doyOf};
+window.__dbg={pendenti,attesa,irriga,get CINE(){return CINE},get VISTA(){return VISTA},get S(){return S},set S(v){S=v},nuovoGiorno,cercaDecisioni,opzioni,assegna,patrimonio,costruisciMondo,dormi,notteDormi,get PAUSA(){return PAUSA},fineLavoro,raccogliParte,chiudiRaccolto,calcResa,campo,prossimoLavoro,opDef,oggi,campoFinito,get NOTIF(){return NOTIF},obiettivo,giornoServizi,inWin,doyOf};
 if(!gl){document.body.innerHTML='<p style="padding:40px;color:#fff">Questo dispositivo non supporta la grafica 3D (WebGL).</p>'}else{startScreen();requestAnimationFrame(frame)}
 if(!(window.claude&&claude.use)&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
