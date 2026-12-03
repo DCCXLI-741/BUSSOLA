@@ -8,10 +8,11 @@ Nel progetto di lavoro il file è diviso in parti, una per sezione (`/* ========
 3. **DATI** (`data.js`): clima della Murgia, colture con il loro calendario di lavori (`CROPS`), prodotti del consorzio (`ITEMS`), prezzi (`PROD`), servizi da chiamare (`SERVIZI`).
 4. **SIMULAZIONE** (`sim.js`): calendario (6 giorni di gioco al mese), meteo con previsioni, ogni notte `giornoCampo()` fa crescere piante, erba e malattie; `calcResa()` calcola il raccolto moltiplicando tutte le tue scelte.
 5. **MONDO** (`world.js`): masseria, muretti a secco, strade, campi colorati cella per cella.
-6. **GIOCO** (`play.js`): joystick, collisioni, guida del trattore, celle lavorate, lavori a mano.
+6. **GIOCO** (`play.js`): la mappa (un dito sposta, due dita zoom e rotazione, rotella), il tocco su un campo.
 7. **INTERFACCIA** (`ui.js`): barra in alto, nonno, telefono, fogli.
 8. **IMPRESA** (`impresa.js`): il tempo che scorre (`nuovoGiorno`), le decisioni (`cercaDecisioni`, `shDecisione`), chi fa i lavori e quanto costa (`opzioni`, `assegna`), l'avanzamento giorno per giorno (`giornoLavori`), il raccolto trasformato (`processa`), gli investimenti (`STRUTTURE`, `STAFF`, `IMPIANTI`, `shInvesti`) e il bilancio (`shAzienda`).
-9. **AVVIO** (`main.js`): luce del giorno, disegno di ogni fotogramma, pulsanti.
+9. **VITA** (`vita.js`): i personaggi (`GENTE`: nonno, Tonino, Michele del frantoio, Ruggiero, la banca), i messaggi con le risposte (`msg`, `shMessaggi`), quando dare acqua (`irriga`), le animazioni di ogni lavoro (`cinema`, `disegnaCinema`), la lista dei campi (`shCampi`) e i giorni passati mentre eri via (`recupera`).
+10. **AVVIO** (`main.js`): luce del giorno, disegno di ogni fotogramma, pulsanti.
 
 ## Prime missioni
 
