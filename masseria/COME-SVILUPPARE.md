@@ -1,29 +1,31 @@
 # Masseria · come svilupparlo
 
 Masseria è un gioco 3D in prima persona fatto con un solo file, `index.html`, senza librerie: il motore 3D è scritto a mano con WebGL.
+Dalla versione 5 è un gioco con una storia: capitoli, missioni, personaggi, stagioni a turni, lavori a tempo, minigiochi e ricompense.
 Nel progetto di lavoro il file è diviso in parti, una per sezione (`/* ============ ... ============ */`):
 
-1. **MOTORE 3D** (`gl.js`): matrici, shader (luce del sole, cielo, nebbia), costruttore di mesh low-poly (`box`, `cyl`, `blob`, `beam`, `wheel`).
-2. **MODELLI** (`models.js`): olivo, mandorlo, filare di vite, persona, trattore, attrezzi, mietitrebbia.
-3. **DATI** (`data.js`): clima della Murgia, colture con il loro calendario di lavori (`CROPS`), prodotti del consorzio (`ITEMS`), prezzi (`PROD`), servizi da chiamare (`SERVIZI`).
-4. **SIMULAZIONE** (`sim.js`): calendario (6 giorni di gioco al mese), meteo con previsioni, ogni notte `giornoCampo()` fa crescere piante, erba e malattie; `calcResa()` calcola il raccolto moltiplicando tutte le tue scelte.
-5. **MONDO** (`world.js`): masseria, muretti a secco, strade, campi colorati cella per cella.
-6. **GIOCO** (`play.js`): la mappa (un dito sposta, due dita zoom e rotazione, rotella), il tocco su un campo.
-7. **INTERFACCIA** (`ui.js`): barra in alto, nonno, telefono, fogli.
-8. **IMPRESA** (`impresa.js`): il tempo che scorre (`nuovoGiorno`), le decisioni (`cercaDecisioni`, `shDecisione`), chi fa i lavori e quanto costa (`opzioni`, `assegna`), l'avanzamento giorno per giorno (`giornoLavori`), il raccolto trasformato (`processa`), gli investimenti (`STRUTTURE`, `STAFF`, `IMPIANTI`, `shInvesti`) e il bilancio (`shAzienda`).
-9. **VITA** (`vita.js`): i personaggi (`GENTE`: nonno, Tonino, Michele del frantoio, Ruggiero, la banca), i messaggi con le risposte (`msg`, `shMessaggi`), quando dare acqua (`irriga`), le animazioni di ogni lavoro (`cinema`, `disegnaCinema`), la lista dei campi (`shCampi`) e i giorni passati mentre eri via (`recupera`), la guida del nonno (`chiediNonno`, `shNonno`: il primo anno ogni lavoro lo scegli tu e il tempo aspetta) i trattamenti fuori calendario (`CURE` in `sim.js`, `shLavoriCampo`), la vista per terreno (`vaiCampo`, `scorriCampo`, `aggiornaFsel`), i lavori programmati (`S.piani`, `shProgramma`) e il perito agrario che decide al posto tuo (`decideLui`, `peritoSubentra`).
-10. **BORGO** (`borgo.js`): gli edifici in stile Clash (`EDI`: livelli, costi, giorni di cantiere, requisiti della Masseria), i cantieri e i capomastri (`costruisciEd`, `borgoCantieri`), le bolle da raccogliere (`S.rit`, `S.rac`, `raccogli`), i magazzini con la capienza, lo scoperto, il fido e il pignoramento (`borgoGiorno`, `fallimento`), gli imprevisti (`imprevisto`), i modelli 3D di ogni livello (`mEd`) e la selezione col tocco (`toccaMondo`, `aggiornaFsel`).
-11. **AVVIO** (`main.js`): luce del giorno, disegno di ogni fotogramma, pulsanti.
+1. **MOTORE 3D** (`gl.js`): matrici, shader, costruttore di mesh low-poly (`box`, `cyl`, `blob`, `beam`, `wheel`).
+2. **MODELLI** (`models.js`): olivo, mandorlo, filare, persona, trattore, attrezzi, mietitrebbia.
+3. **DATI AGRONOMICI** (`data.js`) e **CAMPI** (`sim.js`): clima, colture, i lotti della mappa (`LOTTI`, `nuovoCampo`), salvataggio.
+4. **MONDO** (`world.js`): masseria, muretti, strade, campi colorati cella per cella.
+5. **EDIFICI 3D** (`edifici3d.js`): i modelli di ogni edificio a ogni livello (`mEd`), il cantiere, l'anello di selezione.
+6. **DATI DEL GIOCO** (`dati5.js`): stagioni, lavori con tempi e costi (`LAV`, `CALEND`), rischi di fine stagione (`RISCHI`), prodotti e prezzi, edifici (`EDI5`), personaggi (`PG`), terreni (`TERRE`), trofei.
+7. **EFFETTI** (`fx.js`): suoni, banner, forziere, monete che volano, scossa e lampo rosso.
+8. **GIOCO** (`gioco.js`): lavori a tempo (`avviaLav`, `chiudiLav`), raccolto e scontrino (`previsione`, `raccolto`), frantoio e cantina, borsa (`tickPrezzi`, `vendi`), ordini (`TORD`, `nuovoOrdine`, `consegna`), edifici e cantieri, banca e prestiti, il cambio di stagione con i guai (`avantiStagione`) e il pignoramento (`gameOver`).
+9. **STORIA** (`storia.js`): i capitoli (`CAP`), le missioni in fila (`Q`: testo, controllo, dove indicare, premio, dialoghi prima e dopo) e il motore dei dialoghi (`dialogo`).
+10. **MINIGIOCHI** (`mini.js`): scuoti l'albero, taglia i succhioni, schiaccia le mosche.
+11. **INTERFACCIA** (`ui5.js`): HUD, missione, bolle sopra il mondo, la mano che indica, tutte le schede.
+12. **AVVIO** (`main5.js`): disegno del mondo e animazioni dei lavori, telecamera, tocchi, ciclo.
 
 ## Prime missioni
 
-**1. Il clima.** In `CLIMA` cambia `pp` di luglio (indice 6) da `.12` a `.4`: estate piovosa. Cosa succede alla mosca e alla peronospora?
+**1. Un personaggio nuovo.** In `PG` aggiungi `zia:{n:'Zia Rosa',e:'👵',c:'#a04a6a',bio:'...'}` e falle dire una riga in una missione di `Q`.
 
-**2. Un lavoro nuovo.** In `CROPS.olivo.ops` aggiungi un'operazione, per esempio `{id:'irrigazione',e:'💧',n:'Irrigazione di soccorso',win:[[6,1],[7,31]],best:[[6,15],[7,15]],why:'...'}`. Comparirà nell'agenda.
+**2. Una missione nuova.** In `Q` copia la missione `ovile`, cambia `id`, `t`, `chk` e `premio`.
 
-**3. Un modello 3D.** In `models.js` crea un pagliaio con `m.cyl(...)` e disegnalo in `costruisciMondo()`.
+**3. Un lavoro nuovo.** In `LAV` aggiungi un lavoro e mettilo in `CALEND` nella stagione giusta.
 
-**4. Una coltura nuova.** Copia `mandorlo` in `CROPS`, chiamala `ciliegio`, cambia calendario e resa (Ferrovia, raccolta a maggio-giugno).
+**4. Più difficile.** In `RISCHI` alza le probabilità, o in `gioco.js` alza le spese fisse di fine stagione.
 
 ## Regole d'oro
 - Una modifica alla volta, poi prova (F12 → Console per gli errori).
