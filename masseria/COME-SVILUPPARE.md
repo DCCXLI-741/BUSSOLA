@@ -9,7 +9,7 @@ Nel progetto di lavoro il file è diviso in parti, una per sezione (`/* ========
 3. **DATI AGRONOMICI** (`data.js`) e **CAMPI** (`sim.js`): clima, colture, i lotti della mappa (`LOTTI`, `nuovoCampo`), salvataggio.
 4. **MONDO** (`world.js`): masseria, muretti, strade, campi colorati cella per cella.
 5. **EDIFICI 3D** (`edifici3d.js`): i modelli di ogni edificio a ogni livello (`mEd`), il cantiere, l'anello di selezione.
-6. **DATI DEL GIOCO** (`dati5.js`): stagioni, lavori con tempi e costi (`LAV`, `CALEND`), rischi di fine stagione (`RISCHI`), prodotti e prezzi, edifici (`EDI5`), personaggi (`PG`), terreni (`TERRE`), trofei.
+6. **DATI DEL GIOCO** (`dati5.js`): stagioni, lavori con tempi e costi (`LAV`, `CALEND`), rischi di fine stagione (`RISCHI`), prodotti e prezzi, edifici (`EDI5`), personaggi (`PG`), terreni (`TERRE`), trofei, i mezzi con livelli e usura (`MEZZI`) e le reti.
 7. **EFFETTI** (`fx.js`): suoni, banner, forziere, monete che volano, scossa e lampo rosso.
 8. **GIOCO** (`gioco.js`): lavori a tempo (`avviaLav`, `chiudiLav`), raccolto e scontrino (`previsione`, `raccolto`), frantoio e cantina, borsa (`tickPrezzi`, `vendi`), ordini (`TORD`, `nuovoOrdine`, `consegna`), edifici e cantieri, banca e prestiti, il cambio di stagione con i guai (`avantiStagione`) e il pignoramento (`gameOver`).
 9. **STORIA** (`storia.js`): i capitoli (`CAP`), le missioni in fila (`Q`: testo, controllo, dove indicare, premio, dialoghi prima e dopo) e il motore dei dialoghi (`dialogo`).
