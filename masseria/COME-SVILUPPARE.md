@@ -4,7 +4,7 @@ Masseria è un gioco 3D in prima persona fatto con un solo file, `index.html`, s
 Dalla versione 5 è un gioco con una storia: capitoli, missioni, personaggi, stagioni a turni, lavori a tempo, minigiochi e ricompense.
 Nel progetto di lavoro il file è diviso in parti, una per sezione (`/* ============ ... ============ */`):
 
-1. **MOTORE 3D** (`gl.js`): matrici, shader, costruttore di mesh low-poly (`box`, `cyl`, `blob`, `beam`, `wheel`).
+1. **MOTORE 3D** (`gl.js`): matrici, shader con luce realistica, ombre vere (`SMAP`, `svuota`), texture procedurali del terreno e delle foglie, costruttore di mesh (`box`, `cyl`, `blob` con superfici morbide, `beam`, `wheel`).
 2. **MODELLI** (`models.js`): olivo, mandorlo, filare, persona, trattore, attrezzi, mietitrebbia.
 3. **DATI AGRONOMICI** (`data.js`) e **CAMPI** (`sim.js`): clima, colture, i lotti della mappa (`LOTTI`, `nuovoCampo`), salvataggio.
 4. **MONDO** (`world.js`): masseria, muretti, strade, campi colorati cella per cella.
@@ -14,8 +14,9 @@ Nel progetto di lavoro il file è diviso in parti, una per sezione (`/* ========
 8. **GIOCO** (`gioco.js`): lavori a tempo (`avviaLav`, `chiudiLav`), raccolto e scontrino (`previsione`, `raccolto`), frantoio e cantina, borsa (`tickPrezzi`, `vendi`), ordini (`TORD`, `nuovoOrdine`, `consegna`), edifici e cantieri, banca e prestiti, il cambio di stagione con i guai (`avantiStagione`) e il pignoramento (`gameOver`).
 9. **STORIA** (`storia.js`): i capitoli (`CAP`), le missioni in fila (`Q`: testo, controllo, dove indicare, premio, dialoghi prima e dopo) e il motore dei dialoghi (`dialogo`).
 10. **MINIGIOCHI** (`mini.js`): scuoti l'albero, taglia i succhioni, schiaccia le mosche.
-11. **INTERFACCIA** (`ui5.js`): HUD, missione, bolle sopra il mondo, la mano che indica, tutte le schede.
-12. **AVVIO** (`main5.js`): disegno del mondo e animazioni dei lavori, telecamera, tocchi, ciclo.
+11. **RITRATTI** (`ritratti.js`): i volti dei personaggi disegnati in vettoriale (`VOLTI`: pelle, capelli, occhi, barba, vestiti, cappello), con battito di ciglia e bocca che parla.
+12. **INTERFACCIA** (`ui5.js`): HUD, missione, bolle sopra il mondo, la mano che indica, tutte le schede.
+13. **AVVIO** (`main5.js`): disegno del mondo e animazioni dei lavori, telecamera, tocchi, ciclo.
 
 ## Prime missioni
 
