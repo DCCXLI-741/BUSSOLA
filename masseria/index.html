@@ -285,18 +285,34 @@ body.menu #hud,body.menu #quest,body.menu #dock,body.menu #avanti,body.menu #hSq
 .oct{display:block;font-style:normal;font-size:11px;font-weight:900;text-transform:uppercase;color:#a82a22;letter-spacing:.2px}.ocard.sfo{border-color:#f0b0a0;background:#fff8f4}
 .card.rugg{border-color:#e0846f;background:#fff4f0}.card.rugg.ok{border-color:#8bc34a;background:#f4fbea}
 #hNome{max-width:42vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+
+/* ---- 6.1: conti, telecamera, mano ---- */
+.ctab{display:flex;gap:6px;overflow-x:auto;margin:4px 0 8px;padding-bottom:2px}.ctab .chip{flex:none}.chip.on{background:#f5a512;border-color:#f5a512;color:#fff}
+.card.ctot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.ctot small{display:block;font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase}.ctot b{font-size:17px}
+b.g,.g{color:#2f7a2e}b.r,.r{color:#b8322a}
+.crow{display:grid;grid-template-columns:minmax(0,1.15fr) 1fr auto;gap:8px;align-items:center;font-size:13.5px;font-weight:700;margin-top:7px}.crow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow b{font-size:13px;min-width:62px;text-align:right}
+.cb2{height:12px;border-radius:7px;background:#efe3c9;overflow:hidden}.cb2 i{display:block;height:100%;border-radius:7px}.cb2.g i{background:linear-gradient(90deg,#9ccc65,#3f8a2a)}.cb2.r i{background:linear-gradient(90deg,#ef9a8a,#b8322a)}.cb2.bl i{background:linear-gradient(90deg,#90b4e0,#2f5a8a)}
+.cgraf{display:flex;gap:4px;align-items:flex-end;height:130px;margin-top:8px}.cg1{flex:1;display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;min-width:0}
+.cbars{display:flex;gap:2px;align-items:flex-end;justify-content:center;height:100%}.cbars i{width:42%;border-radius:4px 4px 0 0;min-height:2px}.cbars i.g{background:#6aa83f}.cbars i.r{background:#d0614f}
+.cg1 b{font-size:10.5px}.cg1 small{font-size:9.5px;font-weight:800;color:var(--mut);white-space:nowrap}.lg{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-left:6px}.lg.g{background:#6aa83f}.lg.r{background:#d0614f}
+#camctl{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 285px);z-index:9;display:grid;gap:7px}
+#camctl button{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(30,22,12,.62);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+#camctl svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#camctl b{font-size:15px;font-weight:900}
+body.menu #camctl,body.guarda #camctl,#sheet.on~#camctl,#dlg.on~#camctl{display:none}
+#manoT{position:fixed;left:0;top:0;z-index:31;pointer-events:none;display:none;background:rgba(30,22,12,.88);color:#fff;font-weight:800;font-size:14px;padding:6px 12px;border-radius:14px;border:2px solid #f1d48a;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3)}#manoT.on{display:block}
+body.menu #manoT{display:none!important}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <div id="bolle"></div>
 <div id="hud"><button id="prof" data-act="storia"><div class="av"><b id="hLiv">1</b></div><div class="pn"><span id="hNome"></span><div class="xpb"><i id="hXp"></i></div></div></button>
- <div class="hr"><button class="pill" id="cassa" data-act="banca"><i class="ico-m">€</i><span id="hSoldi"></span></button><button class="pill" id="stelle" data-act="negozio"><i class="ico-s"></i><span id="hStelle"></span></button></div>
+ <div class="hr"><button class="pill" id="cassa" data-act="conti"><i class="ico-m">€</i><span id="hSoldi"></span></button><button class="pill" id="stelle" data-act="negozio"><i class="ico-s"></i><span id="hStelle"></span></button></div>
  <div class="hr2"><button class="pill" id="stag" data-act="storia"><span class="med" style="--m:#c0642a"></span><span id="hStag"></span></button><button class="pill" id="magbtn" data-act="borsa"><span class="med" style="--m:#8a5a2a" data-ic="magazzino"></span><span id="hMag"></span></button></div></div>
 <button id="quest" data-act="quest"></button>
 <span class="pill" id="hSq"></span>
 <button id="avanti" data-act="avanti"><span class="ai">▶</span><span class="al" id="avL"></span><b id="avB"></b></button>
-<nav id="dock"><button class="dk" data-act="ordini"><i data-ic="ordini"></i>Ordini<b id="ordB"></b></button><button class="dk" data-act="borsa"><i data-ic="borsa"></i>Borsa</button><button class="dk" data-act="negozio"><i data-ic="negozio"></i>Negozio</button><button class="dk" data-act="problemi"><i data-ic="avviso"></i>Problemi<b id="grB"></b></button><button class="dk" data-act="azienda"><i data-ic="corona"></i>Azienda</button><button class="dk" data-act="menu"><i data-ic="menu"></i>Menu</button></nav>
+<nav id="dock"><button class="dk" data-act="ordini"><i data-ic="ordini"></i>Ordini<b id="ordB"></b></button><button class="dk" data-act="borsa"><i data-ic="borsa"></i>Borsa</button><button class="dk" data-act="negozio"><i data-ic="negozio"></i>Negozio</button><button class="dk" data-act="problemi"><i data-ic="cartella"></i>Ufficio<b id="grB"></b></button><button class="dk" data-act="azienda"><i data-ic="corona"></i>Azienda</button><button class="dk" data-act="menu"><i data-ic="menu"></i>Menu</button></nav>
 <div id="mano">👆</div><div id="cine"></div>
 <div class="sheet" id="sheet"><div class="scrim" data-act="close"></div><div class="panel" id="sc"></div></div>
 <div id="dlg"></div><div id="ovl"></div><div id="rec"></div><div id="banner"></div><div id="chest"></div><div id="mini"></div><div id="fine"></div><div id="start"></div><div id="toast" role="status"></div><div id="vign"></div>
@@ -953,6 +969,7 @@ const IC={
  lista:'<path d="M6.5 3.5h11a2 2 0 0 1 2 2v13a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5v-1h11v1a2.5 2.5 0 0 0 2.5 2.5"/><path d="M6.5 3.5a2 2 0 0 0-2 2v1.5h2"/><path d="M8.5 8h7M8.5 11h7M8.5 14h4.5"/>',
  spada:'<path d="M19.5 4.5l-9 9M19.5 4.5l-.6 3.9-7.4 7.4-3.3-3.3 7.4-7.4z"/><path d="M6.4 13.6l4 4M8.4 15.6l-3.9 3.9"/>',
  megafono:'<path d="M4 10v4h3l8 4.5V5.5L7 10z"/><path d="M7 14l1.5 5h2.5l-1-4.2"/><path d="M18.2 9.3a3.6 3.6 0 0 1 0 5.4"/>',
+ cartella:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10.5h17"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  avviso:'<path d="M12 3.6L2.8 19.5h18.4z"/><path d="M12 9.5v5"/><path d="M12 17.2v.4"/>',
  banca:'<path d="M3 9.2L12 4l9 5.2"/><path d="M5.5 10.8v6.7M10 10.8v6.7M14 10.8v6.7M18.5 10.8v6.7"/><path d="M3 20h18"/>',
@@ -1102,8 +1119,8 @@ function vis(f){const st=f.st;S.day=STAGIONI[S.st].d+72*(S.anno-1);(f.trees||[])
  if(f.crop==='grano'){const sem=f.y&&f.y.seminato;st.lav=sem&&!f.raccolto?3:0;st.gr=sem&&!f.raccolto?[.06,.32,.72,1][S.st]:0;st.fatti=f.raccolto?{trebbiatura:1}:{};st.erbe=12}else{st.erbe=8;st.lav=9}f._dirty=1}
 const visTutti=()=>S.campi.forEach(vis);
 /* ---- soldi: ogni euro che entra o esce si vede ---- */
-function paga(v,cat,quiet){v=Math.round(v);if(!v)return;S.soldi-=v;S.per.u+=v;S.anno_.u+=v;contaCE(v,cat,0);if(!quiet){const c=centro('#cassa');numero(c.x-20,c.y+26,'−'+eur(v),'#ff5a4e');sfx('buy');const e=$('#cassa');if(e){e.classList.remove('meno');void e.offsetWidth;e.classList.add('meno')}if(v>=2000)scossa(.6)}}
-function incassa(v,cat,quiet){v=Math.round(v);if(!v)return;S.soldi+=v;S.per.e+=v;S.anno_.e+=v;contaCE(v,cat,1);if(!quiet){const c=centro('#cassa');numero(c.x-20,c.y+26,'+'+eur(v),'#7ee06a');sfx('cash')}if(S.soldi>=100000)trofeo('ricco')}
+function paga(v,cat,quiet){v=Math.round(v);if(!v)return;S.soldi-=v;S.per.u+=v;S.anno_.u+=v;contaCE(v,cat,0);libro(v,cat,0);if(!quiet){const c=centro('#cassa');numero(c.x-20,c.y+26,'−'+eur(v),'#ff5a4e');sfx('buy');const e=$('#cassa');if(e){e.classList.remove('meno');void e.offsetWidth;e.classList.add('meno')}if(v>=2000)scossa(.6)}}
+function incassa(v,cat,quiet){v=Math.round(v);if(!v)return;S.soldi+=v;S.per.e+=v;S.anno_.e+=v;contaCE(v,cat,1);libro(v,cat,1);if(!quiet){const c=centro('#cassa');numero(c.x-20,c.y+26,'+'+eur(v),'#7ee06a');sfx('cash')}if(S.soldi>=100000)trofeo('ricco')}
 function daiXP(n){S.xp+=n;while(S.xp>=XPLIV(S.liv)){S.liv++;livelloSu()}}
 function livelloSu(){const n=S.liv,sb=sbloccati(n);sfx('levelup');banner({tipo:'livello',liv:n,titolo:'Livello '+n,sotto:'Sei cresciuto come imprenditore',righe:sb.map(x=>'🔓 '+x),suono:'levelup'});forziere({s:250*n,st:n%3===0?3:1},`Sei al livello ${n}: ecco un aiuto`,'direttore');if(n>=10)trofeo('livello10')}
 function sbloccati(n){const L=[];Object.entries(TERRE).forEach(([id,t])=>{if(t.liv===n){const f=campo(id);L.push(`Terreno: ${f.nome} (${f.ha} ha)`)}});if(n===3)L.push('Ordini più grandi in bacheca');return L}
@@ -1137,7 +1154,7 @@ const puoSpendere=c=>S.soldi-c>=-fido();
 function rossoAvviso(c){if(S.soldi>=0&&S.soldi-c<0){toast('🏦 Vai in rosso: a fine stagione paghi il 5% di interessi');lampoRosso()}}
 function avviaLav(f,id,k){const o=opzioniLav(f,id).find(x=>x.k===k),L=LAV[id];if(statoLav(f,id)!=='dafare')return false;
  if(k==='sq'&&o.manca){const M=MEZZI[o.manca];toast(`${M.e} Ti serve ${M.n.toLowerCase()}: compralo nel 🛒 Negozio → Mezzi, o chiama il contoterzista`);sfx('fail');return false}
- if(k==='sq'&&o.fermo){toast(S.tr&&S.tr.prot===S.stTot?'🚜 Il trattore è in piazza con la protesta: chiama il contoterzista':'🚜 Il trattore è sotto fermo amministrativo: paga o rateizza la cartella (Problemi), o chiama il contoterzista');sfx('fail');return false}
+ if(k==='sq'&&o.fermo){toast(S.tr&&S.tr.prot===S.stTot?'🚜 Il trattore è in piazza con la protesta: chiama il contoterzista':'🚜 Il trattore è sotto fermo amministrativo: paga o rateizza la cartella (Ufficio), o chiama il contoterzista');sfx('fail');return false}
  if(k==='sq'&&squadreUsate()>=squadreTot()){toast('👷 Tutte le squadre sono al lavoro: aspetta o chiama il contoterzista');sfx('fail');return false}
  if(!puoSpendere(o.c)){toast('🏦 La banca non ti fa andare più in rosso: vendi qualcosa (📈 Borsa) o chiedi un prestito');sfx('fail');scossa(.5);return false}
  rossoAvviso(o.c);paga(o.c,'lavori');const t={id:'t'+(++S.ordId),f:f.id,lav:id,k,inizio:ORA(),fine:ORA()+o.t*1000,bonus:null};S.task.push(t);
@@ -1275,7 +1292,7 @@ async function avantiStagione(){if(S.task.some(t=>ORA()<t.fine)){const n=S.task.
  if(S.soldi<0){const int=Math.round(-S.soldi*.05);paga(int,'interessi',1);if(S.soldi<-fido()*.8){S.rosso++;if(S.rosso>=2)fallito=fallito||'scoperto';else brutto.push(`🚨 Sei quasi al limite del fido (${eur(-fido())}): rientra entro la prossima stagione o la banca pignora!`)}else S.rosso=0}else S.rosso=0;
  if(brutto.length){await banner({tipo:'rosso',icona:'⚠️',etichetta:'Fine '+STAGIONI[S.st].n.toLowerCase(),titolo:'Guai di fine stagione',righe:brutto,suono:'alarm'})}
  if(tutto)trofeo('tutti_lavori');
- const e=S.per.e,u=S.per.u;
+ const e=S.per.e,u=S.per.u;libroChiudi();
  if(fallito){gameOver(fallito);return}
  // la stagione nuova
  S.st=(S.st+1)%4;S.stTot++;if(S.st===0){S.anno++;S.c.olioAnno=0;tuoi().forEach(f=>{f.raccolto=0});S.anno_={e:0,u:0}}
@@ -1284,7 +1301,7 @@ async function avantiStagione(){if(S.task.some(t=>ORA()<t.fine)){const n=S.task.
  const PK=['olio','grano','mandorle','vino'].filter(haProd);if(PK.length&&Math.random()<.35){const k=PK[Math.floor(Math.random()*PK.length)],su=Math.random()<.5;S.shock[k]=su?1.22:.78;S.prezzi[k]*=su?1.15:.85;setTimeout(()=>banner({tipo:su?'oro':'rosso',icona:su?'📈':'📉',titolo:su?`Il prezzo del ${PRODOTTI[k].n.toLowerCase()} vola!`:`Crolla il prezzo del ${PRODOTTI[k].n.toLowerCase()}!`,sotto:su?'Buon momento per vendere in 📈 Borsa':'Se puoi, aspetta a vendere',dur:3200,confetti:false}),200)}
  visTutti();S.ordini=S.ordini.filter(o=>o.scade>S.stTot||o.spec);for(let i=0;i<6&&S.ordini.length<4&&S.storia.q>=3;i++)nuovoOrdine();
  const SG=STAGIONI[S.st];sfx(S.st===0?'rooster':'whoosh');
- await banner({tipo:'stagione',ico:[STIC[S.st],STCOL[S.st]],etichetta:`Anno ${S.anno} · ${TAGLIE[taglia()]}`,titolo:SG.n,sotto:S.secca&&S.st===3?'Estate secca: senz’acqua il raccolto cala':SPIEGA[S.st],righe:[`💶 Entrate della stagione <b class="g">+${eur(e)}</b>`,`📉 Uscite <b class="r">−${eur(u)}</b>`],dur:3400,suono:'none'});
+ await banner({tipo:'stagione',ico:[STIC[S.st],STCOL[S.st]],etichetta:`Anno ${S.anno} · ${TAGLIE[taglia()]}`,titolo:SG.n,sotto:S.secca&&S.st===3?'Estate secca: senz’acqua il raccolto cala':SPIEGA[S.st],righe:[`💶 Entrate della stagione <b class="g">+${eur(e)}</b>`,`📉 Uscite <b class="r">−${eur(u)}</b>`,'Il dettaglio: tocca i tuoi soldi, in alto'],dur:3400,suono:'none'});
  S.per={e:0,u:0};evento('stagione',{});grInizio();passioneInizio();trInizio();save()}
 function meteoStagione(){const s=S.st;return[{ic:'⛅',tmax:20,tmin:11,rain:0},{ic:'🌧️',tmax:12,tmin:4,rain:6},{ic:'🌤️',tmax:22,tmin:11,rain:0},{ic:S.secca?'🥵':'☀️',tmax:S.secca?38:32,tmin:20,rain:0}][s]}
 function patrimonio5(){const terre=tuoi().reduce((a,f)=>a+(TERRE[f.id]?TERRE[f.id].p:f.id==='A'?40000:25000),0),ed=Object.keys(EDI5).reduce((a,k)=>{let v=0;for(let i=0;i<lv(k);i++)v+=EDI5[k].costo[i]||0;return a+v*.7},0),
@@ -1298,7 +1315,7 @@ const c_=k=>S.c[k]||0,fz=id=>campo(id);
 const sulLav=(fid,id)=>()=>({campo:fid});
 const capBanner=n=>()=>banner({tipo:'viola',ico:CAP[n].ic,titolo:'CAPITOLO '+(n+1),sotto:CAP[n].n,suono:'levelup'});
 const duello=k=>({duello:k,chk:()=>[S.tr&&S.tr.lista[k]?1:0,1],et:'Lista: numero '+{cosimo:6,gina:5,ruggiero:4,pasquale:3,nico:2,rocco:1}[k],ico:['corona','#b8860b']});
-const sfPunta=k=>()=>{const F=S.tr&&S.tr.sf;if(k==='cosimo'){const P=garaLavori()[0];return P?{campo:P[0].id}:null}if(k==='ruggiero')return{ui:'[data-act=borsa]'};if(k==='rocco')return{ui:'[data-act=azienda]'};return{ui:'[data-act=ordini]'}};
+const sfPunta=k=>()=>{const F=S.tr&&S.tr.sf;if(!F||F.stato!=='via')return null;if(k==='cosimo'){const P=garaLavori()[0];return P?{campo:P[0].id}:null}if(k==='ruggiero')return{ui:'[data-act=borsa]'};if(k==='rocco')return{ui:'[data-act=azienda]'};return{ui:'[data-act=ordini]'}};
 /* le missioni, in fila. chk = [fatto, serve]. st = stagione in cui si fa */
 const Q=[
  // CAPITOLO 1 · La sfida dell'olio nuovo
@@ -1722,7 +1739,7 @@ const GR={
 
 /* ---------- aprire e chiudere le grane ---------- */
 function nuovaGrana(k,d,scad,zitta){initGr();const G=GR[k];if(!G||!d)return null;const g={id:'g'+(++S.gr.id),k,d,scad:scad!=null?scad:S.stTot+(G.dur||0),nuova:1};S.gr.att.push(g);S.gr.nuove++;
- if(!S.gr.viste[k]){S.gr.viste[k]=1;if(G.intro&&!TURBO())dialogo(G.intro)}if(!zitta&&!TURBO()){sfx('alarm');toast(`⚠️ ${G.t}: apri Problemi`)}save();return g}
+ if(!S.gr.viste[k]){S.gr.viste[k]=1;if(G.intro&&!TURBO())dialogo(G.intro)}if(!zitta&&!TURBO()){sfx('alarm');toast(`📁 ${G.t}: apri l’Ufficio`)}save();return g}
 function risolviGr(id,sid){const g=S.gr.att.find(x=>x.id===id);if(!g)return;const G=GR[g.k],s=G.sc(g.d).find(x=>x.id===sid);if(!s)return;
  if(s.c){if(!puoSpendere(s.c)){toast('🏦 Non hai abbastanza soldi, nemmeno con il fido');sfx('fail');scossa(.4);return}rossoAvviso(s.c);paga(s.c,g.k==='bolletta'?'energia':'problemi')}
  const m=G.fai(sid,g.d,g);if(m!=='keep'){S.gr.att=S.gr.att.filter(x=>x!==g);S.gr.log.unshift({t:G.t,m:m||'',st:S.stTot});S.gr.log.length=Math.min(S.gr.log.length,20)}
@@ -1805,7 +1822,7 @@ function grInizio(){initGr();const G=S.gr;G.lavPrev=G.lavSq||0;G.lavSq=0;G.nuove
  if(G.op.fuori&&G.op.fuoriFino<S.stTot)G.op.fuori=0;
  // le grane casuali di questa stagione: al massimo due, di più se sei grande
  const max=taglia()>=3?3:2;let n=0;Object.keys(GR).sort(()=>Math.random()-.5).forEach(k=>{const G2=GR[k];if(!G2.p||n>=max)return;if(G.att.some(g=>g.k===k))return;if(Math.random()<G2.p()){const d=G2.crea();if(d){nuovaGrana(k,d,null,1);n++}}});
- if(G.nuove&&!TURBO())setTimeout(()=>{toast(`⚠️ ${G.nuove} ${G.nuove>1?'nuovi problemi':'nuovo problema'}: apri Problemi`);sfx('alarm')},3600);save()}
+ if(G.nuove&&!TURBO())setTimeout(()=>{toast(`📁 ${G.nuove} ${G.nuove>1?'nuove pratiche':'nuova pratica'} in Ufficio`);sfx('alarm')},3600);save()}
 
 /* ---------- il quaderno del nonno: cos'è ogni grana, e come si combatte davvero ---------- */
 const QUAD={
@@ -1835,7 +1852,7 @@ function cardGrana(g){const G=GR[g.k],P=PG[G.chi]||PG.nonno,sc=g.scad-S.stTot;re
 function rigaVoce(v){const c=dovuto(v),urg=v.st!=='aperta'&&v.st!=='rate'||v.scad<=S.stTot,stato=v.st==='aperta'?(v.scad<=S.stTot?'scade a fine stagione':`scade tra ${v.scad-S.stTot} stagioni`):v.st==='scaduta'?`sanzione ${eur(v.sanz)}`:v.st==='cartella'?(S.stTot-v.cart>=2?'fermo sui mezzi!':'cartella esattoriale'):`rata ${v.rate.n-v.rate.left+1} di ${v.rate.n} · ${eur(v.rate.imp)}`;
  return`<div class="vrow ${v.st}${urg?' urg':''}">${med(v.tipo==='tasse'||v.tipo==='inps'||v.tipo==='inpsop'?'fisco':v.tipo==='vertenza'?'penna':'avviso',v.st==='aperta'?'#2f4a6e':'#b8322a','sm')}<div class="vt"><b>${v.n}</b><small>${stato}</small></div><div class="vv"><b>${eur(v.st==='rate'?v.rate.imp:c)}</b><span><button class="b sm${v.st==='aperta'?'':' red'}" data-act="fpaga" data-v="${v.id}">Paga</button>${v.st==='cartella'?`<button class="b sm gray" data-act="frate" data-v="${v.id}">Rateizza</button>`:''}</span></div></div>`}
 function shProblemi(){initGr();const G=S.gr,t=taglia(),D=dimAz();G.att.forEach(g=>g.nuova=0);
- let h=testa(med('avviso','#b8322a'),'Problemi',`${TAGLIE[t]} · ${TAGLIE_D[t].toLowerCase()}`);
+ let h=testa(med('cartella','#8a5a2a'),'Ufficio',`${TAGLIE[t]} · ${TAGLIE_D[t].toLowerCase()}`);
  h+=`<div class="tgl">${[1,2,3,4].map(i=>`<div class="${i<t?'ok':i===t?'on':''}"><i></i><span>${TAGLIE[i].replace(' azienda','').replace(' impresa','')}</span></div>`).join('')}</div>`;
  h+=`<div class="sez">${ic('avviso')} Da decidere</div>`+(G.att.length?G.att.slice().sort((a,b)=>a.scad-b.scad).map(cardGrana).join(''):`<div class="card mut">Nessuna grana aperta. Goditela finché dura.</div>`);
  // fisco
@@ -1991,7 +2008,7 @@ const voceEl=(()=>{const e=document.createElement('div');e.id='voce';document.bo
 function vociTick(dt){if(!S||!S.started)return;const vivi=S.task.filter(t=>ORA()<t.fine&&(LAV[t.lav].anim==='mano'||LAV[t.lav].anim==='pota')),nasc=PAUSA||$('#sheet').classList.contains('on')||DLG||$('#banner').className;
  // il pulsante per guardare la raccolta da vicino
  const g=vivi[0];if(g&&!nasc){const L=LAV[g.lav],nome=g.lav==='raccolta'?'la raccolta':g.lav==='vendemmia'?'la vendemmia':g.lav==='raccoltaM'?'le mandorle':'la potatura';const h=GMODE?`${ic('lente')}<span>Torna alla masseria</span>`:`${ic('lente')}<span>Guarda ${nome}</span>`;if(guardaEl._h!==h){guardaEl._h=h;guardaEl.innerHTML=h}guardaEl.dataset.v=g.id;guardaEl.classList.add('on')}else guardaEl.classList.remove('on');
- document.body.classList.toggle('guarda',!!GMODE);if(GMODE){const tg=S.task.find(t=>t.id===GMODE.id&&ORA()<t.fine);if(performance.now()-GMODE.t0>25000||!tg)GMODE=null;else{S.cam.a+=dt*.06;const w=tg._w&&tg._w[0];if(w){S.cam.x=lerp(S.cam.x,w[0],.04);S.cam.z=lerp(S.cam.z,w[1],.04)}}}
+ document.body.classList.toggle('guarda',!!GMODE);if(GMODE){const tg=S.task.find(t=>t.id===GMODE.id&&ORA()<t.fine);if(performance.now()-GMODE.t0>25000||!tg)GMODE=null;else{const w=tg._w&&tg._w[0];if(w){S.cam.x=lerp(S.cam.x,w[0],.04);S.cam.z=lerp(S.cam.z,w[1],.04)}}}
  // una nuvoletta alla volta, sopra chi parla
  const now=performance.now();if(VOCE&&(now-VOCE.t0>3600||nasc||!VOCE.t._w||!S.task.includes(VOCE.t))){voceEl.classList.remove('on');VOCE=null;VPROSS=now+4000+Math.random()*5000}
  if(!VOCE&&!nasc&&now>VPROSS&&vivi.length&&VISTA.d<110){const t=vivi[Math.floor(Math.random()*vivi.length)];if(t._w&&t._w.length){const j=Math.floor(Math.random()*t._w.length),w=t._w[j];if(w){const L=w[2]==='Nonno Vito'?NONNO_VOCI:VOCI[t.lav]||VOCI.raccolta;VOCE={t,j,t0:now};voceEl.innerHTML=`<b>${w[2]}</b>${L[Math.floor(Math.random()*L.length)]}`;voceEl.classList.add('on')}}VPROSS=now+3000}
@@ -2026,8 +2043,8 @@ const INIZIO={raccolta:{t:'La raccolta',ico:['oliva','#5d6b3a'],s:'Reti stese, p
  vendemmia:{t:'La vendemmia',ico:['uva','#5a3a7a'],s:'Forbici, cassette e mani appiccicose',d:()=>[['nonno','La vendemmia è una festa, Mimmo. Una volta si cantava tra i filari.']]},
  raccoltaM:{t:'Le mandorle',ico:['mandorla','#8a5a2a'],s:'Si scuotono i mandorli',d:()=>[['nonno','Le mandorle di Murgia: dure fuori, dolci dentro. Come la gente di qua.']]}};
 function inizioLavoro(f,id,k){if(TURBO())return null;S.flags5=S.flags5||{};const I=INIZIO[id];if(!I||S.flags5['m'+id]===S.anno)return null;S.flags5['m'+id]=S.anno;
- S.cam.d=Math.max(30,Math.min(S.cam.d,60)*.6);musica(id==='vendemmia'?'festa':'raccolta');
- return banner({tipo:'stagione',ico:I.ico,etichetta:`Anno ${S.anno} · ${f.nome}`,titolo:I.t,sotto:I.s,suono:'none',dur:3600}).then(()=>dialogo(I.d(f)))}
+ const d0=S.cam.d;S.cam.d=Math.max(30,Math.min(S.cam.d,60)*.6);musica(id==='vendemmia'?'festa':'raccolta');
+ return banner({tipo:'stagione',ico:I.ico,etichetta:`Anno ${S.anno} · ${f.nome}`,titolo:I.t,sotto:I.s,suono:'none',dur:3600}).then(()=>dialogo(I.d(f))).then(()=>{S.cam.d=d0})}
 function fineLavoro(f,t,silenzio){if(silenzio||TURBO()||t.lav!=='raccolta')return;const A=annata();S.flags5=S.flags5||{};if(S.flags5.fineRacc===S.anno)return;
  if(tuoi().some(g=>g.crop==='olivo'&&!g.raccolto))return;S.flags5.fineRacc=S.anno;const F=tuoi().filter(g=>g.crop==='olivo'&&g.ultimo&&g.ultimo.anno===S.anno);
  setTimeout(()=>{musica('festa');banner({tipo:'stagione',ico:['oliva','#5d6b3a'],etichetta:`Anno ${S.anno}`,titolo:'Fine della raccolta',sotto:`${it(A.olive)} kg di olive. Stasera si mangia tutti insieme.`,righe:F.map(g=>`🫒 ${g.nome} <b>${it(g.ultimo.kg)} kg ${'★'.repeat(g.ultimo.stelle)}</b>`),suono:'none',dur:4500}).then(()=>dialogo([
@@ -2357,6 +2374,33 @@ function migraStoria(){initTr();const St=S.storia;if(St.v===6)return;St.v=6;if(!
  St.skip={};OLDQ.slice(0,qi).forEach(id=>St.skip[id]=1);
  if(qi<=OLDQ.indexOf('anno')){St.q=idx('sfida');return}
  S.tr.sf=null;F.sfida=1;F.rocco=1;St.visti.sfida=1;if(lv('frantoio'))F.riscatto=1;else F.frantoioPerso=1;delete F.frantoio;delete F.frantoioAsta;St.q=idx('nome');S.tr.migrata=1}
+/* ============ 13c) I CONTI: dove vanno i soldi e da dove arrivano ============ */
+const MACRO_E=[['Olio',['olio']],['Vino e uva',['vino','uva']],['Grano e mandorle',['grano','mandorle']],['Formaggio',['formaggio','ovile']],['Ordini dei clienti',['ordini']],['Agriturismo',['agriturismo']],['Frantoio e conto terzi',['frantoio','rimessa']],['Contributi PAC',['PAC']],['Premi',['premi']],['Rimborsi e indennizzi',['indennizzi']],['Prestiti',['prestito']]];
+const MACRO_U=[['Lavori nei campi',['lavori','materiali','irrigazione','reti','straordinari','problemi']],['Molitura e cantina',['molitura','vinificazione']],['Operai e stipendi',['paghe','stipendi','operai']],['Tasse e contributi',['fisco','registro','commercialista','pratiche','multe','marchio']],['Spese fisse',['spese fisse','spese fisse e manutenzione','assicurazione','sicurezza','telecamere','energia']],['Mezzi e riparazioni',['revisione','riparazioni']],['Furti, vandali, pizzo',['furti','vandali','pizzo']],['Interessi',['interessi','interessi scoperto']],['Investimenti',['edifici','terreni','mezzi','impianti','strutture e macchine']],['Rate del mutuo',['banca','rate mutuo']]];
+const INVEST={'Investimenti':1,'Rate del mutuo':1,'Prestiti':1};
+function macro(cat,ent){const L=ent?MACRO_E:MACRO_U;const m=L.find(x=>x[1].includes(cat));return m?m[0]:'Altro'}
+function initLib(){if(!S.lib)S.lib={cur:{e:{},u:{}},st:[],tot:{e:{},u:{}}}}
+function libro(v,cat,ent){if(!S)return;initLib();const k=ent?'e':'u',m=macro(cat,ent);[S.lib.cur,S.lib.tot].forEach(B=>{B[k][m]=(B[k][m]||0)+v})}
+function libroChiudi(){initLib();S.lib.st.push({l:`${STAGIONI[S.st].n.slice(0,3)} ${S.anno}`,e:S.lib.cur.e,u:S.lib.cur.u});while(S.lib.st.length>12)S.lib.st.shift();S.lib.cur={e:{},u:{}}}
+let CONTI_V='cur';
+function somma(L){const o={e:{},u:{}};L.forEach(B=>['e','u'].forEach(k=>Object.entries(B[k]).forEach(([m,v])=>o[k][m]=(o[k][m]||0)+v)));return o}
+function shConti(){initLib();const L=S.lib,ST=L.st,r=rataProssima();
+ const vis={cur:[L.cur],prev:ST.slice(-1),anno:ST.slice(-4),tot:[L.tot]}[CONTI_V]||[L.cur],B=somma(vis);
+ const tot=o=>Object.values(o).reduce((a,b)=>a+b,0),gest=(o)=>Object.entries(o).filter(([m])=>!INVEST[m]).reduce((a,[,v])=>a+v,0);
+ const E=gest(B.e),U=gest(B.u),Ei=tot(B.e)-E,Ui=tot(B.u)-U,ris=E-U;
+ let h=testa(med('euro','#3f8a2a'),'I conti',`In cassa ${eur(S.soldi)} · patrimonio ${eur(patrimonio5())}`);
+ if(r)h+=`<div class="card ${stagioniA(r)<=0?'rugg':''}"><b>🏦 Prossima rata: ${eur(r.imp)}</b><p class="mut">${stagioniA(r)<=0?'Scade a fine di questa stagione!':`Scade a fine ${STAGIONI[r.st].n.toLowerCase()} dell’anno ${r.anno}`}</p><div class="tg"><button class="b gold sm" data-act="rata" ${S.soldi<r.imp?'disabled':''}>Paga la rata</button><button class="b sm blue" data-act="banca">La banca</button></div></div>`;
+ else h+=`<button class="row" data-act="banca"><span class="re">${med('banca','#2f4a6e')}</span><span class="rt"><b>La banca</b><small>Prestiti e debito</small></span></button>`;
+ h+=`<div class="ctab">${[['cur','Questa stagione'],['prev','La scorsa'],['anno','Ultimo anno'],['tot','Da sempre']].map(([k,n])=>`<button class="chip${CONTI_V===k?' on':''}" data-act="contiv" data-v="${k}">${n}</button>`).join('')}</div>`;
+ h+=`<div class="card ctot"><div><small>Guadagnato</small><b class="g">+${eur(E)}</b></div><div><small>Speso</small><b class="r">−${eur(U)}</b></div><div><small>Risultato</small><b class="${ris>=0?'g':'r'}">${ris>=0?'+':'−'}${eur(Math.abs(ris))}</b></div></div>`;
+ const righe=(o,cls)=>{const A=Object.entries(o).filter(([m,v])=>v>0&&!INVEST[m]).sort((a,b)=>b[1]-a[1]),mx=A.length?A[0][1]:1;return A.length?A.map(([m,v])=>`<div class="crow"><span>${m}</span><div class="cb2 ${cls}"><i style="width:${Math.max(3,v/mx*100)}%"></i></div><b>${eur(v)}</b></div>`).join(''):'<p class="mut">Ancora niente.</p>'};
+ h+=`<div class="card"><div class="pt">Da dove arrivano i soldi</div>${righe(B.e,'g')}</div><div class="card"><div class="pt">Dove vanno i soldi</div>${righe(B.u,'r')}</div>`;
+ if(Ei||Ui){const inv=Object.entries(B.u).filter(([m])=>INVEST[m]).concat(Object.entries(B.e).filter(([m])=>INVEST[m]).map(([m,v])=>[m+' (entrati)',v]));h+=`<div class="card"><div class="pt">Investimenti e debiti</div>${inv.map(([m,v])=>`<div class="crow"><span>${m}</span><div class="cb2 bl"><i style="width:100%"></i></div><b>${eur(v)}</b></div>`).join('')}<p class="mut">Terreni, edifici e mezzi non sono spese perse: restano nel patrimonio. Le rate del mutuo restituiscono un debito.</p></div>`}
+ if(ST.length){const S8=ST.slice(-8),mx=Math.max(1,...S8.map(x=>Math.max(gest(x.e),gest(x.u))));h+=`<div class="card"><div class="pt">Le ultime stagioni</div><div class="cgraf">${S8.map(x=>{const e=gest(x.e),u=gest(x.u);return`<div class="cg1"><div class="cbars"><i class="g" style="height:${e/mx*100}%"></i><i class="r" style="height:${u/mx*100}%"></i></div><b class="${e-u>=0?'g':'r'}">${e-u>=0?'+':'−'}${keur(Math.abs(e-u))}</b><small>${x.l}</small></div>`}).join('')}</div><p class="mut"><span class="lg g"></span> guadagnato <span class="lg r"></span> speso, senza investimenti e rate</p></div>`}
+ return h}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!S)return;const a=b.dataset.act;
+ if(a==='conti'){e.stopPropagation();sfx('pop');apri(shConti)}
+ else if(a==='contiv'){e.stopPropagation();CONTI_V=b.dataset.v;sfx('tap');rifai()}},true);
 
 /* ============ 15) INTERFACCIA: HUD, missione, bolle sul mondo, schede ============ */
 let SHEET=null,PAUSA=false;
@@ -2420,12 +2464,14 @@ function aggiornaBolle(){const el=$('#bolle');if(!S||!S.started)return;const L=b
   e.style.transform=`translate(${p[0]|0}px,${p[1]|0}px) translate(-50%,-100%)`});
  BOL.forEach((e,id)=>{if(!vis.has(id)){e.remove();BOL.delete(id)}})}
 /* la mano che indica dove toccare */
-function aggiornaMano(){const h=$('#mano'),q=Q[S.storia.q];let p=null;
- if(q&&S.storia.visti[q.id]&&!DLG&&!MINI&&!$('#sheet').classList.contains('on')&&!$('#banner').className&&!$('#chest').className&&q.punta){const t=q.punta();
-  if(t&&t.campo){const f=campo(t.campo);if(!f.mine&&$('#sheet').classList.contains('on'))t.campo=null;else{const s=proietta((f.x0+f.x1)/2,7,(f.z0+f.z1)/2);if(s)p={x:s[0],y:s[1]-8}}}
-  if(t&&t.ed){const E=EDI5[t.ed],s=proietta(E.x,lv(t.ed)||t.ed==='frantoio'?E.R*.6+4:2.5,E.z);if(s)p={x:s[0],y:s[1]}}
-  if(t&&t.ui){const e=$(t.ui);if(e&&e.offsetParent!==null){const r=e.getBoundingClientRect();p={x:r.left+r.width/2,y:r.top+r.height/2}}}}
- if(p&&p.x>10&&p.x<innerWidth-10&&p.y>60&&p.y<innerHeight-20){h.style.display='';h.style.transform=`translate(${p.x|0}px,${p.y|0}px)`}else h.style.display='none'}
+let FERMO=performance.now(),MANOT=null;addEventListener('pointerdown',()=>{FERMO=performance.now()},true);
+function aggiornaMano(){const h=$('#mano'),q=Q[S.storia.q];let p=null,lab='';if(!MANOT){MANOT=document.createElement('div');MANOT.id='manoT';document.body.appendChild(MANOT)}
+ if(q&&S.storia.visti[q.id]&&performance.now()-FERMO>5000&&!DLG&&!MINI&&!$('#sheet').classList.contains('on')&&!$('#banner').className&&!$('#chest').className&&!$('#ovl').className.includes('on')&&q.punta){const t=q.punta();
+  if(t&&t.campo){const f=campo(t.campo);if(!f.mine&&$('#sheet').classList.contains('on'))t.campo=null;else{const s=proietta((f.x0+f.x1)/2,7,(f.z0+f.z1)/2);if(s){p={x:s[0],y:s[1]-8};lab=f.nome}}}
+  if(t&&t.ed){const E=EDI5[t.ed],s=proietta(E.x,lv(t.ed)||t.ed==='frantoio'?E.R*.6+4:2.5,E.z);if(s){p={x:s[0],y:s[1]};lab=t.ed==='frantoio'&&S.storia.flags.frantoioPerso&&!lv('frantoio')?'il frantoio':E.n}}
+  if(t&&t.ui){const e=$('#dock '+t.ui)||$(t.ui);if(e&&e.offsetParent!==null){const r=e.getBoundingClientRect();p={x:r.left+r.width/2,y:r.top+r.height/2};lab=t.ui==='#avanti'?'cambia stagione':t.ui==='#cassa'?'i tuoi soldi':(e.textContent||'').replace(/\d+/g,'').trim()}}
+  if(t&&t.lab)lab=t.lab}
+ if(p&&p.x>10&&p.x<innerWidth-10&&p.y>60&&p.y<innerHeight-20){h.style.display='';h.style.transform=`translate(${p.x|0}px,${p.y|0}px)`;if(MANOT._l!==lab){MANOT._l=lab;MANOT.textContent=lab?'Tocca: '+lab:''}MANOT.className=lab?'on':'';const up=p.y>innerHeight*.6;MANOT.style.transform=`translate(${clamp(p.x,80,innerWidth-80)|0}px,${(up?p.y-62:p.y+66)|0}px) translate(-50%,0)`}else{h.style.display='none';MANOT.className=''}}
 /* ---------- la scheda del campo: lavori della stagione e raccolto previsto ---------- */
 function shCampo(id){const f=campo(id),C=COLT[f.crop],SG=STAGIONI[S.st];
  if(!f.mine){const T=TERRE[f.id];const lock=!T||S.liv<T.liv,cap=tuoi().length>=EDI5.masseria.campi[lvM()];
@@ -2561,8 +2607,8 @@ function luce5(){const s=S.st,g=GRANDINE&&performance.now()-GRANDINE<4500?1:0,in
  return{top,hor,L:L.map(x=>x/ln),LC,AC,GC,sun:[1,.93,.8].map(x=>x*(1-gr)),fog:760}}
 const VISTA={};
 function render(){if(cv.width!==Math.round(innerWidth*Math.min(devicePixelRatio||1,2)))resize();const c=S.cam,V=VISTA,tt=performance.now()/1000;
- const nw=performance.now(),dd=Math.min(.25,(nw-(V.t||nw))/1000);V.t=nw;const kk=1-Math.exp(-dd*3.2);V.x=lerp(V.x??c.x,c.x,kk);V.z=lerp(V.z??c.z,c.z,kk);V.d=lerp(V.d??(c.d*2.4),c.d,kk*.8);
- const d=V.d,h=d*(d<46?lerp(.42,1.02,clamp((d-14)/32,0,1)):1.02)+3,ex=V.x+Math.sin(c.a)*d,ez=V.z+Math.cos(c.a)*d,ey=h,yaw=Math.atan2(V.x-ex,-(V.z-ez)),pit=-Math.atan2(h-1,d);
+ const nw=performance.now(),dd=Math.min(.25,(nw-(V.t||nw))/1000);V.t=nw;const kk=1-Math.exp(-dd*3.2);V.x=lerp(V.x??c.x,c.x,kk);V.z=lerp(V.z??c.z,c.z,kk);V.d=lerp(V.d??(c.d*2.4),c.d,kk*.8);if(V.a==null)V.a=c.a;let da=c.a-V.a;da=Math.atan2(Math.sin(da),Math.cos(da));V.a+=da*Math.min(1,kk*1.6);V.ti=lerp(V.ti??(c.ti||1),c.ti||1,kk);
+ const d=V.d,h=(d*(d<46?lerp(.42,1.02,clamp((d-14)/32,0,1)):1.02))*V.ti+3,ex=V.x+Math.sin(V.a)*d,ez=V.z+Math.cos(V.a)*d,ey=h,yaw=Math.atan2(V.x-ex,-(V.z-ez)),pit=-Math.atan2(h-1,d);
  EYE=[ex,ey,ez];const asp=innerWidth/innerHeight,proj=M4.persp((asp<1?70:58)*Math.PI/180,asp,.5,1200);VP=M4.mul(proj,M4.view(ex,ey,ez,yaw,pit));
  const Lc=luce5();gl.clearColor(...Lc.hor,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
  gl.disable(gl.CULL_FACE);gl.depthMask(false);gl.depthFunc(gl.LEQUAL);gl.useProgram(SKY.p);[0,1,2,3].forEach(i=>gl.disableVertexAttribArray(i));gl.enableVertexAttribArray(SKY.a.P);gl.bindBuffer(gl.ARRAY_BUFFER,skyM.vb);gl.vertexAttribPointer(SKY.a.P,3,gl.FLOAT,false,36,0);
@@ -2602,15 +2648,19 @@ function animaLav(t,tt){const f=campo(t.f),L=LAV[t.lav],k=clamp((ORA()-t.inizio)
  const dz=su?-1:1;if(L.impl==='atomizzatore'||L.anim==='acqua'){for(let i=0;i<6;i++){const ph=(tt*1.5+i/6)%1;draw(L.anim==='acqua'?mGoccia:mNube,M4.model(x+(i%2?1:-1)*(1.5+ph*3),1.2+ph*1.5,z+dz*(3+ph*2.5),0,L.anim==='acqua'?1.2:.5+ph*.7),L.anim==='acqua'?null:t.lav==='rame'||t.lav==='rameV'||t.lav==='rameM'?[.1,.35,.55]:[.55,.55,.5])}}
  else for(let i=0;i<3;i++){const ph=(tt*1.3+i/3)%1;draw(mNube,M4.model(x,.4+ph,z+dz*(3.5+ph*3),0,.4+ph*.6),[.3,.24,.15])}}
 /* ---------- telecamera: un dito sposta, due dita zoom; tocchi un campo o un edificio ---------- */
-function vaiSu(id,vola){if(!S)return;const c=S.cam;S.sel=id||null;if(!id)return;if(id.startsWith('e:')){const E=EDI5[id.slice(2)];c.x=E.x;c.z=E.z;c.d=clamp(E.R*4.4,42,80)}else{const f=campo(id);if(!f)return;c.x=(f.x0+f.x1)/2;c.z=(f.z0+f.z1)/2;c.d=clamp(Math.max(f.x1-f.x0,f.z1-f.z0)*1.05+10,50,150)}}
+function vaiSu(id,vola){if(!S)return;const c=S.cam;S.sel=id||null;if(!id)return;let dv;if(id.startsWith('e:')){const E=EDI5[id.slice(2)];c.x=E.x;c.z=E.z;dv=clamp(E.R*4.4,42,80)}else{const f=campo(id);if(!f)return;c.x=(f.x0+f.x1)/2;c.z=(f.z0+f.z1)/2;dv=clamp(Math.max(f.x1-f.x0,f.z1-f.z0)*1.05+10,50,150)}c.d=clamp(c.d,dv*.55,dv*1.7)}
 const PT=new Map();let PINCH=null,TRASC=0;
-cv.addEventListener('pointerdown',e=>{if(!S||PAUSA)return;cv.setPointerCapture(e.pointerId);PT.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t0:performance.now()});if(PT.size===2){const[a,b]=[...PT.values()];PINCH={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
+cv.addEventListener('pointerdown',e=>{if(!S||PAUSA)return;cv.setPointerCapture(e.pointerId);PT.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t0:performance.now()});if(PT.size===2){const[a,b]=[...PT.values()];PINCH={d:Math.hypot(a.x-b.x,a.y-b.y),an:Math.atan2(b.y-a.y,b.x-a.x),my:(a.y+b.y)/2}}});
 cv.addEventListener('pointermove',e=>{const p=PT.get(e.pointerId);if(!p||!S)return;const c=S.cam;
- if(PT.size>=2&&PINCH){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...PT.values()],d=Math.hypot(a.x-b.x,a.y-b.y);c.d=clamp(c.d*PINCH.d/(d||1),14,260);PINCH={d};return}
+ if(PT.size>=2&&PINCH){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...PT.values()],d=Math.hypot(a.x-b.x,a.y-b.y),an=Math.atan2(b.y-a.y,b.x-a.x),my=(a.y+b.y)/2;c.d=clamp(c.d*PINCH.d/(d||1),14,260);let dA=an-PINCH.an;dA=Math.atan2(Math.sin(dA),Math.cos(dA));c.a+=dA;c.ti=clamp((c.ti||1)+(my-PINCH.my)*.004,.62,1.7);PINCH={d,an,my};TRASC=1;return}
  const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>8)TRASC=1;const k=c.d/innerHeight*1.5,rx=Math.cos(c.a),rz=-Math.sin(c.a),fx=-Math.sin(c.a),fz=-Math.cos(c.a);c.x=clamp(c.x-(rx*dx-fx*dy)*k,-200,200);c.z=clamp(c.z-(rz*dx-fz*dy)*k,-200,200);VISTA.x=c.x;VISTA.z=c.z});
 const upP=e=>{const p=PT.get(e.pointerId);PT.delete(e.pointerId);if(PT.size<2)PINCH=null;if(p&&e.type==='pointerup'&&PT.size===0&&!TRASC&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<10&&performance.now()-p.t0<400)tocca(e.clientX,e.clientY);if(!PT.size)TRASC=0};
 cv.addEventListener('pointerup',upP);cv.addEventListener('pointercancel',upP);
-cv.addEventListener('wheel',e=>{if(!S)return;e.preventDefault();S.cam.d=clamp(S.cam.d*(1+e.deltaY*.0012),14,260)},{passive:false});
+cv.addEventListener('wheel',e=>{if(!S)return;e.preventDefault();if(e.shiftKey)S.cam.a+=e.deltaY*.004;else S.cam.d=clamp(S.cam.d*(1+e.deltaY*.0012),14,260)},{passive:false});
+/* i comandi della telecamera: gira, inclina, rimetti dritta */
+const camEl=(()=>{const e=document.createElement('div');e.id='camctl';e.innerHTML=`<button data-cam="sx" aria-label="Gira a sinistra"><svg viewBox="0 0 24 24"><path d="M9 5H4v5"/><path d="M4.5 9.5A8 8 0 1 1 6 17"/></svg></button><button data-cam="ti" aria-label="Inclina"><svg viewBox="0 0 24 24"><path d="M3 18l9-5 9 5"/><path d="M12 13V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/></svg></button><button data-cam="dx" aria-label="Gira a destra"><svg viewBox="0 0 24 24"><path d="M15 5h5v5"/><path d="M19.5 9.5A8 8 0 1 0 18 17"/></svg></button><button data-cam="no" aria-label="Rimetti dritta"><b>N</b></button>`;document.body.appendChild(e);
+ e.addEventListener('click',ev=>{const b=ev.target.closest('[data-cam]');if(!b||!S)return;ev.stopPropagation();const c=S.cam,k=b.dataset.cam;if(k==='sx')c.a-=Math.PI/4;if(k==='dx')c.a+=Math.PI/4;if(k==='ti'){const T=[1,1.45,.7];c.ti=T[(T.findIndex(x=>Math.abs(x-(c.ti||1))<.05)+1)%3]||1;toast(c.ti>1.2?'📷 Vista dall’alto':c.ti<.9?'📷 Vista inclinata':'📷 Vista normale')}if(k==='no'){c.a=.7;c.ti=1}sfx('tap');save()});return e})();
+addEventListener('keydown',e=>{if(!S||!S.started||e.target.tagName==='INPUT')return;if(e.key==='q'||e.key==='Q')S.cam.a-=Math.PI/8;if(e.key==='e'||e.key==='E')S.cam.a+=Math.PI/8});
 function dentro(px,py,Q){let s=0;for(let i=0;i<4;i++){const a=Q[i],b=Q[(i+1)%4],c=(b[0]-a[0])*(py-a[1])-(b[1]-a[1])*(px-a[0]);if(c!==0){if(s&&Math.sign(c)!==s)return false;s=Math.sign(c)}}return true}
 function tocca(x,y){if(!S||!S.started||PAUSA||DLG)return;let best=null,bd=1e9;
  Object.keys(EDI5).forEach(k=>{const E=EDI5[k],p=proietta(E.x,2,E.z),q=proietta(E.x+E.R,2,E.z);if(!p||!q)return;const r=Math.max(28,Math.hypot(q[0]-p[0],q[1]-p[1])),d=Math.hypot(p[0]-x,p[1]-y);if(d<r&&d/r<bd){bd=d/r;best=k}});
