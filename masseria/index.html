@@ -239,6 +239,52 @@ body.menu #hud,body.menu #quest,body.menu #dock,body.menu #avanti,body.menu #hSq
 .sb{display:grid;gap:8px;width:min(86vw,320px)}.sb label{font-weight:800;text-shadow:var(--sh);margin-top:6px}.sb input{font:800 20px var(--f);text-align:center;padding:10px;border-radius:14px;border:3px solid #fff;background:#fffaf0;color:var(--ink);outline:none}
 #fine{background:rgba(20,6,4,.85)}.fx{display:grid;gap:12px;justify-items:center}.ft{font-size:44px;font-weight:800;color:#ff6a5e;text-shadow:0 4px 0 #5a0a04}.fs{opacity:.8}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- 6.0: la trama ---- */
+#ovl{position:fixed;inset:0;z-index:66;display:none;place-items:center;background:rgba(14,9,4,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:16px}
+#ovl.on{display:grid;animation:fi .2s}#ovl.via{display:grid;animation:fo .25s forwards}
+.giu,.nome,.carte{width:min(92vw,370px);background:linear-gradient(#fffdf6,#f4ead3);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.5);animation:ric .45s cubic-bezier(.2,1.3,.4,1)}
+.gtop small,.ctop small,.nt small{display:block;font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.gtop b,.ctop b,.nt b{font-family:var(--serif);font-size:23px;line-height:1.15}
+.gr2{display:grid;grid-template-columns:30px 1fr 44px;align-items:center;gap:4px 8px;margin-top:12px;opacity:0;animation:gin .35s var(--d) forwards}
+.gn{width:30px;height:30px;border-radius:50%;background:#2a4a8a;color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.gbar{height:14px;border-radius:8px;background:#e7d6b4;overflow:hidden}.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8bc34a,#4f7a2e);border-radius:8px;animation:gw 1s calc(var(--d) + .2s) forwards}
+.gr2.kO .gbar i{background:linear-gradient(90deg,#e57373,#b8322a)}.gr2 b{font-size:20px;font-weight:900;text-align:right}
+.gw{grid-column:2/4;font-weight:800;color:var(--legno2);opacity:0;animation:gfi .4s 3.7s forwards}.gr2 em{grid-column:2/4;font-style:normal;font-weight:900;color:#b8322a;font-size:13px;text-transform:uppercase;opacity:0;animation:gfi .3s 2.9s forwards}
+.gv{margin-top:14px;text-align:center;font-weight:800;color:var(--mut);opacity:0;animation:gin .4s 3.4s forwards}.gv b{display:block;font-family:var(--serif);font-size:24px;color:#1b1d22}
+@keyframes gfi{to{opacity:1}}@keyframes gin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes gw{to{width:var(--w)}}
+.nt{display:flex;gap:10px;align-items:center}.nome input{width:100%;margin-top:12px;font:800 19px inherit;font-family:inherit;padding:11px 14px;border-radius:14px;border:3px solid #e6d1a8;background:#fff;color:var(--ink);outline:none}.nome input:focus{border-color:#f5a512}
+.ns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{padding:6px 11px;border-radius:999px;background:#fff;border:2px solid #e6d1a8;font-weight:800;font-size:13.5px;color:var(--legno2)}
+.tmb{flex:none;width:96px;height:96px;border-radius:50%;border:3px double rgba(176,40,30,.8);color:rgba(176,40,30,.9);display:grid;place-content:center;text-align:center;font-weight:900;font-size:12.5px;line-height:1.1;letter-spacing:.5px;text-transform:uppercase;transform:rotate(-12deg);padding:8px;word-break:break-word}
+.tmb small{display:block;font-size:9px;font-weight:800;margin-top:3px;letter-spacing:.3px}.tmb.big{width:128px;height:128px;margin:16px auto 0;font-size:15px}
+.timbro.lungo{font-size:10px;letter-spacing:0;padding:6px;line-height:1.1}
+.ctop{display:flex;gap:10px;align-items:center}.cp,.fp{flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--c);border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}.cp svg,.fp svg{width:100%;height:100%;display:block}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px;perspective:700px}
+.cc{position:relative;aspect-ratio:3/4;border:0;background:none;padding:0}.cin{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}.cc.su .cin{transform:rotateY(180deg)}
+.cf,.cb{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;align-content:center;gap:4px;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.cf{background:repeating-linear-gradient(45deg,#7a1f2b 0 6px,#8f2a36 6px 12px);color:#ffd96a}.cf .ic{width:30px;height:30px}.cf i{font-style:normal;font-weight:900;font-size:22px}
+.cb{transform:rotateY(180deg);background:#fffdf7;color:var(--ink);padding:6px;text-align:center}.cb .med{--s:38px}.cb b{font-size:13px;line-height:1.1}.cb small{font-size:11px;font-weight:700;color:var(--mut)}
+.cc.mia .cb{background:linear-gradient(#fff7d6,#ffe9a0);border-color:#f5a512}.cc.altra .cb{opacity:.5;filter:grayscale(.6)}
+.via3{display:grid;place-items:center}.via3 b{font-family:var(--serif);font-size:120px;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35);animation:v3 .9s ease-out}.via3 b.go{color:#ffd23a;font-size:96px}
+@keyframes v3{from{transform:scale(2.2);opacity:0}30%{transform:scale(1);opacity:1}to{transform:scale(.9);opacity:.9}}
+#quest.vs{max-width:min(78vw,330px)}
+.duel{margin-top:6px;display:grid;gap:4px}.dr{display:grid;grid-template-columns:62px 1fr auto;gap:6px;align-items:center}.dl{font-size:11.5px;font-weight:900;text-transform:uppercase;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dr.lui .dl{color:var(--c)}
+.db{height:12px;border-radius:7px;background:#e7d6b4;overflow:hidden;border:2px solid #fff}.db i{display:block;height:100%;border-radius:6px;transition:width .5s}.dr.tu .db i{background:linear-gradient(90deg,#8bc34a,#3f8a2a)}.dr.lui .db i{background:linear-gradient(90deg,#e0846f,#a82a22)}
+.dr b{font-size:11.5px;font-weight:900;min-width:44px;text-align:right}.duel small{font-size:11px;font-weight:700;color:var(--mut);line-height:1.2}
+.lista{display:grid;gap:8px;margin-top:6px}.lrow{position:relative;display:flex;align-items:center;gap:10px;background:#fffdf7;border:2px solid #eedcb8;border-radius:16px;padding:8px 10px;box-shadow:0 3px 0 #e6d1a8;overflow:hidden}
+.lrow.uno{background:linear-gradient(#2a2c33,#1b1d22);border-color:#c9a94a;color:#f4ead3}.lrow.uno small{color:#c9b98a}.lrow.now{border-color:#f5a512;box-shadow:0 0 0 3px rgba(245,165,18,.35),0 3px 0 #e6d1a8}
+.ln{flex:none;width:30px;font-family:var(--serif);font-size:28px;font-weight:700;text-align:center;color:#b8860b}.lp{flex:none;width:50px;height:50px;border-radius:50%;overflow:hidden;background:var(--c);border:3px solid #fff}.lp svg{width:100%;height:100%;display:block}.lp i{display:grid;place-items:center;height:100%;font-style:normal;font-weight:900;font-size:24px;color:#777}
+.ltx{flex:1;min-width:0}.ltx b{display:block;font-size:15.5px}.ltx small{display:block;font-size:12px;font-weight:700;color:var(--mut);line-height:1.25}
+.lrow.bat .lp{filter:grayscale(1)}.lst{position:absolute;right:8px;top:50%;transform:translateY(-50%) rotate(-14deg);border:3px solid rgba(176,40,30,.85);color:rgba(176,40,30,.95);font-weight:900;text-transform:uppercase;letter-spacing:1px;padding:2px 8px;border-radius:6px;font-size:14px;background:rgba(255,253,247,.75)}
+.lnow{flex:none;background:#f5a512;color:#fff;font-weight:900;font-size:11.5px;text-transform:uppercase;border-radius:8px;padding:3px 7px;text-shadow:var(--sh)}.lrow.ign{background:repeating-linear-gradient(45deg,#f1e8d8 0 8px,#ebe0cc 8px 16px)}
+.mol2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.mol2 .b{display:grid;gap:1px;padding:9px 6px;margin:0;font-size:15px;text-align:center}.mol2 .b small{font-size:11px;opacity:.95}.mol2 .b b{font-size:16px}
+.card.az{display:flex;gap:14px;align-items:center}.azt{flex:1;display:grid;gap:4px}.azt p{margin:0;font-weight:700;display:flex;gap:5px;align-items:center}.azt .ic{width:18px;height:18px}.azt small{font-size:11.5px}
+.fh{display:flex;gap:10px;align-items:center}.fh small{display:block;font-size:12px;font-weight:700;color:var(--mut);line-height:1.25}.tg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.tg .b{margin:0}
+.card.mkt{display:grid;gap:6px}.card.mkt .b{margin:4px 0 0}.qv{display:grid;grid-template-columns:96px 1fr 40px;gap:6px;align-items:center;font-weight:800;font-size:13px}.qv span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qb2{height:14px;border-radius:8px;background:#e7d6b4;overflow:hidden;border:2px solid #fff}.qb2 i{display:block;height:100%;background:linear-gradient(90deg,#8bc34a,#3f8a2a)}.qv.mal .qb2 i{background:linear-gradient(90deg,#55585f,#1b1d22)}.qv b{text-align:right}
+.oct{display:block;font-style:normal;font-size:11px;font-weight:900;text-transform:uppercase;color:#a82a22;letter-spacing:.2px}.ocard.sfo{border-color:#f0b0a0;background:#fff8f4}
+.card.rugg{border-color:#e0846f;background:#fff4f0}.card.rugg.ok{border-color:#8bc34a;background:#f4fbea}
+#hNome{max-width:42vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
 </style>
 </head>
 <body>
@@ -250,10 +296,10 @@ body.menu #hud,body.menu #quest,body.menu #dock,body.menu #avanti,body.menu #hSq
 <button id="quest" data-act="quest"></button>
 <span class="pill" id="hSq"></span>
 <button id="avanti" data-act="avanti"><span class="ai">▶</span><span class="al" id="avL"></span><b id="avB"></b></button>
-<nav id="dock"><button class="dk" data-act="ordini"><i data-ic="ordini"></i>Ordini<b id="ordB"></b></button><button class="dk" data-act="borsa"><i data-ic="borsa"></i>Borsa</button><button class="dk" data-act="negozio"><i data-ic="negozio"></i>Negozio</button><button class="dk" data-act="problemi"><i data-ic="avviso"></i>Problemi<b id="grB"></b></button><button class="dk" data-act="menu"><i data-ic="menu"></i>Menu</button></nav>
+<nav id="dock"><button class="dk" data-act="ordini"><i data-ic="ordini"></i>Ordini<b id="ordB"></b></button><button class="dk" data-act="borsa"><i data-ic="borsa"></i>Borsa</button><button class="dk" data-act="negozio"><i data-ic="negozio"></i>Negozio</button><button class="dk" data-act="problemi"><i data-ic="avviso"></i>Problemi<b id="grB"></b></button><button class="dk" data-act="azienda"><i data-ic="corona"></i>Azienda</button><button class="dk" data-act="menu"><i data-ic="menu"></i>Menu</button></nav>
 <div id="mano">👆</div><div id="cine"></div>
 <div class="sheet" id="sheet"><div class="scrim" data-act="close"></div><div class="panel" id="sc"></div></div>
-<div id="dlg"></div><div id="rec"></div><div id="banner"></div><div id="chest"></div><div id="mini"></div><div id="fine"></div><div id="start"></div><div id="toast" role="status"></div><div id="vign"></div>
+<div id="dlg"></div><div id="ovl"></div><div id="rec"></div><div id="banner"></div><div id="chest"></div><div id="mini"></div><div id="fine"></div><div id="start"></div><div id="toast" role="status"></div><div id="vign"></div>
 <script>
 {
 /* =====================================================================
@@ -866,20 +912,29 @@ const PG={nonno:{n:'Nonno Vito',e:'👴',c:'#8a6a3a',bio:'Ha passato 60 anni tra
  michele:{n:'Michele del frantoio',e:'🧔',c:'#3f7a4a',bio:'Il frantoiano del paese, amico del nonno. Vuole andare in pensione.'},
  lucia:{n:'Lucia',e:'👩‍🍳',c:'#d2553f',bio:'Ha una trattoria in piazza e grandi idee. Compra solo roba buona.'},
  direttore:{n:'Il direttore Bellomo',e:'👨‍💼',c:'#2f3e5c',bio:'Banca del Tavoliere. Gentile a parole, spietato sulle scadenze.'},
- carmine:{n:'Don Carmine',e:'🤵',c:'#4a2a3a',bio:'Il latifondista più ricco della Murgia. Vuole le tue terre.'},
- tonino:{n:'Tonino',e:'👨‍🌾',c:'#b8742a',bio:'Caposquadra, lavora da quando aveva 14 anni. Di poche parole.'},
- ruggiero:{n:'Ruggiero',e:'🧑‍💼',c:'#6a5aa8',bio:'Commerciante di grano e mandorle. Compra tutto, ma tira sul prezzo.'},
+ carmine:{n:'Don Carmine',e:'🤵',c:'#4a2a3a',bio:'Il latifondista più ricco della Murgia, padre di Rocco. Vuole le tue terre.'},
+ tonino:{n:'Tonino',e:'👨‍🌾',c:'#b8742a',bio:'Caposquadra, lavora da quando aveva 14 anni. Di poche parole, e leale fino all’osso.'},
+ ruggiero:{n:'Ruggiero',e:'🧑‍💼',c:'#6a5aa8',bio:'Commerciante di grano, mandorle e olio. Numero 4 della Lista: il prezzo, in Murgia, lo fa lui.'},
  mastro:{n:'Mastro Peppe',e:'👷',c:'#c08a2a',bio:'Capomastro. Costruisce bene, ma non chiedergli di fare in fretta.'},
  klaus:{n:'Klaus',e:'🧑‍🦰',c:'#3a7ab8',bio:'Importatore tedesco. Paga tanto, ma vuole solo olio a tre stelle.'},
  rosa:{n:'Dott.ssa Rosa Lorusso',e:'👩‍💼',c:'#5a2e44',bio:'La commercialista. Precisa, ironica, non dimentica una scadenza.'},
  ispettore:{n:'L’ispettore Gentile',e:'🕵️',c:'#2f3b4a',bio:'Ispettorato del lavoro e controlli. Educato, inflessibile.'},
  tecnica:{n:'La dottoressa Stea',e:'👩‍🔬',c:'#2f7a4a',bio:'Osservatorio fitosanitario regionale. Gira i campi a caccia di Xylella.'},
  caporale:{n:'Il caporale',e:'🧔',c:'#3a2a20',bio:'Porta braccianti in nero. Meglio non averci niente a che fare.'},
+ rocco:{n:'Rocco Malerba',e:'😎',c:'#1b1d22',bio:'Il figlio di Don Carmine. Occhiali scuri, macchina tedesca, nessuno scrupolo. In cima alla Lista.'},
+ nico:{n:'Nico',e:'🧑',c:'#2f6aa8',bio:'Il tuo amico d’infanzia. Tornato da Milano senza una lira, ma con una battuta sempre pronta.'},
+ cosimo:{n:'Cosimo Lattanzio',e:'👴',c:'#3d5a2e',bio:'Numero 6 della Lista. Cento ettari e la lingua lunga: dice che i giovani non sanno lavorare.'},
+ gina:{n:'Gina Pastore',e:'👩',c:'#a8323e',bio:'Numero 5 della Lista. Vende olio ai ristoranti di mezza Puglia. Sorride sempre, non perde mai un cliente.'},
+ pasquale:{n:'Pasquale Dibenedetto',e:'🧔',c:'#5a3a22',bio:'Numero 3 della Lista. Con i fratelli vince la Fiera da sei anni. Olio buono, e amici in giuria.'},
+ avvocato:{n:'L’Avvocato',e:'🕴️',c:'#2a2a30',bio:'Giacca su misura e voce bassa. Parla per conto di gente che non si fa vedere.'},
+ maresciallo:{n:'Il maresciallo Lamacchia',e:'👮',c:'#151a28',bio:'Comanda la stazione dei Carabinieri. Pochi uomini, tanta testardaggine.'},
+ chef:{n:'Ristoratori',e:'👨‍🍳',c:'#a85a2a',bio:'Osterie e ristoranti della costa: pagano bene l’olio buono.'},
+ io:{get n(){return S?S.nome:'Tu'},e:'🧑',c:'#3f6a2a',bio:''},
  sindaco:{n:'Il Sindaco',e:'🎩',c:'#5a5a5a',bio:'Organizza la Fiera dell’olio. Ama le foto e i premi.'}};
 /* terreni da comprare: livello del giocatore richiesto */
 const TERRE={C:{p:30000,liv:4},D:{p:58000,liv:5},E:{p:52000,liv:6},F:{p:60000,liv:7,cap:3},G:{p:75000,liv:8},I:{p:68000,liv:9},J:{p:85000,liv:10},K:{p:55000,liv:11},L:{p:70000,liv:12},H:{p:80000,liv:13},M:{p:150000,liv:10,cap:3}};
 /* trofei */
-const TROFEI={primo_olio:['🫙','Il primo olio','Fai il tuo primo olio',2],tre_stelle:['⭐','Tre stelle','Produci olio ⭐⭐⭐',3],mosche:['🪰','Acchiappamosche','Schiaccia 50 mosche',2],rata:['🏦','Puntuale','Paga una rata in tempo',2],debito:['🔓','Libero','Estingui il debito',5],ordini10:['🚚','Affidabile','Consegna 10 ordini',3],olio5000:['🏆','Fiume d’oro','Produci 5.000 kg di olio',4],ricco:['💰','Ricco','Arriva a €100.000 in cassa',5],livello10:['🎖️','Esperto','Arriva al livello 10',4],frantoio:['🏭','Frantoiano','Compra il frantoio',3],tutti_lavori:['✅','Perfezionista','Chiudi una stagione con tutti i lavori fatti',2],mezzi:['🚜','Parco macchine','Possiedi 6 mezzi',3],mani_pulite:['✊','Mani pulite','Rifiuta il caporale',3]};
+const TROFEI={primo_olio:['🫙','Il primo olio','Fai il tuo primo olio',2],tre_stelle:['⭐','Tre stelle','Produci olio ⭐⭐⭐',3],mosche:['🪰','Acchiappamosche','Schiaccia 50 mosche',2],rata:['🏦','Puntuale','Paga una rata in tempo',2],debito:['🔓','Libero','Estingui il debito',5],ordini10:['🚚','Affidabile','Consegna 10 ordini',3],olio5000:['🏆','Fiume d’oro','Produci 5.000 kg di olio',4],ricco:['💰','Ricco','Arriva a €100.000 in cassa',5],livello10:['🎖️','Esperto','Arriva al livello 10',4],frantoio:['🏭','Frantoiano','Compra il frantoio',3],tutti_lavori:['✅','Perfezionista','Chiudi una stagione con tutti i lavori fatti',2],mezzi:['🚜','Parco macchine','Possiedi 6 mezzi',3],mani_pulite:['✊','Mani pulite','Rifiuta il caporale',3],sabotato:['🧪','Il campione cambiato','Perdi la Sfida dell’olio nuovo',1],nome:['🏷️','Un nome tutto tuo','Dai un nome alla tua azienda',2],lista3:['📜','Mezza Lista','Batti tre Signori dell’olio',4],lista:['👑','La Lista è tua','Batti tutti i Signori dell’olio',10],schiena:['🛡️','Schiena dritta','Denuncia chi ti chiede il pizzo',6],riscatto:['🔑','Le chiavi tornano a casa','Riprenditi il frantoio di Michele',8],perdono:['🤝','Il perdono','Perdona chi ti ha tradito',3],mercato:['📊','Il prezzo lo fai tu','Muovi il mercato dell’olio',4]};
 const XPLIV=n=>Math.round(50*n*(n+1)/2);// xp totali per arrivare al livello n+1
 /* i mezzi: si comprano, si potenziano, si consumano. v = quanto accorciano il lavoro; job = lavori che fanno; opz = non obbligatorio (solo più veloce) */
 const MEZZI={
@@ -894,6 +949,10 @@ const MEZZI={
 const RETI=450;
 /* ============ 3b) ICONE: disegni a tratto, tutti nello stesso stile (niente emoji) ============ */
 const IC={
+ fuoco:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.1 2.1-4.9 3.3-7.5.5 1.8 1.4 3 2.7 3.6.1-3.3 1.6-5.9 4.4-8-.2 3.1 1.1 5 2.2 6.8.8 1.3 1.3 2.6 1.3 4.1 0 4-3 7.1-7 7.1z"/><path d="M12 21c-1.7 0-2.9-1.1-2.9-2.8 0-1.6 1.2-2.6 1.9-4 .9 1.6 3.9 2.1 3.9 4.1 0 1.6-1.2 2.7-2.9 2.7z"/>',
+ lista:'<path d="M6.5 3.5h11a2 2 0 0 1 2 2v13a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5v-1h11v1a2.5 2.5 0 0 0 2.5 2.5"/><path d="M6.5 3.5a2 2 0 0 0-2 2v1.5h2"/><path d="M8.5 8h7M8.5 11h7M8.5 14h4.5"/>',
+ spada:'<path d="M19.5 4.5l-9 9M19.5 4.5l-.6 3.9-7.4 7.4-3.3-3.3 7.4-7.4z"/><path d="M6.4 13.6l4 4M8.4 15.6l-3.9 3.9"/>',
+ megafono:'<path d="M4 10v4h3l8 4.5V5.5L7 10z"/><path d="M7 14l1.5 5h2.5l-1-4.2"/><path d="M18.2 9.3a3.6 3.6 0 0 1 0 5.4"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  avviso:'<path d="M12 3.6L2.8 19.5h18.4z"/><path d="M12 9.5v5"/><path d="M12 17.2v.4"/>',
  banca:'<path d="M3 9.2L12 4l9 5.2"/><path d="M5.5 10.8v6.7M10 10.8v6.7M14 10.8v6.7M18.5 10.8v6.7"/><path d="M3 20h18"/>',
@@ -1014,7 +1073,7 @@ function banner(o){if(TURBO())return BANQ;BANQ=BANQ.then(attendiDlg).then(()=>ne
 /* la ricompensa: un foglio firmato da chi te la dà, i numeri che salgono, il timbro della masseria */
 function forziere(premi,titolo='Ricompensa',chi='nonno'){if(TURBO()){if(premi.s)incassa(premi.s,'premi',1);if(premi.st)S.stelle+=premi.st;if(premi.xp)daiXP(premi.xp);return BANQ}return BANQ=BANQ.then(attendiDlg).then(()=>new Promise(res=>{const b=$('#chest'),P=PG[chi]||PG.nonno;b.className='on';
   const R=[];if(premi.s)R.push([ICO.m,'Soldi',premi.s,v=>eur(v)]);if(premi.st)R.push([ICO.s,'Stelle',premi.st,v=>'+'+v]);if(premi.xp)R.push([ICO.x,'Esperienza',premi.xp,v=>'+'+v+' XP']);
-  b.innerHTML=`<div class="ric"><div class="rich"><div class="ricp" style="--c:${P.c}">${volto(chi)}</div><div><small>${P.n}</small><b>${titolo}</b></div></div><div class="ricl">${R.map(([i,n,v],k)=>`<div style="--d:${.25+k*.22}s"><span>${i}${n}</span><b data-k="${k}">0</b></div>`).join('')}</div><div class="ricf"><div class="firma">${P.n}</div><div class="timbro">MASSERIA<small>del nonno Vito</small></div></div><button class="b gold big">Ritira</button></div>`;
+  b.innerHTML=`<div class="ric"><div class="rich"><div class="ricp" style="--c:${P.c}">${volto(chi)}</div><div><small>${P.n}</small><b>${titolo}</b></div></div><div class="ricl">${R.map(([i,n,v],k)=>`<div style="--d:${.25+k*.22}s"><span>${i}${n}</span><b data-k="${k}">0</b></div>`).join('')}</div><div class="ricf"><div class="firma">${P.n}</div><div class="timbro${S.azienda&&S.azienda.length>12?' lungo':''}">${S.azienda?esc(S.azienda):'MASSERIA'}<small>${S.azienda?'anno '+S.anno:'del nonno Vito'}</small></div></div><button class="b gold big">Ritira</button></div>`;
   sfx('open');R.forEach(([i,n,v,f],k)=>{const el=b.querySelector(`[data-k="${k}"]`),t0=performance.now()+250+k*220;(function up(t){const q=clamp((t-t0)/700,0,1);el.textContent=f(Math.round(v*(1-Math.pow(1-q,3))));if(q<1)requestAnimationFrame(up);else sfx('tick')})(t0)});
   setTimeout(()=>{const t=b.querySelector('.timbro');if(t){t.classList.add('on');sfx('drum')}},400+R.length*220+600);
   b.querySelector('button').onclick=()=>{sfx('pop');const c=centro(b.querySelector('.ricl'));b.className='via';setTimeout(()=>{b.className='';b.innerHTML=''},250);
@@ -1029,7 +1088,7 @@ function nuovaPartita5(nome){
   stock:{olio:{1:0,2:0,3:0},vino:{1:0,2:0,3:0},grano:0,mandorle:0,formaggio:0},coda:{olive:[],uva:[]},mol:null,vin:null,pronti:[],rac:{},
   task:[],ordini:[],ordId:0,ordNext:0,debito:{tot:30000,rate:[{st:2,anno:1,imp:5000},{st:2,anno:2,imp:10000},{st:2,anno:3,imp:15000}],pagate:0,mancate:0,prestiti:0},
   storia:{q:0,visti:{},flags:{}},c:{},trofei:{},per:{e:0,u:0},anno_:{e:0,u:0},tonino:0,assic:0,secca:0,rosso:0,
-  mz:{trattore:{lv:1,us:55},atomizzatore:{lv:1,us:45}},mat:{reti:70},cam:{a:.7,d:105,x:6,z:-14},sel:null,giorno:'',serie:0,audio:true};
+  mz:{trattore:{lv:1,us:55},atomizzatore:{lv:1,us:45}},mat:{reti:70},cam:{a:.7,d:105,x:6,z:-14},sel:null,giorno:'',serie:0,audio:true,azienda:''};S.storia.v=6;initTr();
  Object.keys(PRODOTTI).forEach(k=>{S.prezzi[k]=prezzoBase(k);S.storico[k]=[S.prezzi[k]]});
  S.campi.push(nuovoCampo('A',{nome:'Oliveto del nonno',ha:5,crop:'olivo',var:'Coratina',eta:70}));
  S.campi.push(nuovoCampo('B',{nome:'La Lama',ha:4,crop:'grano',var:'Senatore Cappelli',eta:0}));
@@ -1057,7 +1116,7 @@ const lento=()=>1+.1*(S.liv-1)+.08*Math.max(0,tuoi().length-2);
 const stelleTempo=sec=>Math.max(1,Math.ceil(Math.sqrt(Math.max(0,sec)/12)));
 const squadreTot=()=>Math.max(1,squadreBase()-squadreFuori()),squadreUsate=()=>S.task.filter(t=>t.k==='sq'&&ORA()<t.fine).length;
 /* ---- i mezzi ---- */
-const mzLv=k=>(S.mz&&S.mz[k]&&S.mz[k].lv)||0,mzUs=k=>(S.mz&&S.mz[k]&&S.mz[k].us)??100,mzDi=id=>Object.keys(MEZZI).find(k=>(MEZZI[k].job||[]).includes(id));
+const mzLv=k=>(S.mz&&S.mz[k]&&!S.mz[k].rub&&S.mz[k].lv)||0,mzUs=k=>(S.mz&&S.mz[k]&&S.mz[k].us)??100,mzDi=id=>Object.keys(MEZZI).find(k=>(MEZZI[k].job||[]).includes(id));
 const meccanico=id=>{const a=LAV[id].anim;return a==='trat'||a==='acqua'};
 function mezziUsati(id){const mk=mzDi(id),L=[];if(meccanico(id))L.push('trattore');if(mk&&mzLv(mk))L.push(mk);return L}
 function serveMezzo(id){const mk=mzDi(id);if(mk&&!MEZZI[mk].opz&&!mzLv(mk))return mk;return null}
@@ -1071,14 +1130,14 @@ function opzioniLav(f,id){const L=LAV[id],ha=f.ha,base=L.t*(.55+ha/11),mk=mzDi(i
  const vel=(M?M.v[l]:1)*(meccanico(id)?MEZZI.trattore.v[mzLv('trattore')]:1)*lento()*moraleK(),manca=serveMezzo(id),ret=(id==='raccolta'||id==='raccoltaM');
  const nome=mecc?'Coi tuoi mezzi':(S.tonino?'La tua squadra':'Tu e il nonno')+(M&&l?' + '+M.n.toLowerCase():''),e=mecc?(id==='trebbiatura'?'🌾':'🚜'):'👨‍👩‍👦';
  const us=mezziUsati(id).map(k=>mzUs(k)),usMin=us.length?Math.min(...us):100;
- return[{k:'sq',e,n:nome,t:Math.round(base*vel),c:Math.round(L.cs*ha),mini:L.mini&&!(M&&M.opz&&l&&id!=='raccolta'&&id!=='raccoltaM'),manca,fermo:!!(S.gr&&S.gr.fermo&&(mecc||meccanico(id))),usura:usMin,reti:ret?S.mat.reti:null,d:L.mini?'Con il minigioco guadagni di più':'Più lento, costa poco'},
+ return[{k:'sq',e,n:nome,t:Math.round(base*vel),c:Math.round(L.cs*ha),mini:L.mini&&!(M&&M.opz&&l&&id!=='raccolta'&&id!=='raccoltaM'),manca,fermo:!!((S.gr&&S.gr.fermo||S.tr&&S.tr.prot===S.stTot)&&(mecc||meccanico(id))),usura:usMin,reti:ret?S.mat.reti:null,d:L.mini?'Con il minigioco guadagni di più':'Più lento, costa poco'},
   {k:'ct',e:'🤝',n:'Contoterzista',t:Math.round(base*.5*lento()),c:Math.round(L.ct*ha),d:'Veloce, porta i suoi mezzi'}]}
 const fido=()=>10000+tuoi().reduce((a,f)=>a+f.ha,0)*800;
 const puoSpendere=c=>S.soldi-c>=-fido();
 function rossoAvviso(c){if(S.soldi>=0&&S.soldi-c<0){toast('🏦 Vai in rosso: a fine stagione paghi il 5% di interessi');lampoRosso()}}
 function avviaLav(f,id,k){const o=opzioniLav(f,id).find(x=>x.k===k),L=LAV[id];if(statoLav(f,id)!=='dafare')return false;
  if(k==='sq'&&o.manca){const M=MEZZI[o.manca];toast(`${M.e} Ti serve ${M.n.toLowerCase()}: compralo nel 🛒 Negozio → Mezzi, o chiama il contoterzista`);sfx('fail');return false}
- if(k==='sq'&&o.fermo){toast('🚜 Il trattore è sotto fermo amministrativo: paga o rateizza la cartella (Problemi), o chiama il contoterzista');sfx('fail');return false}
+ if(k==='sq'&&o.fermo){toast(S.tr&&S.tr.prot===S.stTot?'🚜 Il trattore è in piazza con la protesta: chiama il contoterzista':'🚜 Il trattore è sotto fermo amministrativo: paga o rateizza la cartella (Problemi), o chiama il contoterzista');sfx('fail');return false}
  if(k==='sq'&&squadreUsate()>=squadreTot()){toast('👷 Tutte le squadre sono al lavoro: aspetta o chiama il contoterzista');sfx('fail');return false}
  if(!puoSpendere(o.c)){toast('🏦 La banca non ti fa andare più in rosso: vendi qualcosa (📈 Borsa) o chiedi un prestito');sfx('fail');scossa(.5);return false}
  rossoAvviso(o.c);paga(o.c,'lavori');const t={id:'t'+(++S.ordId),f:f.id,lav:id,k,inizio:ORA(),fine:ORA()+o.t*1000,bonus:null};S.task.push(t);
@@ -1087,6 +1146,7 @@ function avviaLav(f,id,k){const o=opzioniLav(f,id).find(x=>x.k===k),L=LAV[id];if
   // i mezzi si consumano; se sono troppo vecchi, si rompono
   const cons=(5+f.ha*1.1)*(1-.25*(lv('rimessa')-1));let rotto=null;mezziUsati(id).forEach(m=>{const u=mzUs(m);if(!rotto&&u<25&&Math.random()<(25-u)/25*.8)rotto=m;S.mz[m].us=Math.max(0,u-cons)});t.mz=mezziUsati(id).filter(m=>m!=='trattore')[0]||null;
   if(rotto){const c=Math.round(valMezzo(rotto)*.12);t.fine=ORA()+o.t*1800;S.mz[rotto].us=55;setTimeout(()=>{paga(c,'riparazioni');sfx('clunk');banner({tipo:'rosso',icona:'🔧',titolo:'Guasto al mezzo',sotto:`Si è rotto: ${MEZZI[rotto].e} ${MEZZI[rotto].n.toLowerCase()}. Riparazione ${eur(c)}, e il lavoro va per le lunghe. Fai le revisioni in rimessa!`})},1500)}}S.c.lavori=(S.c.lavori||0)+1;if(S.gr&&k==='sq')S.gr.lavSq=(S.gr.lavSq||0)+1;
+ if(AUTOLAV){t.auto=1;save();return true}
  vaiSu(f.id,1);CINE={f:f.id,t0:performance.now()};didascalia(`${L.e} ${L.n}`,`${f.nome} · ${o.n}`);sfx(L.anim==='trat'||L.anim==='treb'?'engine':'pop');
  const mo=inizioLavoro(f,id,k);if(k==='sq'&&L.mini){const go=()=>minigioco(L.mini,f,r=>{t.bonus=r;save()});if(mo)mo.then(()=>setTimeout(go,300));else setTimeout(go,900)}save();return true}
 /* finire subito con le stelle: una stella ogni 20 secondi */
@@ -1125,9 +1185,10 @@ const capMag=()=>EDI5.magazzino.cap[lv('magazzino')],occMag=()=>S.stock.olio[1]+
 const capVino=()=>EDI5.cantina.cap[lv('cantina')],occVino=()=>S.stock.vino[1]+S.stock.vino[2]+S.stock.vino[3];
 /* ---- il frantoio: molitura a tempo, poi l'olio si raccoglie ---- */
 const oliveAttesa=()=>S.coda.olive.reduce((a,l)=>a+l.kg,0);
-function costoMol(){return oliveAttesa()*EDI5.frantoio.mol[lv('frantoio')]}
-function molisci(){if(S.mol||!S.coda.olive.length)return;const c=costoMol();if(!puoSpendere(c)){toast('🏦 Non puoi andare più in rosso per la molitura');sfx('fail');return}rossoAvviso(c);paga(c,'molitura');
- const dur=EDI5.frantoio.dur[lv('frantoio')]*(.6+oliveAttesa()/40000)*lento();S.mol={lotti:S.coda.olive,fine:ORA()+dur*1000,inizio:ORA()};S.coda.olive=[];sfx('rumble');vaiSu('e:frantoio',1);didascalia('🏭 Molitura','le macine girano…');save()}
+function costoMol(dove){return oliveAttesa()*molPrezzo(dove)}
+function molisci(dove){if(S.mol||!S.coda.olive.length)return;const perso=!lv('frantoio')&&S.storia.flags.frantoioPerso;if(!perso)dove=null;else if(dove!=='coop')dove='rocco';if(dove==='rocco'&&roccoChiuso()){toast('🔒 Rocco ti ha chiuso il frantoio: questa stagione si va ad Andria');sfx('fail');return}const c=costoMol(dove);if(!puoSpendere(c)){toast('🏦 Non puoi andare più in rosso per la molitura');sfx('fail');return}rossoAvviso(c);paga(c,'molitura');
+ const dur=EDI5.frantoio.dur[lv('frantoio')]*(.6+oliveAttesa()/40000)*lento()*(dove==='coop'?1.7:1);S.mol={lotti:S.coda.olive,fine:ORA()+dur*1000,inizio:ORA(),dove};S.coda.olive=[];if(AUTOLAV){save();return}sfx('rumble');vaiSu('e:frantoio',1);didascalia('🏭 Molitura',dove==='coop'?'il camion parte per Andria…':dove==='rocco'?'dalle macine di Rocco…':'le macine girano…');
+ if(dove==='rocco'&&!S.storia.flags.roccoMol&&!TURBO()){S.storia.flags.roccoMol=1;dialogo([['rocco','Guarda chi si vede. Ventidue centesimi al chilo, contadino. E ringrazia.'],['rocco','Tranquillo, il tuo olio lo assaggio io per primo. Per sicurezza, ah ah.']])}save()}
 function raccogliOlio(){if(!S.mol||ORA()<S.mol.fine)return;const posto=Math.max(0,capMag()-occMag()),olv=S.mol.lotti.reduce((a,l)=>a+l.kg,0),prima=!S.mol.pieno;let tot=0,dato=0;const resto=[];
  S.mol.lotti.forEach(l=>{const kg=Math.round(l.kg*(l.resa||.145));const q=Math.min(kg,posto-dato);if(q>0){S.stock.olio[l.stelle]+=q;dato+=q}if(kg-q>0)resto.push({...l,kg:(kg-q)/(l.resa||.145)});tot+=kg});
  if(!dato){toast('📦 Magazzino pieno! Vendi olio o potenzia il magazzino');sfx('fail');return}
@@ -1144,18 +1205,18 @@ function raccogliRac(k){const v=S.rac[k];if(!v)return;S.rac[k]=0;const p=proiett
  if(k==='ovile'){const posto=Math.max(0,capMag()-occMag()),q=Math.min(v,posto);S.stock.formaggio+=q;if(v-q>0)S.rac[k]=v-q;vola('🧀',5,{x:p[0],y:p[1]},'#magbtn');toast(`🧀 +${it(q)} kg di formaggio`)}
  else{vola(ICO.m,8,{x:p[0],y:p[1]},'#cassa',()=>{});incassa(v,k)}daiXP(10);save()}
 /* ---- prezzi: si muovono sempre un po'; in borsa vendi quando sale ---- */
-function prezzoBase(k){const P=PRODOTTI[k].p,b=Array.isArray(P)?P[2]:P;return b*(MS[k]?MS[k][S?S.st:0]:1)*((S&&S.shock&&S.shock[k])||1)}
-function prezzo(k,st=2){const v=S.prezzi[k];return Array.isArray(PRODOTTI[k].p)?v*PRODOTTI[k].p[st]/PRODOTTI[k].p[2]:v}
+function prezzoBase(k){const P=PRODOTTI[k].p,b=Array.isArray(P)?P[2]:P;return b*(MS[k]?MS[k][S?S.st:0]:1)*((S&&S.shock&&S.shock[k])||1)*mktK(k)}
+function prezzo(k,st=2){const v=S.prezzi[k]*(k==='olio'?bonusOlio():1);return Array.isArray(PRODOTTI[k].p)?v*PRODOTTI[k].p[st]/PRODOTTI[k].p[2]:v}
 function tickPrezzi(){Object.keys(PRODOTTI).forEach(k=>{const b=prezzoBase(k);let v=S.prezzi[k]*Math.exp(gauss()*.018);v+=(b-v)*.07;S.prezzi[k]=clamp(v,b*.6,b*1.5);const h=S.storico[k]||(S.storico[k]=[]);h.push(+S.prezzi[k].toFixed(3));if(h.length>40)h.shift()})}
-function vendi(k,st,q){q=Math.floor(q);if(q<=0)return;let r;if(k==='olio'||k==='vino'){q=Math.min(q,S.stock[k][st]);S.stock[k][st]-=q;r=q*prezzo(k,st)}else{q=Math.min(q,S.stock[k]);S.stock[k]-=q;r=q*prezzo(k)}
+function vendi(k,st,q){q=Math.floor(q);if(q<=0)return;if(k==='olio'&&S.tr&&S.tr.trat===S.stTot){toast('🫙 Stai trattenendo l’olio: questa stagione non lo vendi in borsa');sfx('fail');return}let r;if(k==='olio'||k==='vino'){q=Math.min(q,S.stock[k][st]);S.stock[k][st]-=q;r=q*prezzo(k,st)}else{q=Math.min(q,S.stock[k]);S.stock[k]-=q;r=q*prezzo(k)}
  incassa(r,k);if(k==='grano')S.c.granoVenduto=(S.c.granoVenduto||0)+q;S.c.venduto=(S.c.venduto||0)+r;const c=centro('#cassa');vola(ICO.m,Math.min(10,2+Math.round(r/800)),{x:innerWidth/2,y:innerHeight*.6},'#cassa');evento('vendita',{k,q,r});save()}
 /* ---- la bacheca degli ordini: pagano più della borsa ---- */
-const TORD=[{chi:'lucia',p:'olio',q:[60,220],st:2,m:[1.25,1.5],cap:0},{chi:'lucia',p:'formaggio',q:[15,50],m:[1.2,1.45],cap:0},{chi:'michele',p:'olio',q:[120,450],st:2,m:[1.15,1.35],cap:0},
+const TORD=[{chi:'chef',p:'olio',q:[90,320],st:2,m:[1.3,1.6],cap:1,lista:'gina'},{chi:'chef',p:'vino',q:[200,900],st:2,m:[1.3,1.6],cap:2,lista:'gina'},{chi:'lucia',p:'olio',q:[60,220],st:2,m:[1.25,1.5],cap:0},{chi:'lucia',p:'formaggio',q:[15,50],m:[1.2,1.45],cap:0},{chi:'michele',p:'olio',q:[120,450],st:2,m:[1.15,1.35],cap:0},
  {chi:'ruggiero',p:'grano',q:[3000,10000],m:[1.12,1.3],cap:0},{chi:'ruggiero',p:'mandorle',q:[200,900],m:[1.15,1.35],cap:0},{chi:'ruggiero',p:'olio',q:[300,1000],st:1,m:[1.05,1.25],cap:0},
  {chi:'klaus',p:'olio',q:[200,700],st:3,m:[1.5,1.85],cap:1},{chi:'lucia',p:'vino',q:[300,1500],st:2,m:[1.3,1.6],cap:2},{chi:'klaus',p:'vino',q:[500,2000],st:3,m:[1.4,1.8],cap:2},{chi:'sindaco',p:'olio',q:[300,800],st:3,m:[1.4,1.7],cap:3}];
 function haProd(p){const T=tuoi();if(p==='olio')return T.some(f=>f.crop==='olivo');if(p==='grano')return T.some(f=>f.crop==='grano');if(p==='mandorle')return T.some(f=>f.crop==='mandorlo');if(p==='vino')return lv('cantina')&&T.some(f=>f.crop==='vite');if(p==='formaggio')return lv('ovile');return false}
-function nuovoOrdine(spec){const cap=capitolo(),L=TORD.filter(o=>o.cap<=cap&&haProd(o.p)&&!S.ordini.some(x=>x.chi===o.chi&&x.p===o.p)&&!(S.gr&&S.gr.denuncia>S.stTot&&['lucia','klaus','sindaco'].includes(o.chi)));const o=spec||L[Math.floor(Math.random()*L.length)];if(!o)return;
- const sc=1+Math.min(2,(S.liv-1)*.12),q=Math.round(rnd(o.q[0],o.q[1])*sc/10)*10,pay=Math.round(q*prezzoBase(o.p)*(o.st?PRODOTTI[o.p].p[o.st]/PRODOTTI[o.p].p[2]:1)*rnd(...o.m)/10)*10;
+function nuovoOrdine(spec){const cap=capitolo(),L=TORD.filter(o=>o.cap<=cap&&(!o.lista||(S.tr&&S.tr.lista[o.lista]))&&haProd(o.p)&&!S.ordini.some(x=>x.chi===o.chi&&x.p===o.p)&&!(S.gr&&S.gr.denuncia>S.stTot&&['lucia','klaus','sindaco'].includes(o.chi))&&!(o.chi==='klaus'&&S.tr&&S.tr.klausNo));const o=spec||L[Math.floor(Math.random()*L.length)];if(!o)return;
+ const sc=1+Math.min(2,(S.liv-1)*.12),q=Math.round(rnd(o.q[0],o.q[1])*sc/10)*10,pay=Math.round(q*prezzoBase(o.p)*(o.st?PRODOTTI[o.p].p[o.st]/PRODOTTI[o.p].p[2]:1)*(o.p==='olio'?bonusOlio():1)*rnd(...o.m)/10)*10;
  S.ordini.push({id:'o'+(++S.ordId),chi:o.chi,p:o.p,q:o.q0||q,st:o.st||0,pay:o.pay||pay,xp:o.xp||Math.round(12+pay/120),stelle:o.stelle??(Math.random()<.25?1:0),scade:S.stTot+(o.dur||3),spec:o.id||null})}
 function dispon(p,st){if(p==='olio'||p==='vino'){let a=0;for(let s=st||1;s<=3;s++)a+=S.stock[p][s];return a}return S.stock[p]||0}
 function consegna(id){const o=S.ordini.find(x=>x.id===id);if(!o)return;if(dispon(o.p,o.st)<o.q){toast(`Ti mancano ${it(o.q-dispon(o.p,o.st))} ${PRODOTTI[o.p].u} di ${PRODOTTI[o.p].n.toLowerCase()}${o.st?' '+'⭐'.repeat(o.st):''}`);sfx('fail');return}
@@ -1165,18 +1226,19 @@ function consegna(id){const o=S.ordini.find(x=>x.id===id);if(!o)return;if(dispon
  S.ordNext=ORA()+20000;evento('ordine',o);save()}
 /* ---- edifici e cantieri (tempo vero) ---- */
 function reqEd(k){const E=EDI5[k],l=lv(k);if(l>=E.max)return'Livello massimo';if(S.cant.some(c=>c.k===k))return'Già in cantiere';if(k!=='masseria'&&lvM()<E.req[l])return`Serve la Masseria al livello ${E.req[l]}`;
- if(k==='frantoio'&&!l&&!S.storia.flags.frantoio)return'Michele non vende ancora';if(k==='cantina'&&!l&&capitolo()<2)return'Si sblocca nel capitolo 3';if(k==='agriturismo'&&!l&&capitolo()<2)return'Si sblocca nel capitolo 3';
+ if(k==='frantoio'&&!l)return S.storia.flags.frantoioPerso?'È dei Malerba: te lo riprendi nella storia':'È di Michele';if(k==='cantina'&&!l&&capitolo()<2)return'Si sblocca nel capitolo 3';if(k==='agriturismo'&&!l&&capitolo()<2)return'Si sblocca nel capitolo 3';
  if(S.cant.length>=S.costruttori)return'Mastro Peppe è già al lavoro';return''}
-const costoEd=k=>{if(k==='frantoio'&&!lv(k)&&S.storia.flags.frantoioAsta)return 45000;if(k==='frantoio'&&!lv(k)&&S.storia.flags.frantoioPerso)return 90000;return EDI5[k].costo[lv(k)]};
+const costoEd=k=>EDI5[k].costo[lv(k)];
 function costruisci5(k){const r=reqEd(k),c=costoEd(k);if(r){toast('🔒 '+r);sfx('fail');return false}if(c>S.soldi){toast('💶 Non bastano i soldi');sfx('fail');scossa(.5);return false}paga(c,'edifici');
- const E=EDI5[k],t=k==='frantoio'&&!lv(k)?(S.storia.flags.frantoioPerso&&!S.storia.flags.frantoioAsta?3600:0):E.t[lv(k)];if(!t){S.ed[k]=lv(k)+1;finitoEd(k);return true}
+ const E=EDI5[k],t=E.t[lv(k)];if(!t){S.ed[k]=lv(k)+1;finitoEd(k);return true}
  S.cant.push({k,lv:lv(k)+1,inizio:ORA(),fine:ORA()+t*1000});sfx('clunk');vaiSu('e:'+k,1);didascalia(`🔨 ${E.n}`,'Mastro Peppe apre il cantiere');save();return true}
 function finitoEd(k){const E=EDI5[k],l=lv(k);if(k==='frantoio'&&l===1)segna('frantoio');sfx('fanfare');banner({tipo:'oro',icona:E.e,titolo:l>1?`${E.n} livello ${l}!`:`${E.n} costruito!`,sotto:E.d.split('.')[0]});vola(ICO.x,5,{x:innerWidth/2,y:innerHeight/2},'#prof',()=>daiXP(Math.round(E.costo[l-1]/300)+20));if(k==='frantoio')trofeo('frantoio');evento('edificio',{k,l});save()}
 function tickCantieri(){const now=ORA();S.cant=S.cant.filter(c=>{if(now<c.fine)return true;S.ed[c.k]=c.lv;finitoEd(c.k);return false})}
 function finisciCantiere(k){const c=S.cant.find(x=>x.k===k);if(!c)return;const n=stelleTempo((c.fine-ORA())/1000);if(S.stelle<n){toast('⭐ Non hai abbastanza stelle');sfx('fail');return}S.stelle-=n;c.fine=ORA();tickCantieri()}
 /* ---- i terreni ---- */
+const prezzoTerra=id=>Math.round(TERRE[id].p*((S.tr&&S.tr.sconti&&S.tr.sconti[id])||1));
 function compraTerra(id){const f=campo(id),T=TERRE[id];if(!T||f.mine)return;if(S.liv<T.liv){toast(`🔒 Serve il livello ${T.liv}`);return}if(tuoi().length>=EDI5.masseria.campi[lvM()]){toast(`🏠 Con la Masseria al livello ${lvM()} puoi avere ${EDI5.masseria.campi[lvM()]} campi: potenziala`);sfx('fail');return}
- if(T.p>S.soldi){toast('💶 Non bastano i soldi');sfx('fail');scossa(.5);return}paga(T.p,'terreni');f.mine=true;f.y={potato:1,concime:0,danni:[]};f.fatti={};f.raccolto=S.st===3&&f.crop!=='olivo'&&f.crop!=='vite'?1:0;vis(f);vaiSu(f.id,1);
+ const pz=prezzoTerra(id);if(pz>S.soldi){toast('💶 Non bastano i soldi');sfx('fail');scossa(.5);return}paga(pz,'terreni');f.mine=true;f.y={potato:1,concime:0,danni:[]};f.fatti={};f.raccolto=S.st===3&&f.crop!=='olivo'&&f.crop!=='vite'?1:0;vis(f);vaiSu(f.id,1);
  banner({tipo:'oro',icona:COLT[f.crop].e,titolo:`${f.nome} è tuo!`,sotto:`${f.ha} ettari di ${COLT[f.crop].n.toLowerCase()}`});daiXP(60);evento('terreno',{f});save()}
 /* ---- la banca ---- */
 const rataProssima=()=>S.debito.rate.find(r=>!r.pagata);
@@ -1186,7 +1248,7 @@ function pagaRata(){const r=rataProssima();if(!r)return;if(S.soldi<r.imp){toast(
 function prestito(){const r=rataProssima();if(S.debito.prestiti>=2){toast('🏦 Il direttore dice no: hai già due prestiti');sfx('fail');return}S.debito.prestiti++;incassa(10000,'prestito');const dove=r||{st:2,anno:S.anno+1,imp:0};if(!r)S.debito.rate.push(dove);dove.imp+=12500;S.debito.tot+=12500;
  banner({tipo:'rosso',icona:'🏦',titolo:'Prestito: +€10.000',sotto:`Restituisci €12.500 con la prossima rata. Attento.`,suono:'cash'});save()}
 /* ---- passare alla stagione dopo: qui succedono le cose belle e quelle brutte ---- */
-function speseStagione(){const ha=tuoi().reduce((a,f)=>a+f.ha,0);return{fissi:Math.round(200+40*ha+lv('masseria')*100),paghe:Math.round(((S.tonino?900:0)+lv('alloggi')*700)*(1+(S.gr?S.gr.op.aum:0)))}}
+function speseStagione(){const ha=tuoi().reduce((a,f)=>a+f.ha,0);return{fissi:Math.round(200+40*ha+lv('masseria')*100),paghe:Math.round(((S.tonino?900:0)+lv('alloggi')*700+(S.tr&&fattoreOk()&&S.tr.fat.chi!=='nico'?350:0))*(1+(S.gr?S.gr.op.aum:0)))}}
 function finisciTutti(){const R=S.task.filter(t=>ORA()<t.fine),n=R.reduce((a,t)=>a+stelleFine(t.fine),0);if(!R.length)return;if(S.stelle<n){toast(`⭐ Ti servono ${n} stelle`);sfx('fail');return}S.stelle-=n;R.forEach(t=>t.fine=ORA());sfx('chime');save()}
 function daFare(){const L=[];tuoi().forEach(f=>lavoriDi(f).forEach(id=>{const s=statoLav(f,id);if(s==='dafare'||s==='pronto')L.push({f,id,s})}));return L}
 async function avantiStagione(){if(S.task.some(t=>ORA()<t.fine)){const n=S.task.filter(t=>ORA()<t.fine).reduce((a,t)=>a+stelleFine(t.fine),0);toast(`⏳ Ci sono lavori in corso: aspetta che finiscano, o finiscili con ⭐${n}`);sfx('fail');return}
@@ -1205,7 +1267,7 @@ async function avantiStagione(){if(S.task.some(t=>ORA()<t.fine)){const n=S.task.
  let fallito=false;const r=rataProssima();if(r&&stagioniA(r)<=0){S.debito.mancate++;const pen=Math.round(r.imp*.2);const nx=S.debito.rate.find(x=>!x.pagata&&x!==r);r.pagata=1;if(nx){nx.imp+=r.imp+pen}else S.debito.rate.push({st:2,anno:S.anno+1,imp:r.imp+pen});S.debito.tot+=pen;
   if(S.debito.mancate>=2)fallito='banca';else{await banner({tipo:'rosso',icona:'🏦',titolo:'Rata non pagata',sotto:`Penale di ${eur(pen)}. La rata passa all’anno prossimo. Un’altra volta e la banca si prende la masseria.`,suono:'alarm'})}}
  // spese fisse e paghe
- const ha=tuoi().reduce((a,f)=>a+f.ha,0),{fissi,paghe}=speseStagione();paga(fissi,'spese fisse',1);pagaStipendi(paghe,brutto);grFine(brutto);
+ const ha=tuoi().reduce((a,f)=>a+f.ha,0),{fissi,paghe}=speseStagione();paga(fissi,'spese fisse',1);pagaStipendi(paghe,brutto);grFine(brutto);trFine(brutto);
  // entrate degli edifici
  const st2=S.st;if(lv('ovile'))S.rac.ovile=(S.rac.ovile||0)+EDI5.ovile.form[lv('ovile')];if(lv('agriturismo'))S.rac.agriturismo=(S.rac.agriturismo||0)+Math.round(EDI5.agriturismo.eur[lv('agriturismo')]*[1,.5,1,1.8][st2]);if(lv('frantoio')&&(st2===0||st2===1))S.rac.frantoio=(S.rac.frantoio||0)+EDI5.frantoio.ct[lv('frantoio')];
  let pac=0;if(st2===3){pac=Math.round(ha*220);incassa(pac,'PAC',1);if(mzLv('mietitrebbia'))S.rac.rimessa=(S.rac.rimessa||0)+MEZZI.mietitrebbia.ct[mzLv('mietitrebbia')]}
@@ -1223,29 +1285,36 @@ async function avantiStagione(){if(S.task.some(t=>ORA()<t.fine)){const n=S.task.
  visTutti();S.ordini=S.ordini.filter(o=>o.scade>S.stTot||o.spec);for(let i=0;i<6&&S.ordini.length<4&&S.storia.q>=3;i++)nuovoOrdine();
  const SG=STAGIONI[S.st];sfx(S.st===0?'rooster':'whoosh');
  await banner({tipo:'stagione',ico:[STIC[S.st],STCOL[S.st]],etichetta:`Anno ${S.anno} · ${TAGLIE[taglia()]}`,titolo:SG.n,sotto:S.secca&&S.st===3?'Estate secca: senz’acqua il raccolto cala':SPIEGA[S.st],righe:[`💶 Entrate della stagione <b class="g">+${eur(e)}</b>`,`📉 Uscite <b class="r">−${eur(u)}</b>`],dur:3400,suono:'none'});
- S.per={e:0,u:0};evento('stagione',{});grInizio();passioneInizio();save()}
+ S.per={e:0,u:0};evento('stagione',{});grInizio();passioneInizio();trInizio();save()}
 function meteoStagione(){const s=S.st;return[{ic:'⛅',tmax:20,tmin:11,rain:0},{ic:'🌧️',tmax:12,tmin:4,rain:6},{ic:'🌤️',tmax:22,tmin:11,rain:0},{ic:S.secca?'🥵':'☀️',tmax:S.secca?38:32,tmin:20,rain:0}][s]}
 function patrimonio5(){const terre=tuoi().reduce((a,f)=>a+(TERRE[f.id]?TERRE[f.id].p:f.id==='A'?40000:25000),0),ed=Object.keys(EDI5).reduce((a,k)=>{let v=0;for(let i=0;i<lv(k);i++)v+=EDI5[k].costo[i]||0;return a+v*.7},0),
  mag=[1,2,3].reduce((a,s)=>a+S.stock.olio[s]*prezzo('olio',s)+S.stock.vino[s]*prezzo('vino',s),0)+S.stock.grano*prezzo('grano')+S.stock.mandorle*prezzo('mandorle')+S.stock.formaggio*prezzo('formaggio');return Math.round(S.soldi+terre+ed+mag-S.debito.tot)}
 /* ---- la partita finisce: la banca (o lo scoperto) ti porta via la masseria ---- */
 async function gameOver(perche){S.finita=perche;save();sfx('fail');await dialogo([['carmine',perche==='banca'?'Due rate non pagate, ragazzo. La banca mi ha chiamato per primo… e io ho comprato.':'Debiti su debiti. La banca ha venduto tutto. Indovina a chi?'],['carmine','La masseria del vecchio Vito adesso è mia. Ah, ah, ah!'],['nonno','…Mi dispiace, Mimmo. Ma non è finita: chi cade, si rialza.']]);
  const fd=$('#fine');fd.className='on';fd.innerHTML=`<div class="fx"><div style="font-size:72px">🏚️</div><div class="ft">PIGNORAMENTO</div><p>${perche==='banca'?'Due rate non pagate.':'Troppo in rosso, per troppo tempo.'}</p><p class="fs">Anno ${S.anno} · livello ${S.liv} · ${tuoi().length} campi</p>${S.check?'<button class="b gold" data-act="riprova">↩️ Riprova il capitolo</button>':''}<button class="b" data-act="nuova">🔁 Nuova partita</button></div>`}
-
 /* ============ 13) LA STORIA: capitoli, missioni, dialoghi con i personaggi ============ */
-const CAP=[{n:'L’eredità del nonno',e:'👴'},{n:'Il frantoio di Michele',e:'🏭'},{n:'Vino e ospiti',e:'🍷'},{n:'Il re della Murgia',e:'👑'}];
+const CAP=[{n:'La sfida dell’olio nuovo',e:'🫒',ic:['oliva','#4f7a2e']},{n:'La Lista',e:'📜',ic:['lista','#5a3a8a']},{n:'Il pizzo',e:'🐺',ic:['furto','#2a2a30']},{n:'Il tradimento',e:'🗡️',ic:['spada','#6a1a1a']},{n:'Il re della Murgia',e:'👑',ic:['corona','#b8860b']}];
 const c_=k=>S.c[k]||0,fz=id=>campo(id);
 const sulLav=(fid,id)=>()=>({campo:fid});
+const capBanner=n=>()=>banner({tipo:'viola',ico:CAP[n].ic,titolo:'CAPITOLO '+(n+1),sotto:CAP[n].n,suono:'levelup'});
+const duello=k=>({duello:k,chk:()=>[S.tr&&S.tr.lista[k]?1:0,1],et:'Lista: numero '+{cosimo:6,gina:5,ruggiero:4,pasquale:3,nico:2,rocco:1}[k],ico:['corona','#b8860b']});
+const sfPunta=k=>()=>{const F=S.tr&&S.tr.sf;if(k==='cosimo'){const P=garaLavori()[0];return P?{campo:P[0].id}:null}if(k==='ruggiero')return{ui:'[data-act=borsa]'};if(k==='rocco')return{ui:'[data-act=azienda]'};return{ui:'[data-act=ordini]'}};
 /* le missioni, in fila. chk = [fatto, serve]. st = stagione in cui si fa */
 const Q=[
+ // CAPITOLO 1 · La sfida dell'olio nuovo
  {id:'racc',cap:0,t:'Raccogli le olive dell’Oliveto del nonno',chk:()=>[c_('racc_olivo'),1],punta:sulLav('A','raccolta'),premio:{s:300,xp:30,st:1},
   pre:[['nonno','Mimmo! Finalmente sei arrivato. Vieni, siediti qui sotto l’ulivo.'],['nonno','Questo albero l’ha piantato mio nonno. Ha più di cent’anni, e fa ancora le olive più buone della Murgia.'],['nonno','Io sono vecchio, le gambe non mi reggono più. Da oggi la masseria è tua.'],['nonno','Ma una masseria non si eredita: si guadagna. Cominciamo dalla cosa più bella.'],['nonno','Le olive sono mature. Tocca l’Oliveto del nonno e raccogliamole insieme! Scuoti forte l’albero, che cadono tutte.']],
-  post:[['nonno','Hai visto? Mani sporche di terra e cuore pieno. Così si comincia.'],['nonno','Ma le olive non aspettano: se restano nei cassoni, marciscono. Portale da Michele, al frantoio.']]},
+  post:[['nonno','Hai visto? Mani sporche di terra e cuore pieno. Così si comincia.'],['nico','MIMMO! Allora è vero: sei tornato a fare il contadino!'],['nico','Nonno Vito, vi ricordate di me? Nico, quello che vi rubava i fichi.'],['nonno','Come no. Mi devi ancora tre panieri.'],['nico','Ho mollato Milano: lì per me non c’era niente. Se vi serve una mano, ci sono io. Gratis, finché non diventiamo ricchi!'],['nonno','Le olive non aspettano: se restano nei cassoni, marciscono. Portale da Michele, al frantoio.']]},
  {id:'olio',cap:0,t:'Fai l’olio al frantoio di Michele',chk:()=>[c_('olioKg')>0?1:0,1],punta:()=>({ed:'frantoio'}),premio:{xp:25,st:2},
   pre:[['michele','Uè! Tu sei il nipote di Vito. Hai la stessa faccia testarda.'],['michele','Il mio frantoio è vecchio, ma l’olio che esce è oro verde. Tocca il frantoio e avvia la molitura.'],['michele','E quando l’olio è pronto, tocca la bolla per metterlo in magazzino.']],
-  post:[['michele','Senti che profumo! Amaro, piccante… questo è olio vero.'],['michele','In paese c’è Lucia, quella della trattoria: compra solo roba buona. Vedrai che ti cerca.']]},
+  post:[['michele','Senti che profumo! Amaro, piccante… questo è olio vero.'],['michele','Ascoltami bene. Sono vecchio, e il frantoio non lo lascio a chiunque.'],['michele','Sabato c’è la Sfida dell’olio nuovo: assaggio alla cieca. A chi fa l’olio più buono, il frantoio lo vendo a rate. Senza banche, senza interessi.'],
+   ['rocco','Ah, ecco il nipote del vecchio Vito. Quello che è venuto a giocare al contadino.'],['rocco','Rocco Malerba. Mio padre è Don Carmine. Michele, quel frantoio lo vendi a noi: i Malerba non perdono mai.'],['rocco','Sabato, contadino. Porta un fazzoletto.'],
+   ['nico','Che simpatico. Tranquillo, Mimmo: il campione lo preparo io, con le olive migliori. Tu pensa al resto.']]},
+ {id:'sfida',cap:0,t:'Porta il campione alla Sfida dell’olio nuovo (tocca il frantoio)',chk:()=>[S.storia.flags.sfida?1:0,1],punta:()=>({ed:'frantoio'}),premio:{xp:40,st:3},et:'Capitolo amaro',ico:['frantoio','#8a2a2a'],
+  pre:[['nico','Il campione è pronto: una bottiglia del nostro olio migliore. L’ho chiusa io stesso, col nastro.'],['nonno','Quando sei pronto, vai al frantoio. E testa alta, comunque vada.']]},
  {id:'lucia',cap:0,t:'Consegna l’olio a Lucia (in Ordini)',chk:()=>[c_('ord_lucia')||S.anno>=2?1:0,1],punta:()=>({ui:'[data-act=ordini]'}),premio:{xp:30,st:1},
   inizio:()=>{if(!S.ordini.some(o=>o.spec==='lucia1'))S.ordini.unshift({id:'o'+(++S.ordId),chi:'lucia',p:'olio',q:100,st:1,pay:1100,xp:40,stelle:1,scade:999,spec:'lucia1'});for(let i=0;i<3;i++)nuovoOrdine()},
-  pre:[['lucia','Ciao! Sono Lucia, ho la trattoria in piazza. Ho sentito che hai fatto il primo olio.'],['lucia','Ne voglio un po’ per i miei clienti. Ti ho lasciato un ordine in bacheca: se l’olio è buono, ti pago meglio del mercato.'],['lucia','Apri 📋 Ordini e consegna. E non farmi aspettare!']],
+  pre:[['lucia','Ciao! Sono Lucia, ho la trattoria in piazza. In paese non si parla d’altro che della sfida.'],['lucia','Io il tuo olio l’ho assaggiato da Michele, il giorno prima: altro che riscaldo. Ne voglio un po’ per i miei clienti.'],['lucia','Ti ho lasciato un ordine in bacheca: apri 📋 Ordini e consegna. E non farmi aspettare!']],
   post:[['lucia','Mmm… questo sì che è olio! Tornerò a comprarne, promesso.'],['lucia','In bacheca arrivano sempre ordini nuovi, da me e da altri. Pagano più della borsa: tienili d’occhio!']]},
  {id:'semina',cap:0,t:'Semina il grano a La Lama',chk:()=>[c_('lav_semina'),1],punta:sulLav('B','semina'),premio:{s:250,xp:20},
   pre:[['nonno','Prima che arrivi l’inverno c’è un’altra cosa da fare.'],['nonno','Laggiù c’è La Lama, il campo di grano. Se non lo semini adesso, a giugno non trebbi niente.'],['nonno','Ma la seminatrice non ce l’abbiamo più: o chiami il contoterzista, o te la compri nel 🛒 Negozio, alla voce Mezzi. Una volta comprata, ogni anno risparmi.']],
@@ -1260,7 +1329,7 @@ const Q=[
  {id:'tonino',cap:0,t:'Assumi Tonino (Negozio → Squadre)',chk:()=>[S.tonino?1:0,1],punta:()=>({ui:'[data-act=negozio]'}),premio:{xp:20,st:1},
   pre:[['tonino','Buongiorno. Sono Tonino. Ho lavorato vent’anni per tuo nonno.'],['tonino','Ho una squadra pronta. Con noi fai due lavori alla volta invece di uno. Novecento euro a stagione.',[['💪 Ti assumo, Tonino!',()=>{assumiTonino();return[['tonino','Non te ne pentirai. Dimmi dove serve e ci siamo.']]}],['🤔 Per ora no',()=>[['tonino','Ci ripensi. Mi trovi nel 🛒 Negozio, alla voce Squadre.']]]]]]},
  {id:'prim',cap:0,st:2,t:'Primavera: concime e rame all’oliveto',chk:()=>[(c_('lav_rame')?1:0)+(c_('lav_concime')?1:0),2],punta:sulLav('A','rame'),premio:{s:400,xp:30,st:1},
-  pre:[['carmine','Ah, il nipote di Vito. Permetti? Don Carmine. Le terre qua intorno… sono quasi tutte mie.'],['carmine','Ho saputo del debito con la banca. Brutta cosa. Ti offro quarantamila euro per l’Oliveto del nonno. Subito, in contanti.',[['😤 Non è in vendita!',()=>{S.storia.flags.fiero=1;return[['carmine','Peccato. Ci rivedremo, quando la banca busserà alla tua porta.']]}],['🤔 Ci devo pensare…',()=>[['nonno','Pensarci?! Quell’ulivo l’ha piantato mio nonno. Su quella terra non si mette il prezzo.'],['carmine','Il vecchio è sentimentale. Io sono paziente.']]]]],
+  pre:[['carmine','Ah, il nipote di Vito. Permetti? Don Carmine Malerba. Mio figlio Rocco ti ha già conosciuto, mi pare.'],['carmine','Il frantoio è nostro, le terre qua intorno quasi tutte. Ho saputo del debito con la banca. Ti offro quarantamila euro per l’Oliveto del nonno. Subito, in contanti.',[['😤 Non è in vendita!',()=>{S.storia.flags.fiero=1;return[['carmine','Peccato. Ci rivedremo, quando la banca busserà alla tua porta.']]}],['🤔 Ci devo pensare…',()=>[['nonno','Pensarci?! Quell’ulivo l’ha piantato mio nonno. Su quella terra non si mette il prezzo.'],['carmine','Il vecchio è sentimentale. Io sono paziente.']]]]],
    ['nonno','In primavera si proteggono le piante: concime e rame all’oliveto. Se piove e non hai dato il rame, le foglie si ammalano.']],
   post:[['nonno','Così si fa. Adesso pensa alla banca: la rata scade a fine primavera.']]},
  {id:'rata',cap:0,t:'Paga la prima rata in banca (tocca la moneta in alto)',chk:()=>[S.debito.pagate+S.debito.mancate>=1?1:0,1],punta:()=>({ui:'#cassa'}),premio:{xp:50,st:3},
@@ -1270,71 +1339,91 @@ const Q=[
   pre:[['nonno','Senti questo ronzio? È la mosca olearia. Buca le olive, e l’olio diventa cattivo.'],['nonno','Con la tua squadra le scacci a mano: schiacciale tutte! Oppure paghi il contoterzista e fa il trattamento lui.']],
   post:[['nonno','Le olive sono salve. E adesso guarda La Lama: il grano è biondo, è ora di trebbiare.']]},
  {id:'treb',cap:0,st:3,t:'Trebbia il grano a La Lama',chk:()=>[c_('trebbiature'),1],punta:sulLav('B','trebbiatura'),premio:{s:500,xp:30},
-  pre:[['ruggiero','Salve! Ruggiero, commercio grano e mandorle. Se trebbi, il tuo grano lo compro io.'],['ruggiero','Senza silos te lo pago poco, eh: alla trebbiatura il prezzo è basso per tutti. Eh, il mercato…']],
+  pre:[['ruggiero','Salve! Ruggiero: grano, mandorle, olio. In Murgia il prezzo lo faccio io, e lo sanno tutti.'],['ruggiero','Se trebbi, il tuo grano lo compro io. Senza silos te lo pago poco, eh: alla trebbiatura il prezzo è basso per tutti. Eh, il mercato…']],
   post:[['ruggiero','Affare fatto! Con un silos potresti aspettare l’inverno, quando il grano vale di più.']]},
  {id:'anno',cap:0,t:'Chiudi il primo anno: passa all’autunno',chk:()=>[S.anno>=2?1:0,1],punta:()=>({ui:'#avanti'}),premio:{s:1000,xp:60,st:3},
-  pre:[['nonno','Un anno è quasi passato. Quando sei pronto, passa all’autunno.']]},
- // CAPITOLO 2
+  pre:[['nonno','Un anno è quasi passato. Quando sei pronto, passa all’autunno.'],['nonno','E non pensare troppo al frantoio. Le cose rubate pesano, a chi le tiene.']]},
+ // CAPITOLO 2 · La Lista
+ {id:'nome',cap:1,t:'Dai un nome alla tua azienda',chk:()=>[S.azienda?1:0,1],punta:()=>null,premio:{xp:40,st:2},ripeti:()=>[['nico','Allora, Mimmo? Questo nome?'],()=>chiediNome()],
+  pre:[capBanner(1),['nonno','Un anno, Mimmo. Hai tenuto in piedi la masseria. Sono fiero di te.'],['nico','E adesso si fa sul serio! Hai visto i camion di Rocco? «Oleificio Malerba», scritto grande così.'],['nico','E noi chi siamo? «Quelli del vecchio Vito»? Ci vuole un nome, Mimmo. Un marchio.'],['nonno','Il nome è una promessa. Sceglilo bene: lo leggeranno sulle bottiglie.'],()=>chiediNome(),['nonno','{az}. Mi piace. Suona come una cosa che dura.'],()=>{trofeo('nome');return BANQ}]},
+ {id:'lista',cap:1,t:'Guarda la Lista dei Signori dell’olio (Azienda, in basso)',chk:()=>[S.storia.flags.listaVista?1:0,1],punta:()=>({ui:'[data-act=azienda]'}),premio:{xp:30,st:1},ripeti:()=>S.tr.fat.chi?[]:[()=>{S.tr.fat.chi='nico';S.tr.fat.on=1;save();return BANQ}],
+  pre:[['rocco','Guarda chi c’è. Il contadino col nome nuovo. Carino.'],['rocco','Vuoi il frantoio indietro? Mettiti in fila.'],['lucia','Lascialo perdere. Ma una cosa è vera: in Murgia l’olio lo comandano sei famiglie. Si fanno chiamare i Signori dell’olio. C’è una lista.'],['lucia','Rocco è il numero uno. Per arrivare a lui devi battere gli altri, uno alla volta, dal sei in su. Così funziona da sempre.'],
+   ['nico','Una lista? Come nei film! Mimmo, li battiamo tutti. E io ti faccio da fattore: i lavori di tutti i giorni li faccio partire io, tu pensi alle sfide.'],()=>{initTr();S.tr.fat.chi='nico';S.tr.fat.on=1;save();return banner({tipo:'blu',ico:['operai','#2f6aa8'],etichetta:'Il fattore',titolo:'Nico fa partire i lavori',sotto:'Ogni stagione avvia i lavori con le squadre libere e porta le olive al frantoio. Lo accendi e lo spegni da Azienda.',dur:3400})},
+   ['nico','E non voglio una lira: te l’ho detto, gratis finché non diventiamo ricchi. Le raccolte però le lascio a te: quelle sono sacre.'],['nonno','Apri Azienda, in basso, e guarda la Lista. Conosci il tuo nemico.']]},
+ {id:'l6',cap:1,t:'Lista n. 6: batti Cosimo Lattanzio nella gara dei lavori',...duello('cosimo'),punta:sfPunta('cosimo'),premio:{xp:60},
+  pre:[['cosimo','E tu saresti quello nuovo? Alla tua età io raccoglievo con le mani, altro che macchinette.'],['cosimo','Facciamo così: i lavori della stagione. Io i miei uliveti li finisco prima di te. Sempre.'],['cosimo','Se vinci tu, mi levo la coppola. Se vinco io, torni in città. Pronti?'],()=>{sfAvvia('cosimo');return BANQ}]},
  {id:'mag',cap:1,t:'Potenzia il magazzino al livello 2',chk:()=>[lv('magazzino')>=2?1:0,1],punta:()=>({ed:'magazzino'}),premio:{xp:40,st:2},
-  pre:[()=>banner({tipo:'viola',icona:'🏭',titolo:'CAPITOLO 2',sotto:'Il frantoio di Michele',suono:'levelup'}),['nonno','Un anno, Mimmo. Hai tenuto in piedi la masseria. Sono fiero di te.'],
-   ['michele','Mimmo, devo dirti una cosa. Sono stanco, vendo il frantoio. Trentamila euro.'],['michele','Don Carmine me ne ha già offerti di più… ma preferisco darlo a te. Ti aspetto fino alla fine dell’estate.'],
-   ()=>{S.storia.flags.frantoio=1;return banner({tipo:'rosso',icona:'⏳',titolo:'Compra il frantoio!',sotto:'€ 30.000 entro la fine dell’estate, o se lo prende Don Carmine',suono:'alarm'})},
-   ['mastro','E io sono Mastro Peppe, capomastro. Mi chiami e costruisco. Ma i muri hanno i loro tempi, eh.'],['nonno','Quest’anno l’olio sarà tanto. Comincia dal magazzino: tocca il magazzino e potenzialo.']]},
+  pre:[['nonno','Più olive, più olio. E l’olio dove lo metti? Ingrandisci il magazzino.']]},
  {id:'ovile',cap:1,t:'Costruisci l’ovile',chk:()=>[lv('ovile')?1:0,1],punta:()=>({ed:'ovile'}),premio:{s:600,xp:30},
   pre:[['lucia','Mimmo! Un’idea: se avessi qualche pecora… il formaggio di masseria va a ruba in trattoria!'],['lucia','Costruisci un ovile. Ogni stagione ti dà formaggio, e io te lo compro.']]},
  {id:'rata2',cap:1,t:'Paga la seconda rata (tocca la moneta in alto)',chk:()=>[S.debito.pagate+S.debito.mancate>=2?1:0,1],punta:()=>({ui:'#cassa'}),premio:{xp:50,st:3},
   pre:[['direttore','Seconda rata: diecimila euro a fine primavera. Non mi deluda.']],
   post:()=>S.debito.mancate>=1&&S.debito.pagate<2?[['nonno','Un’altra rata saltata… Mimmo, così ci rovini.']]:[['direttore','Puntuale anche quest’anno. Bene.']]},
- {id:'frant',cap:1,t:'Compra il frantoio di Michele',chk:()=>[lv('frantoio')||S.storia.flags.frantoioPerso?1:0,1],punta:()=>({ed:'frantoio'}),premio:{xp:100,st:5},
-  post:()=>lv('frantoio')?[['michele','Ecco le chiavi. Trattalo bene: ha fatto l’olio per tre generazioni.'],['carmine','Ti è andata bene, ragazzo. Ma la Murgia è lunga.'],['nonno','Il frantoio di Michele… nostro! Adesso l’olio lo facciamo noi, e lo facciamo meglio.']]:
-   [['michele','Mi dispiace, Mimmo… ho dato il frantoio a Don Carmine. Non potevo aspettare.'],['carmine','Da oggi le tue olive le moli da me. Al mio prezzo, ah ah!'],['nonno','Non piangerti addosso. Un frantoio te lo costruisci tu, più bello di quello.']]},
+ {id:'l5',cap:1,t:'Lista n. 5: batti Gina Pastore sui clienti contesi',...duello('gina'),punta:sfPunta('gina'),premio:{xp:80},
+  pre:[['gina','Ciao tesoro! Gina Pastore. Ho saputo che hai battuto Cosimo. Povero vecchio.'],['gina','Io però non gioco ai lavori: io vendo. Tre ristoranti cercano olio. Tre clienti: chi ne serve due, vince.'],['gina','Il tempo corre, tesoro. Io sono già in macchina.'],()=>{sfAvvia('gina');return BANQ}]},
+ {id:'rata3',cap:1,t:'Estingui il debito con la banca',chk:()=>[rataProssima()?0:1,1],punta:()=>({ui:'#cassa'}),premio:{xp:120,st:6},
+  pre:[['direttore','Una proposta: se estingue il mutuo in anticipo, chiudiamo la pratica e la masseria è libera. Le rate le trova toccando i suoi soldi, in alto.'],['nonno','Prima i debiti, Mimmo. Poi gli attrezzi nuovi. Così faceva mio padre.']],
+  post:[['direttore','Il debito è estinto. Le confesso… non ci avrei scommesso un euro. Complimenti.'],['nonno','Mimmo… la masseria è libera. È tua davvero, adesso.']]},
  {id:'scuot',cap:1,t:'Compra lo scuotitore (Negozio → Mezzi)',chk:()=>[mzLv('scuotitore')?1:0,1],punta:()=>({ui:'[data-act=negozio]'}),premio:{s:1500,xp:50,st:3},
-  pre:[['tonino','Padrone, una cosa. A mano, con le reti, ci mettiamo una vita a raccogliere.'],['tonino','Con uno scuotitore attaccato al trattore, l’albero lo scuoti in dieci secondi. Raccogliamo in metà tempo, e le olive arrivano fresche al frantoio.'],['nonno','E ricordati dei mezzi: il trattore e l’atomizzatore sono vecchi come me. Fagli la revisione in rimessa, prima che ti lascino a piedi.']],
+  pre:[['tonino','Capo, una cosa. A mano, con le reti, ci mettiamo una vita a raccogliere. E le gare con Cosimo le vinciamo per un pelo.'],['tonino','Con uno scuotitore attaccato al trattore, l’albero lo scuoti in dieci secondi. Raccogliamo in metà tempo, e le olive arrivano fresche al frantoio.'],['nonno','E ricordati dei mezzi: il trattore e l’atomizzatore sono vecchi come me. Fagli la revisione in rimessa, prima che ti lascino a piedi.']],
   post:[['tonino','Questo sì che è un bell’attrezzo. Quest’autunno vedrai che spettacolo.']]},
  {id:'petrosa',cap:1,t:'Compra l’Uliveto Petrosa (Negozio → Terreni)',chk:()=>[fz('C').mine?1:0,1],punta:()=>({campo:'C'}),premio:{xp:60,st:3},
-  pre:[['nonno','L’Uliveto Petrosa è in vendita: sei ettari di Coratina. Più olive, più olio, più soldi.'],['nonno','Ti serve il livello 4 e trentamila euro. Lavora sodo.']]},
- // CAPITOLO 3
+  pre:[['nonno','L’Uliveto Petrosa è in vendita: sei ettari di Coratina. Più olive, più olio, più forza contro i Malerba.'],['nonno','Ti serve il livello 4 e trentamila euro. Lavora sodo.']]},
+ // CAPITOLO 3 · Il pizzo
+ {id:'pizzo',cap:2,t:'Una visita di notte',chk:()=>[S.tr&&S.tr.pz.stato?1:0,1],punta:()=>null,premio:{xp:50,st:2},et:'Hai scelto',ico:['scudo','#2f4a6e'],ripeti:()=>[['avvocato','Allora? Ci ha pensato? Tremila a stagione, e nessuno le dà fastidio.',[['🚔 Vado dai Carabinieri',()=>pizzoScelta('denuncia')],['✋ Non pago nessuno',()=>pizzoScelta('rifiuta')],['💶 Pago, per stare tranquillo',()=>pizzoScelta('paga')]]]],
+  pre:[capBanner(2),['tonino','Capo… stanotte c’era una macchina scura ferma al cancello. Motore acceso, fari spenti.'],['avvocato','Buonasera. Non si disturbi, faccio presto. Lei è il giovane che fa parlare di sé. Cosimo, Gina… complimenti.'],['avvocato','Qui in zona, chi lavora tranquillo contribuisce. Tremila euro a stagione, e nessuno le dà fastidio.'],
+   ['avvocato','Gli ulivi bruciano facilmente, d’estate. I trattori pure. Sarebbe un peccato.',[['🚔 Vado dai Carabinieri',()=>pizzoScelta('denuncia')],['✋ Non pago nessuno',()=>pizzoScelta('rifiuta')],['💶 Pago, per stare tranquillo',()=>pizzoScelta('paga')]]]]},
+ {id:'l4',cap:2,t:'Lista n. 4: vendi meglio di Ruggiero in Borsa',...duello('ruggiero'),punta:sfPunta('ruggiero'),premio:{xp:100},
+  pre:[['ruggiero','Ehi, il ragazzo della Lista! Ti ricordi di me? Il prezzo, in Murgia, lo faccio io.'],['ruggiero','Ti propongo una sfida da commercianti: io compro olio a prezzo di borsa. Tu dimostrami che sai vendere meglio.'],['ruggiero','Vendi in Borsa sopra la mia soglia, prima che chiuda gli acquisti della stagione. Se ci riesci, il numero quattro è tuo.'],()=>{sfAvvia('ruggiero');return BANQ}]},
  {id:'vigna',cap:2,t:'Compra la Vigna Sant’Elia',chk:()=>[fz('F').mine?1:0,1],punta:()=>({campo:'F'}),premio:{xp:80,st:3},
-  pre:[()=>banner({tipo:'viola',icona:'🍷',titolo:'CAPITOLO 3',sotto:'Vino e ospiti',suono:'levelup'}),['lucia','Mimmo, ho un sogno: un agriturismo qui alla masseria. I turisti impazziscono per la Puglia!'],['lucia','Ma prima ci vuole il vino. La Vigna Sant’Elia è in vendita… pensaci.'],['direttore','E io le ricordo l’ultima rata: quindicimila euro, a fine primavera.']]},
+  pre:[['lucia','Mimmo, ho un sogno: un agriturismo qui alla masseria. I turisti impazziscono per la Puglia!'],['lucia','Ma prima ci vuole il vino. La Vigna Sant’Elia è in vendita… pensaci.']]},
  {id:'cantina',cap:2,t:'Costruisci la cantina',chk:()=>[lv('cantina')?1:0,1],punta:()=>({ed:'cantina'}),premio:{xp:60,st:2},pre:[['nonno','Senza cantina l’uva la svendi alla cantina sociale. Con la cantina fai il vino tuo.']]},
- {id:'rata3',cap:2,t:'Estingui il debito con la banca',chk:()=>[rataProssima()?0:1,1],punta:()=>({ui:'#cassa'}),premio:{xp:120,st:6},
-  post:[['direttore','Il debito è estinto. Le confesso… non ci avrei scommesso un euro. Complimenti.'],['nonno','Mimmo… la masseria è libera. È tua davvero, adesso.']]},
- {id:'vino',cap:2,t:'Fai 1.000 litri di vino',chk:()=>[c_('vino'),1000],punta:()=>({campo:'F'}),premio:{s:2000,xp:60,st:2}},
- {id:'agri',cap:2,t:'Costruisci l’agriturismo',chk:()=>[lv('agriturismo')?1:0,1],punta:()=>({ed:'agriturismo'}),premio:{xp:100,st:5},
+ // CAPITOLO 4 · Il tradimento
+ {id:'l3',cap:3,t:'Lista n. 3: vinci la Fiera contro i Dibenedetto (600 kg ⭐⭐⭐ al Sindaco)',...duello('pasquale'),punta:sfPunta('pasquale'),premio:{xp:150,st:5},
+  pre:[capBanner(3),['sindaco','Signor {nome}! La Fiera dell’olio premia il miglior extravergine della Murgia.'],['pasquale','I Dibenedetto vincono la Fiera da sei anni. Sei anni, ragazzo.'],['pasquale','Seicento chili a tre stelle, prima di noi. E la giuria… diciamo che ci conosce.'],['sindaco','Ehm. La giuria è imparzialissima. Seicento chili a tre stelle: chi li consegna per primo, vince.'],()=>{sfAvvia('pasquale');return BANQ}]},
+ {id:'vino',cap:3,t:'Fai 1.000 litri di vino',chk:()=>[c_('vino'),1000],punta:()=>({campo:'F'}),premio:{s:2000,xp:60,st:2}},
+ {id:'agri',cap:3,t:'Costruisci l’agriturismo',chk:()=>[lv('agriturismo')?1:0,1],punta:()=>({ed:'agriturismo'}),premio:{xp:100,st:5},
   post:[['lucia','I primi ospiti! Una coppia di Milano e una famiglia di Monaco. Ogni stagione pagano: tocca la bolla 💶 per incassare.']]},
- // CAPITOLO 4
- {id:'fiera',cap:3,t:'Vinci la Fiera: consegna 600 kg di olio ⭐⭐⭐ al Sindaco',chk:()=>[c_('ord_sindaco'),1],punta:()=>({ui:'[data-act=ordini]'}),premio:{s:10000,xp:150,st:8},
-  inizio:()=>{if(!S.ordini.some(o=>o.spec==='fiera'))S.ordini.unshift({id:'o'+(++S.ordId),chi:'sindaco',p:'olio',q:600,st:3,pay:9000,xp:120,stelle:3,scade:9999,spec:'fiera'})},
-  pre:[()=>banner({tipo:'viola',icona:'👑',titolo:'CAPITOLO 4',sotto:'Il re della Murgia',suono:'levelup'}),['sindaco','Signor '+'{nome}'+'! La Fiera dell’olio premia il miglior extravergine della Murgia.'],['sindaco','Mi porti seicento chili di olio a tre stelle. Il premio: diecimila euro e la fama!'],['carmine','Quest’anno vinco io, ragazzo. Come ogni anno.']],
-  post:[()=>banner({tipo:'oro',icona:'🏆',titolo:'Hai vinto la Fiera!',sotto:'Il tuo olio è il migliore della Murgia'}),['carmine','Impossibile… il mio olio è sempre stato il migliore…'],['nonno','Hai battuto Don Carmine a casa sua. Il nonno di mio nonno starebbe ballando.']]},
- {id:'m4',cap:3,t:'Porta la Masseria al livello 4',chk:()=>[lvM()>=4?1:0,1],punta:()=>({ed:'masseria'}),premio:{xp:150,st:5}},
- {id:'asta',cap:3,t:'Compra il Jazzo Grande all’asta',chk:()=>[fz('M').mine?1:0,1],punta:()=>({campo:'M'}),premio:{xp:200,st:8},
-  get pre(){return this._pre.concat(S.storia.flags.frantoioPerso&&!lv('frantoio')?[['michele','Mimmo… all’asta c’è anche il mio vecchio frantoio. Don Carmine l’aveva preso a me.'],['michele','Il giudice lo vende a quarantacinquemila euro. Riprendilo tu: tre generazioni di olio non possono finire così.'],()=>{S.storia.flags.frantoioAsta=1}]:[])},
-  _pre:[['direttore','Notizia: Don Carmine ha fatto il passo più lungo della gamba. È fallito.'],['direttore','Il Jazzo Grande va all’asta: venti ettari di ulivi secolari. Centocinquantamila euro.'],['carmine','…Ragazzo. Se proprio deve andare a qualcuno… meglio a te che alla banca.']]},
- {id:'re',cap:3,t:'Arriva a un patrimonio di € 500.000',chk:()=>[Math.max(0,patrimonio5()),500000],punta:()=>null,premio:{s:20000,xp:300,st:20},
-  post:[()=>banner({tipo:'viola',icona:'👑',titolo:'Re della Murgia',sotto:'Hai salvato e fatto grande la masseria del nonno',suono:'levelup'}),['nonno','Guardala, Mimmo. Tutta questa terra. Lo sapevo che ce l’avresti fatta.'],['nonno','Adesso è tua, e un giorno sarà di qualcun altro. Insegnagli a potare, eh.']]}];
-const capitolo=()=>{const q=Q[S.storia.q];return q?q.cap:4};
+ {id:'tradimento',cap:3,t:'Tonino deve dirti una cosa',chk:()=>[S.storia.flags.tradito?1:0,1],punta:()=>null,premio:{xp:60},et:'La verità',ico:['spada','#6a1a1a'],ripeti:()=>[['nico','Sì, il campione l’ho cambiato io. E adesso me ne vado con Rocco.'],()=>tradimento()],
+  pre:[['tonino','Capo. Ti devo dire una cosa che mi pesa sullo stomaco da tre anni.'],['tonino','La notte prima della Sfida dell’olio nuovo ero al frantoio di Michele, a scaricare. Ho visto Nico. Con Rocco Malerba.'],['tonino','Rocco gli ha dato una busta. E Nico gli ha dato una bottiglia. Col nastro.'],['nonno','Lo sapevo. Il nostro olio non ha mai saputo di riscaldo.'],['io','Nico. Dimmi che non è vero.'],['nico','…È vero.'],['nico','A Milano avevo debiti con gente brutta. Rocco li ha pagati. In cambio voleva solo una bottiglia. Una!'],['nico','Tu avevi la terra, il nonno, un nome. Io non avevo niente. Niente, Mimmo!'],['tonino','Ecco perché faceva il fattore gratis. Lo pagava Rocco, per sapere tutto di noi: i clienti, i prezzi, i campi.'],['nico','E adesso basta fingere. Rocco mi fa direttore commerciale dell’Oleificio Malerba. E Klaus, il tedesco… viene con me.'],()=>tradimento(),['tonino','Lascialo andare, capo. Il fattore lo faccio io, da oggi. Io non tradisco.'],['nonno','Chi tradisce un amico tradisce anche il padrone nuovo. Vedrai.']]},
+ {id:'l2',cap:3,t:'Lista n. 2: riprenditi Klaus, prima di Nico',...duello('nico'),punta:sfPunta('nico'),premio:{xp:200,st:5},
+  pre:[['klaus','Guten Tag. Situazione strana, ja? Nico mi offre olio Malerba. Lei mi offre il suo.'],['klaus','Io sono tedesco: decidono la qualità e la puntualità. Tre consegne a tre stelle. Chi arriva prima, prende il contratto.'],['nico','Non è personale, Mimmo. Sono affari.'],()=>{sfAvvia('nico');return BANQ}]},
+ // CAPITOLO 5 · Il re della Murgia
+ {id:'m4',cap:4,t:'Porta la Masseria al livello 4',chk:()=>[lvM()>=4?1:0,1],punta:()=>({ed:'masseria'}),premio:{xp:150,st:5},
+  pre:[capBanner(4),['nonno','Hai battuto cinque Signori dell’olio. Ne manca uno. Ma per affrontare Rocco ci vuole un’azienda grande davvero.'],['nonno','Ingrandisci la masseria: più campi, più squadre, più olio.']]},
+ {id:'operazione',cap:4,t:'Operazione «Ulivo nero»',chk:()=>[S.storia.flags.operazione?1:0,1],punta:()=>null,premio:{xp:80,st:3},et:'Giustizia',ico:['scudo','#2f4a6e'],ripeti:()=>linesOperazione(),
+  get pre(){return linesOperazione()}},
+ {id:'mercato',cap:4,t:'Il mercato lo fai tu: trattieni o svendi l’olio (Azienda)',chk:()=>[S.storia.flags.mercatoUsato?1:0,1],punta:()=>({ui:'[data-act=azienda]'}),premio:{xp:80,st:3},ripeti:()=>S.tr.mkt?[]:[()=>{S.tr.mkt=1;save();return BANQ}],
+  pre:[['ruggiero','Ragazzo, il tuo olio ormai pesa. Quando vendi tu, il prezzo si muove. Lo senti?'],['ruggiero','Te lo insegno io, che è il mio mestiere. Puoi trattenere l’olio: se manca, il prezzo sale. Oppure puoi svendere: e chi vende caro, come i Malerba, resta col magazzino pieno.'],()=>{initTr();S.tr.mkt=1;save();return BANQ},['ruggiero','Lo trovi in Azienda, sotto «Il mercato». Usalo con la testa: è un’arma.']]},
+ {id:'l1',cap:4,t:'Lista n. 1: batti Rocco Malerba nella guerra dell’olio',...duello('rocco'),punta:sfPunta('rocco'),premio:{xp:300,st:10},
+  pre:[['rocco','Allora sei arrivato in cima. Bravo, contadino. Hai battuto vecchi, signore e traditori.'],['rocco','Ma io non sono la Lista. Io sono il mercato. Un terzo dell’olio della Murgia passa dai Malerba.'],['rocco','Vuoi il frantoio? Vendi più olio di me in un anno. Se ci riesci… ma non ci riesci.'],()=>{sfAvvia('rocco');return BANQ}]},
+ {id:'riscatto',cap:4,t:'Riprenditi il frantoio all’asta (tocca il frantoio)',chk:()=>[S.storia.flags.riscatto?1:0,1],punta:()=>({ed:'frantoio'}),premio:{xp:300,st:10},et:'Le chiavi tornano a casa',ico:['chiave','#b8860b'],ripeti:()=>S.storia.flags.astaFrantoio?[]:[()=>{S.storia.flags.astaFrantoio=1;save();return BANQ}],
+  pre:[['direttore','Notizia: l’Oleificio Malerba non paga più nessuno. Fornitori, operai… e la banca. Cioè me.'],['direttore','Il frantoio che era di Michele va all’asta. Base: ottantamila euro. Lei è interessato, immagino.'],['michele','Mimmo… le mie chiavi. Riportale a casa.'],()=>{S.storia.flags.astaFrantoio=1;if(lv('frantoio'))S.storia.flags.riscatto=1;save();return BANQ}]},
+ {id:'asta',cap:4,t:'Compra il Jazzo Grande all’asta',chk:()=>[fz('M').mine?1:0,1],punta:()=>({campo:'M'}),premio:{xp:200,st:8},
+  pre:[['direttore','Ultima notizia: anche Don Carmine ha fatto il passo più lungo della gamba. Il Jazzo Grande va all’asta: venti ettari di ulivi secolari. Centocinquantamila euro.'],['carmine','…Ragazzo. Se proprio deve andare a qualcuno… meglio a te che alla banca.'],['carmine','Mio figlio voleva vincere sempre. Tu volevi fare l’olio. Avevi ragione tu.']]},
+ {id:'re',cap:4,t:'Arriva a un patrimonio di € 500.000',chk:()=>[Math.max(0,patrimonio5()),500000],punta:()=>null,premio:{s:20000,xp:300,st:20},
+  post:[()=>banner({tipo:'viola',ico:['corona','#b8860b'],titolo:'Re della Murgia',sotto:'Hai salvato e fatto grande la masseria del nonno',suono:'levelup'}),['nonno','Guardala, Mimmo. Tutta questa terra. Lo sapevo che ce l’avresti fatta.'],['michele','La prima bottiglia di olio nuovo è arrivata. La tengo sul comodino. Non la apro: è troppo bella.'],['nonno','Adesso è tua, e un giorno sarà di qualcun altro. Insegnagli a potare, eh. E a non fidarsi di chi chiude le bottiglie col nastro.']]}];
+const capitolo=()=>{const q=Q[S.storia.q];return q?q.cap:5};
 function assumiTonino(){if(S.tonino)return;S.tonino=1;sfx('chime');banner({tipo:'oro',icona:'👨‍🌾',titolo:'Tonino è nella squadra!',sotto:'Ora puoi fare due lavori insieme',dur:2600});save()}
 /* gli obiettivi lunghi, sempre visibili sotto la missione */
 function obiettivoLungo(){const r=rataProssima();const cap=capitolo();
- if(cap===1&&!lv('frantoio')&&!S.storia.flags.frantoioPerso&&S.storia.flags.frantoio){const m=Math.max(0,(S.anno===2?3:-1)-S.st);return{t:`🏭 Frantoio € 30.000`,s:m?`${m+1} stagioni`:'entro questa stagione!',urg:m<1}}
  if(r){const n=stagioniA(r);return{t:`🏦 Rata ${eur(r.imp)}`,s:n<=0?'scade a fine stagione!':n===1?'manca 1 stagione':`mancano ${n} stagioni`,urg:n<=0}}
- if(cap===3)return{t:'👑 Patrimonio € 500.000',s:keur(patrimonio5())};return null}
+ if(cap>=4)return{t:'👑 Patrimonio € 500.000',s:keur(patrimonio5())};return null}
 /* il titolo della missione quando è compiuta: al passato, come una medaglia */
-const FATTO={racc:'Le prime olive',olio:'Il primo olio',lucia:'Lucia è una tua cliente',semina:'Il grano è seminato',inverno:'Il primo inverno',tonino:'Tonino è in squadra',rata:'Prima rata pagata',anno:'Il primo anno è finito',mag:'Magazzino più grande',ovile:'L’ovile è pronto',rata2:'Seconda rata pagata',frant:'Il frantoio è tuo',scuot:'Lo scuotitore è tuo',petrosa:'L’Uliveto Petrosa è tuo',vigna:'La vigna è tua',cantina:'La cantina è pronta',rata3:'Debito estinto',vino:'Mille litri di vino',agri:'L’agriturismo è aperto',fiera:'Hai vinto la Fiera',m4:'Masseria al livello 4',asta:'Il Jazzo Grande è tuo',re:'Re della Murgia'};
+const FATTO={racc:'Le prime olive',olio:'Il primo olio',sfida:'Il frantoio è perduto',lucia:'Lucia è una tua cliente',semina:'Il grano è seminato',inverno:'Il primo inverno',tonino:'Tonino è in squadra',rata:'Prima rata pagata',anno:'Il primo anno è finito',nome:'L’azienda ha un nome',lista:'Conosci la Lista',l6:'Cosimo è battuto',mag:'Magazzino più grande',ovile:'L’ovile è pronto',rata2:'Seconda rata pagata',l5:'Gina è battuta',scuot:'Lo scuotitore è tuo',petrosa:'L’Uliveto Petrosa è tuo',pizzo:'Hai fatto la tua scelta',l4:'Ruggiero è battuto',vigna:'La vigna è tua',cantina:'La cantina è pronta',rata3:'Debito estinto',l3:'Hai vinto la Fiera',vino:'Mille litri di vino',agri:'L’agriturismo è aperto',tradimento:'Hai saputo la verità',l2:'Nico è battuto',m4:'Masseria al livello 4',operazione:'Il clan è in manette',mercato:'Il prezzo lo fai tu',l1:'Rocco è battuto',riscatto:'Il frantoio è tornato a casa',asta:'Il Jazzo Grande è tuo',re:'Re della Murgia'};
 /* il motore della storia: controlla la missione corrente ogni tanto */
 let STORIA_OK=0;
-function evento(tipo,d){if(tipo==='lavoro')S.c['lav_'+d.lav]=(S.c['lav_'+d.lav]||0)+1;
- if(tipo==='stagione'){// scadenza del frantoio
-  if(S.storia.flags.frantoio&&!lv('frantoio')&&!S.storia.flags.frantoioPerso&&S.anno>=3){S.storia.flags.frantoioPerso=1;S.ed.frantoio=0}
+function evento(tipo,d){if(tipo==='lavoro')S.c['lav_'+d.lav]=(S.c['lav_'+d.lav]||0)+1;trEvento(tipo,d);
+ if(tipo==='stagione'){
   if(!S.storia.flags.klaus&&S.ordini.some(o=>o.chi==='klaus')){S.storia.flags.klaus=1;dialogo([['klaus','Guten Tag! Klaus, importo olio in Germania. Solo tre stelle, ja? Ma pago molto, molto bene.']])}
   if(S.soldi<0&&!S.storia.flags.rosso){S.storia.flags.rosso=1;dialogo([['direttore','Vedo che il conto è in rosso. Ogni stagione le costa il 5% di interessi. E se va troppo sotto… sa come finisce.']])}}
  STORIA_OK=0}
 function controllaStoria(){if(!S||S.finita||DLG||DLGRUN||!S.started)return;const q=Q[S.storia.q];if(!q)return;
+ const SK=S.storia.skip&&S.storia.skip[q.id];if(SK&&!S.storia.visti[q.id])S.storia.visti[q.id]=1;
  if(!S.storia.visti[q.id]){if(q.st!=null&&q.st!==S.st&&!q.pre)return;if(q.st!=null&&q.st!==S.st)return;S.storia.visti[q.id]=1;save();const go=()=>{if(q.inizio)q.inizio();const t=q.punta&&q.punta();if(t&&t.campo)vaiSu(t.campo);else if(t&&t.ed)vaiSu('e:'+t.ed);save()};if(q.pre)dialogo(q.pre).then(go);else go();return}
  const[a,b]=q.chk();if(a<b)return;
- S.storia.q++;const nx=Q[S.storia.q];sfx('fanfare');
- const tit=FATTO[q.id]||togliEmoji(q.t);banner({tipo:'missione',ico:['check','#4f7a2e'],etichetta:'Missione compiuta',titolo:tit,sotto:nx?'Prossima: '+togliEmoji(nx.t):''});forziere(q.premio,tit,q.chi||(q.pre&&Array.isArray(q.pre[0])?q.pre[0][0]:(Array.isArray(q.pre&&q.pre[1])?q.pre[1][0]:'nonno')));
+ S.storia.q++;const nx=Q[S.storia.q];if(SK){save();return}sfx('fanfare');
+ const tit=FATTO[q.id]||togliEmoji(q.t);banner({tipo:'missione',ico:q.ico||['check','#4f7a2e'],etichetta:q.et||'Missione compiuta',titolo:tit,sotto:nx?'Prossima: '+togliEmoji(nx.t):''});forziere(q.premio,tit,q.chi||(q.pre&&Array.isArray(q.pre[0])?q.pre[0][0]:(Array.isArray(q.pre&&q.pre[1])?q.pre[1][0]:'nonno')));
  const post=typeof q.post==='function'?q.post():q.post;const dopo=()=>{if(nx&&nx.cap!==q.cap){S.check=null;const c=JSON.parse(JSON.stringify(S));delete c.check;S.check=JSON.stringify(c)}save()};
  if(post)BANQ.then(()=>dialogo(post)).then(dopo);else dopo();save()}
 /* ---------- i dialoghi: ritratto grande, testo che scorre, scelte ---------- */
@@ -1343,7 +1432,7 @@ function dialogo(righe){return new Promise(res=>{DLGQ.push({righe:righe.slice(),
 async function prossimoDlg(){const x=DLGQ.shift();if(!x){DLG=null;DLGRUN=false;$('#dlg').className='';return}DLGRUN=true;if(!TURBO())await BANQ;DLG=x;
  for(let i=0;i<x.righe.length;i++){const r=x.righe[i];if(typeof r==='function'){x.fn=1;$('#dlg').className='';await r();x.fn=0;continue}if(TURBO()){(S.storia.pg=S.storia.pg||{})[r[0]]=1;if(r[2]){const e=r[2][0][1]();if(e&&e.length)x.righe.splice(i+1,0,...e)}continue}const extra=await mostraRiga(r);if(extra&&extra.length)x.righe.splice(i+1,0,...extra)}
  DLG=null;$('#dlg').className='';x.res();setTimeout(prossimoDlg,TURBO()?0:120)}
-function mostraRiga([chi,testo,scelte]){return new Promise(res=>{const P=PG[chi]||PG.nonno,d=$('#dlg');(S.storia.pg=S.storia.pg||{})[chi]=1;testo=testo.replace('{nome}',S.nome);
+function mostraRiga([chi,testo,scelte]){return new Promise(res=>{const P=PG[chi]||PG.nonno,d=$('#dlg');(S.storia.pg=S.storia.pg||{})[chi]=1;testo=testo.replace(/\{nome\}/g,S.nome).replace(/\{az\}/g,S.azienda||'La masseria');
  d.className='on';d.innerHTML=`<div class="dsc"></div><div class="dw"><div class="dpor parla" style="--c:${P.c}">${volto(chi)}</div><div class="dbox"><div class="dname" style="background:${P.c}">${P.n}</div><div class="dtxt"></div><div class="dsce"></div><div class="dnext">▼</div></div></div>`;
  const tx=d.querySelector('.dtxt'),sc=d.querySelector('.dsce');let i=0,fin=false;sfx('tap');
  const tick=setInterval(()=>{i+=2;tx.textContent=testo.slice(0,i);if(i%6===0)sfx('tick');if(i>=testo.length){clearInterval(tick);finito()}},28);
@@ -1401,6 +1490,14 @@ const VOLTI={
  ispettore:{pelle:'#d9a67e',capelli:'#3a3632',stile:'corti',occhi:'#3a3a3a',eta:2,baffi:'neri',abito:'giacca',c1:'#2f3b4a',c2:'#eef0f2',cra:'#1e2a3a'},
  tecnica:{pelle:'#cf9a74',capelli:'#5a3a22',stile:'crocchia',occhi:'#3f5a2a',eta:0,donna:1,labbra:'#b0544a',abito:'altavis',c1:'#2f8a4a',c2:'#8a9a8a'},
  caporale:{pelle:'#c48a60',capelli:'#151210',stile:'indietro',occhi:'#2a1c12',eta:1,baffi:'neri',stretti:1,abito:'polo',c1:'#2a2a2a',c2:'#1a1a1a'},
+ rocco:{pelle:'#d7a47c',capelli:'#141210',stile:'indietro',occhi:'#2a1c12',eta:0,occhiali:'sole',barba:'corta',bc:'#1a1614',stretti:1,abito:'giacca',c1:'#1b1d22',c2:'#3a3f48',cra:'#8a1c22'},
+ nico:{pelle:'#d9a27a',capelli:'#3a2616',stile:'ciuffo',occhi:'#5a3a1e',eta:0,abito:'polo',c1:'#2f6aa8',c2:'#24578c',lentiggini:1},
+ cosimo:{pelle:'#c98c62',capelli:'#bdb8b0',stile:'stempiato',occhi:'#3a2a1a',eta:2,largo:1,baffi:'grigi',abito:'quadri',c1:'#3d5a2e',c2:'#2a3a20',cappello:'coppola',cc:'#4a4036',sop:'#bdb8b0'},
+ gina:{pelle:'#e8b896',capelli:'#7a2a1a',stile:'ricci',occhi:'#3a5a2a',eta:1,donna:1,labbra:'#c2304a',orecchini:1,abito:'camicia',c1:'#f2e6d0',c2:'#d8c8a8'},
+ pasquale:{pelle:'#cc9a72',capelli:'#2a2420',stile:'corti',occhi:'#3a2a1a',eta:2,baffi:'neri',largo:1,abito:'giacca',c1:'#5a3a22',c2:'#efe6d6',cra:'#2a4a2a'},
+ avvocato:{pelle:'#d8aa86',capelli:'#9a9690',stile:'indietro',occhi:'#2a2a2a',eta:2,occhiali:'sottili',stretti:1,abito:'giacca',c1:'#2a2a30',c2:'#f4f4f4',cra:'#3a1218',sop:'#9a9690'},
+ maresciallo:{pelle:'#cf9c74',capelli:'#2a2622',stile:'corti',occhi:'#3a2a1a',eta:1,baffi:'neri',abito:'giacca',c1:'#151a28',c2:'#f2f2f2',cra:'#151a28',cappello:'berretto',cc:'#151a28'},
+ chef:{pelle:'#d8a47a',capelli:'#2a2420',stile:'corti',occhi:'#3a2a1a',eta:1,baffi:'neri',abito:'grembiule',c1:'#f4f4f4',c2:'#3a3a3a'},
  io:{pelle:'#deaa80',capelli:'#2e2118',stile:'ciuffo',occhi:'#4a2e1a',eta:0,barba:'corta',bc:'#2e2118',abito:'camicia',c1:'#e9e4d8',c2:'#cfc8b8'}};
 let RIDV=0;
 const scur=(h,k)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'#'+[n>>16&255,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
@@ -1470,7 +1567,8 @@ function ritratto(chi){const V=VOLTI[chi]||VOLTI.nonno,id='r'+(++RIDV),p=V.pelle
  if(V.cappello==='casco')o+=`<path d="M48 82 C46 44 74 26 100 26 C128 26 156 44 152 82Z" fill="${V.cc}"/><path d="M40 82 C60 76 140 76 160 82 C150 90 50 90 40 82Z" fill="${scur(V.cc,.82)}"/><path d="M96 28 L104 28 L106 80 L94 80Z" fill="${scur(V.cc,1.1)}"/><ellipse cx="80" cy="48" rx="16" ry="8" fill="#fff" opacity=".3"/>`;
  if(V.cappello==='berretto')o+=`<path d="M50 84 C48 50 74 32 102 32 C130 32 152 50 150 82 C130 72 76 72 50 84Z" fill="${V.cc}"/><path d="M56 82 C70 74 120 70 150 78 C160 82 168 90 160 94 C140 86 96 84 56 82Z" fill="${scur(V.cc,.75)}"/>`;
  // occhiali
- if(V.occhiali)o+=V.occhiali==='tondi'?`<circle cx="80" cy="96" r="13" fill="#bfe0ff" fill-opacity=".12" stroke="#3a2a1a" stroke-width="2"/><circle cx="120" cy="96" r="13" fill="#bfe0ff" fill-opacity=".12" stroke="#3a2a1a" stroke-width="2"/><path d="M93 95 C97 92 103 92 107 95" stroke="#3a2a1a" stroke-width="2" fill="none"/>`:`<rect x="66" y="88" width="28" height="17" rx="5" fill="#bfe0ff" fill-opacity=".12" stroke="#7a7a7a" stroke-width="1.6"/><rect x="106" y="88" width="28" height="17" rx="5" fill="#bfe0ff" fill-opacity=".12" stroke="#7a7a7a" stroke-width="1.6"/><path d="M94 94 L106 94" stroke="#7a7a7a" stroke-width="1.6"/>`;
+ if(V.occhiali==='sole')o+=`<path d="M64 90 Q64 86 69 86 L92 87 Q96 88 95 93 L93 101 Q91 107 84 107 L74 107 Q66 106 65 99 Z" fill="#15181c" stroke="#c9a94a" stroke-width="1.4"/><path d="M136 90 Q136 86 131 86 L108 87 Q104 88 105 93 L107 101 Q109 107 116 107 L126 107 Q134 106 135 99 Z" fill="#15181c" stroke="#c9a94a" stroke-width="1.4"/><path d="M95 91 Q100 88 105 91" stroke="#c9a94a" stroke-width="1.6" fill="none"/><path d="M70 89 L80 89" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><path d="M112 89 L122 89" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>`;
+ else if(V.occhiali)o+=V.occhiali==='tondi'?`<circle cx="80" cy="96" r="13" fill="#bfe0ff" fill-opacity=".12" stroke="#3a2a1a" stroke-width="2"/><circle cx="120" cy="96" r="13" fill="#bfe0ff" fill-opacity=".12" stroke="#3a2a1a" stroke-width="2"/><path d="M93 95 C97 92 103 92 107 95" stroke="#3a2a1a" stroke-width="2" fill="none"/>`:`<rect x="66" y="88" width="28" height="17" rx="5" fill="#bfe0ff" fill-opacity=".12" stroke="#7a7a7a" stroke-width="1.6"/><rect x="106" y="88" width="28" height="17" rx="5" fill="#bfe0ff" fill-opacity=".12" stroke="#7a7a7a" stroke-width="1.6"/><path d="M94 94 L106 94" stroke="#7a7a7a" stroke-width="1.6"/>`;
  return`<svg class="vol" viewBox="16 20 168 168" xmlns="http://www.w3.org/2000/svg">${o}</svg>`}
 const RCACHE={};const volto=k=>RCACHE[k]||(RCACHE[k]=ritratto(k));
 /* ============ 18) LE GRANE: i problemi veri di un'azienda agricola, che crescono con te ============
@@ -1484,7 +1582,7 @@ function dimAz(){const ha=tuoi().reduce((a,f)=>a+f.ha,0),sq=squadreBase(),ed=Obj
 function taglia(){if(!S)return 1;const p=dimAz().p;return p<30?1:p<55?2:p<90?3:4}
 const press=()=>1+.18*(taglia()-1)+.04*Math.min(8,S.anno-1);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const squadreBase=()=>1+(S.tonino?1:0)+lv('alloggi'),squadreDip=()=>squadreBase()-1,haDipendenti=()=>squadreDip()>0;
+const squadreBase=()=>1+(S.tonino?1:0)+lv('alloggi')+(S.tr&&S.tr.nico===2?1:0),squadreDip=()=>squadreBase()-1,haDipendenti=()=>squadreDip()>0;
 function squadreFuori(){if(!S||!S.gr)return 0;const O=S.gr.op;return(O.sciop===S.stTot?squadreDip():0)+(O.fuori&&O.fuoriFino>=S.stTot?O.fuori:0)+(O.dim||0)}
 const moraleK=()=>S.gr&&haDipendenti()&&S.gr.op.mor<40?1.25:1;
 function initGr(){if(!S)return;if(!S.gr)S.gr={att:[],id:0,viste:{},boll:{},voci:[],vid:0,auto:1,fisco:0,op:{mor:72,dvr:0,form:0,pat:0,aum:0,fuori:0,fuoriFino:-1,sciop:-1,dim:0},xy:{on:0},crediti:[],log:[],ce:{ric:0,cost:0,agri:0,ct:0},recinti:{},reg:0,tele:0,fv:0,soc:0,lavSq:0,ultPaghe:0,taglia:1,opDa:999,nuove:0};
@@ -1615,7 +1713,7 @@ const GR={
   crea:()=>({}),
   testo:()=>`Sei diventato grande. Come ditta individuale paghi l’IRPEF a scaglioni, fino al 43%, su gran parte dell’utile. Una società agricola paga l’IRES al 24%, ma servono notaio, bilancio e più carte.`,
   sc:()=>[{id:'si',t:'Fai la società agricola',s:'Notaio € 3.500, poi € 1.500 l’anno di bilancio',c:3500},{id:'no',t:'Resto ditta individuale',s:'Te lo richiedo il prossimo anno'}],
-  fai:s=>{if(s==='si'){S.gr.soc=1;return'✍️ Nasce la Società Agricola Masseria del Nonno'}S.gr.socNo=S.anno;return null},scade:()=>{S.gr.socNo=S.anno;return null},dur:1},
+  fai:s=>{if(s==='si'){S.gr.soc=1;return`✍️ Nasce la Società Agricola ${S.azienda||'Masseria del Nonno'}`}S.gr.socNo=S.anno;return null},scade:()=>{S.gr.socNo=S.anno;return null},dur:1},
  xyInfetta:{t:'Xylella: pianta infetta',ico:['xylella','#8a3a2a'],chi:'tecnica',q:'xylella',
   testo:d=>`Il monitoraggio ha trovato una pianta positiva a ${campo(d.f).nome}. Per legge va estirpata, insieme alle piante ospiti nei 50 metri intorno.`,
   sc:d=>{const f=campo(d.f);return[{id:'reimp',t:'Estirpa e reimpianta',s:'Varietà tolleranti (Leccino, FS-17): recuperi in qualche anno',c:Math.round(f.ha*1500)},{id:'est',t:'Estirpa e basta',s:`Perdi il ${Math.round(d.p*100)}% degli alberi del campo`,c:Math.round(f.ha*250)},{id:'no',t:'Non fare niente',s:'Estirpazione d’ufficio e multa'}]},
@@ -1700,7 +1798,7 @@ function grInizio(){initGr();const G=S.gr;G.lavPrev=G.lavSq||0;G.lavSq=0;G.nuove
  if(G.boll.mosca&&!G.viste.mosca){G.viste.mosca=1;if(!TURBO())dialogo([['nonno','D’estate c’è lei: la mosca dell’olivo. Piccola, testa rossa, occhi verdi. Buca l’oliva e ci lascia l’uovo; il verme si mangia la polpa.'],['nonno','Le olive bucate fanno un olio acido: da extravergine diventa vergine, o lampante. Tre stelle, due, una.'],['nonno',`Ho guardato le trappole: ${G.boll.mosca.inf} olive punte su cento. Sopra dieci si tratta, senza discutere.`]])}
  xyInizio();fiscoInizio();
  // i crediti che arrivano (e qualche cliente che non paga)
- G.crediti=G.crediti.filter(c=>{if(c.quando>S.stTot)return true;if(!c.sicuro&&Math.random()<.07*press()){nuovaGrana('insolvente',{imp:c.imp,chi:c.chi},S.stTot,1);return false}incassa(c.imp,c.chi==='Parco dell’Alta Murgia'?'indennizzi':'ordini');toast(`💶 ${c.chi} ha pagato ${eur(c.imp)}`);return false});
+ G.crediti=G.crediti.filter(c=>{if(c.quando>S.stTot)return true;if(!c.sicuro&&Math.random()<.07*press()){nuovaGrana('insolvente',{imp:c.imp,chi:c.chi},S.stTot,1);return false}incassa(c.imp,c.chi==='Parco dell’Alta Murgia'||c.chi==='Fondo di solidarietà'?'indennizzi':'ordini');toast(`💶 ${c.chi} ha pagato ${eur(c.imp)}`);return false});
  // il rinnovo del contratto degli operai, ogni tre anni
  if(haDipendenti()&&S.st===1&&S.anno>=3&&S.anno%3===0&&G.contrAnno!==S.anno){G.contrAnno=S.anno;G.op.aum+=.03;if(!TURBO())setTimeout(()=>toast('✍️ Nuovo contratto provinciale: paghe degli operai +3%'),1500)}
  // il morale si muove da solo, e se crolla arrivano scioperi e dimissioni
@@ -1815,10 +1913,10 @@ const SQUADRE=[null,
  {n:'La squadra di Rosaria',p:[['Rosaria','#b04a7a',1,'fazzoletto','#e8dcc0'],['Anna','#d9822b',0,'fazzoletto','#3a5a8a'],['Michela','#5a7aa8',2,'paglia']]},
  {n:'La squadra di Ion',p:[['Ion','#7a5a3a',0,'berretto','#4a4a4a'],['Mihai','#3a7a6a',0,null],['Bogdan','#a83a3a',1,'coppola','#2a2a2a']]},
  {n:'La squadra di Amadou',p:[['Amadou','#2f6a9e',5,'berretto','#c8a03a'],['Ibrahima','#d0a020',4,null],['Sekou','#6a3a8a',5,'paglia']]}];
-const DITTA={n:'La ditta di Ruggiero',p:[['Franco','#5a5a5a',1,'berretto','#2a2a2a',1],['Luigi','#4a5a6a',2,null,null,1],['Saverio','#5a4a3a',1,'berretto','#a83a3a',1],['Cosimo','#3a4a3a',3,null,null,1]]};
+const DITTA={n:'La ditta di Ruggiero',p:[['Franco','#5a5a5a',1,'berretto','#2a2a2a',1],['Luigi','#4a5a6a',2,null,null,1],['Saverio','#5a4a3a',1,'berretto','#a83a3a',1],['Gianni','#3a4a3a',3,null,null,1]]};
 const NONNO_W=['Nonno Vito','#7a6a58',0,'coppola','#3b3a36'];
 function membri(t){if(t.k==='ct')return DITTA.p;const L=S.task.filter(x=>x.k==='sq'&&ORA()<x.fine).sort((a,b)=>parseInt(a.id.slice(1))-parseInt(b.id.slice(1))),i=Math.max(0,L.indexOf(t));
- if(i===0)return[[S.nome||'Mimmo','#eeeae0',1,null],...(S.tonino?[['Tonino','#3f7fbf',2,'coppola','#3a3a3a'],['Peppe','#c0392b',1,'paglia']]:[NONNO_W])];return SQUADRE[1+(i-1)%3].p}
+ if(i===0)return[[S.nome||'Mimmo','#eeeae0',1,null],...(S.tonino?[['Tonino','#3f7fbf',2,'coppola','#3a3a3a'],['Peppe','#c0392b',1,'paglia']]:[NONNO_W]),...(S.tr&&S.storia.flags.rocco&&(S.tr.nico===0||S.tr.nico===2)?[['Nico','#2f6aa8',1,null]]:[])];return SQUADRE[1+(i-1)%3].p}
 /* ---------- oggetti di campagna ---------- */
 const mReteQ=(()=>{const m=new Mesh(),c=hex('#34502f'),d=hex('#22341f');m.box(0,0,0,6.6,.02,6.6,c);for(let i=-3;i<=3;i+=1.1){m.box(i,.012,0,.04,.012,6.6,d);m.box(0,.012,i,6.6,.012,.04,d)}m.box(0,.02,-3.3,6.7,.05,.08,hex('#d8c07a'));m.box(0,.02,3.3,6.7,.05,.08,hex('#d8c07a'));return m.up()})();
 const mMucchio=(()=>{const m=new Mesh();m.blob(0,.06,0,.7,.2,.6,hex('#3a2a40'),6,.35,3);m.blob(.2,.12,.1,.4,.14,.35,hex('#4a5a2a'),5,.3,4);return m.up()})(),
@@ -1958,7 +2056,7 @@ function shAssaggio(){const A=ASSAGGIO||{st:3,kg:0},P=PROFILO[A.st]||PROFILO[3];
 /* ---------- le annate: ogni anno lascia un ricordo ---------- */
 function annata(){if(!S.annata||S.annata.anno!==S.anno)S.annata={anno:S.anno,olive:0,olio:0,st:[],tag:{}};return S.annata}
 const segna=t=>{if(S&&S.started)annata().tag[t]=1};
-const TITOLI=[['xylella','L’anno della Xylella','Abbiamo perso alberi che erano qui da secoli. Si ripianta, e si va avanti.'],['grandine','L’anno della grandine','Il cielo si è preso una parte. Il resto ce lo siamo guadagnato.'],['furto','L’anno dei ladri','Qualcuno ha raccolto quello che non aveva seminato.'],['mosca','L’anno della mosca','Le olive bucate fanno l’olio triste. L’anno prossimo, trappole prima.'],['frantoio','L’anno del frantoio','Il primo olio fatto con le macine nostre. Michele piangeva.'],['manipulite','L’anno delle mani pulite','Abbiamo detto di no al caporale. Ne vado fiero.'],['record','L’anno del record','Mai visto tanto olio uscire da questa terra.']];
+const TITOLI=[['tradimento','L’anno del tradimento','Un amico ha venduto il nostro olio. Ma la terra non tradisce.'],['sfida','L’anno della sfida','Ci hanno preso il frantoio di Michele. Ce lo riprenderemo.'],['xylella','L’anno della Xylella','Abbiamo perso alberi che erano qui da secoli. Si ripianta, e si va avanti.'],['vandali','L’anno della paura','Ci hanno tagliato gli ulivi e bruciato il trattore. Siamo ancora qui.'],['protesta','L’anno della piazza','Siamo andati a Bari con i trattori. Ci hanno sentito.'],['grandine','L’anno della grandine','Il cielo si è preso una parte. Il resto ce lo siamo guadagnato.'],['furto','L’anno dei ladri','Qualcuno ha raccolto quello che non aveva seminato.'],['mosca','L’anno della mosca','Le olive bucate fanno l’olio triste. L’anno prossimo, trappole prima.'],['frantoio','L’anno del frantoio','Il primo olio fatto con le macine nostre. Michele piangeva.'],['manipulite','L’anno delle mani pulite','Abbiamo detto di no al caporale. Ne vado fiero.'],['record','L’anno del record','Mai visto tanto olio uscire da questa terra.']];
 function chiudiAnnata(){const A=S.annata;if(!A||A.anno>=S.anno)return;S.annate=S.annate||[];const max=S.annate.reduce((m,x)=>Math.max(m,x.olio),0);if(A.olio>0&&A.olio>max&&S.annate.length)A.tag.record=1;
  const T=TITOLI.find(x=>A.tag[x[0]])||[null,'Un anno di lavoro','Niente di speciale. Cioè: tutto speciale, come ogni anno.'];S.annate.push({anno:A.anno,olive:A.olive,olio:A.olio,st:A.st.length?Math.round(A.st.reduce((a,b)=>a+b,0)/A.st.length):0,t:T[1],r:T[2]});S.annata=null}
 /* ---------- i racconti del nonno: d'inverno, quando si sta vicino al fuoco ---------- */
@@ -1981,6 +2079,284 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(a==='racconto'){e.stopPropagation();const r=RACCONTI[+b.dataset.v];if(r){chiudi();musica('nonno');dialogo(r.r)}return}
  if(a==='guarda'){e.stopPropagation();if(GMODE){GMODE=null;S.cam.d=60;sfx('whoosh');return}const t=S.task.find(x=>x.id===b.dataset.v);if(!t)return;const f=campo(t.f),w=t._w&&t._w[0];S.sel=f.id;S.cam.x=w?w[0]:(f.x0+f.x1)/2;S.cam.z=w?w[1]:(f.z0+f.z1)/2;S.cam.d=13;GMODE={id:t.id,t0:performance.now()};sfx('whoosh')}},true);
 cv.addEventListener('pointerdown',()=>{GMODE=null});
+/* ============ 13b) LA TRAMA: Rocco e la Lista, il nome, il fattore, il pizzo, il tradimento, il mercato ============ */
+function initTr(){if(!S)return;if(!S.tr)S.tr={};const T=S.tr;
+ const def={lista:{},sf:null,fat:{on:0,chi:null,racc:0},pz:{stato:null,da:0,vig:0,danni:0,n:0},nico:0,marchio:0,storico:0,vk:0,vh:[],rq:.3,trat:-9,sv:-9,molR:.22,chiuso:-9,bon:null,bonP:null,prot:-9,klausNo:0,mkt:0};
+ Object.keys(def).forEach(k=>{if(T[k]==null)T[k]=JSON.parse(JSON.stringify(def[k]))});if(S.azienda==null)S.azienda=''}
+const FL=()=>S.storia.flags;
+/* ---------- un cartello sopra tutto: la giuria, le carte, il nome ---------- */
+function ovl(html,cls){const o=$('#ovl');o.className='on '+(cls||'');o.innerHTML=html;return o}
+function ovlVia(){const o=$('#ovl');o.className='via';setTimeout(()=>{if(o.className==='via'){o.className='';o.innerHTML=''}},260)}
+/* la Sfida dell'olio nuovo: il verdetto */
+function giuria(){if(TURBO())return Promise.resolve();return new Promise(res=>{
+ const C=[['1','8,4','Oleificio Malerba'],['2','7,6','Cosimo Lattanzio'],['3','3,1','Masseria di '+esc(S.nome)]];
+ const o=ovl(`<div class="giu"><div class="gtop"><small>Sfida dell’olio nuovo · assaggio alla cieca</small><b>Il verdetto della giuria</b></div>${C.map((c,i)=>`<div class="gr2${i===2?' kO':''}" style="--d:${.5+i*.9}s;--w:${parseFloat(c[1].replace(',','.'))*10}%"><span class="gn">${c[0]}</span><div class="gbar"><i></i></div><b>${c[1]}</b><small class="gw">${c[2]}</small>${i===2?'<em>difetto: riscaldo</em>':''}</div>`).join('')}<div class="gv">Vince il campione n. 1<b>OLEIFICIO MALERBA</b></div><button class="b gold big">…</button></div>`,'giuria');
+ sfx('drum');setTimeout(()=>sfx('tick'),1400);setTimeout(()=>{sfx('fail');scossa(.5)},2700);setTimeout(()=>sfx('alarm'),3600);
+ o.querySelector('button').onclick=()=>{sfx('pop');ovlVia();setTimeout(res,260)}})}
+/* il nome dell'azienda */
+const NOMI=()=>['Oro della Murgia','Frantoio Nonno Vito','Terre di Vito','Masseria '+S.nome,'Coratina Viva'];
+function chiediNome(){if(S.azienda)return Promise.resolve();if(TURBO()){S.azienda='Oro della Murgia';return Promise.resolve()}return new Promise(res=>{
+ const o=ovl(`<div class="nome"><div class="nt">${med('penna','#5a2e44')}<div><b>Come si chiama la tua azienda?</b><small>Lo leggeranno sulle bottiglie, sui camion, e sulla Lista.</small></div></div><input id="azN" maxlength="24" placeholder="Scrivi un nome…" autocomplete="off" enterkeyhint="done"><div class="ns">${NOMI().map(n=>`<button class="chip" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div><div class="tmb big"><span id="azP">…</span><small>fondata nell’anno ${S.anno}</small></div><button class="b gold big" id="azOk" disabled>Fondo l’azienda</button></div>`,'nomeov');
+ const inp=o.querySelector('#azN'),ok=o.querySelector('#azOk'),pv=o.querySelector('#azP'),up=()=>{const v=inp.value.trim();ok.disabled=v.length<2;pv.textContent=v||'…'};
+ inp.oninput=up;inp.onkeydown=e=>{if(e.key==='Enter'&&!ok.disabled)ok.click()};o.querySelectorAll('.chip').forEach(b=>b.onclick=e=>{e.stopPropagation();inp.value=b.dataset.n;up();sfx('tap')});
+ ok.onclick=()=>{const v=inp.value.trim().replace(/\s+/g,' ').slice(0,24);if(v.length<2)return;S.azienda=v;sfx('fanfare');ovlVia();save();setTimeout(()=>banner({tipo:'oro',ico:['penna','#5a2e44'],etichetta:'È nata',titolo:v,sotto:`Fondata da ${S.nome}, anno ${S.anno}. Da oggi hai un marchio.`}).then(res),260)};setTimeout(()=>inp.focus(),350)})}
+/* il premio della Lista: scegli due carte su sei, come le corse clandestine */
+function premiCarte(k){const m={cosimo:1,gina:1.4,ruggiero:1.8,pasquale:2.4,nico:3,rocco:4}[k]||1,s=Math.round(2500*m/100)*100,st=Math.round(3*m),xp=Math.round(90*m);
+ return[{i:'euro',c:'#3f8a2a',t:'Soldi',v:eur(s),f:()=>incassa(s,'premi')},{i:'stella',c:'#d8a012',t:'Stelle',v:'+'+st,f:()=>{S.stelle+=st}},{i:'su',c:'#2f6aa8',t:'Esperienza',v:'+'+xp+' XP',f:()=>daiXP(xp)},
+  {i:'chiave',c:'#8a5a2a',t:'Revisione gratis',v:'tutti i mezzi',f:()=>Object.keys(S.mz||{}).forEach(z=>{if(S.mz[z].lv)S.mz[z].us=100})},{i:'ordini',c:'#a85a2a',t:'Il suo cliente',v:'un ordine d’oro',f:()=>ordineOro(m)},{i:'olio',c:'#6a7a1a',t:'Olio +5%',v:'per un anno',f:()=>{S.tr.bon={k:1.05,fino:S.stTot+4}}}].sort(()=>Math.random()-.5)}
+function ordineOro(m){const q=Math.round(120*m/10)*10;S.ordini.unshift({id:'o'+(++S.ordId),chi:'chef',cli:'Il ristorante stellato',p:'olio',q,st:2,pay:Math.round(q*prezzoBase('olio')*1.7/10)*10,xp:Math.round(40*m),stelle:2,scade:S.stTot+4,spec:null})}
+function scegliCarte(k){const C=premiCarte(k);if(TURBO()){C.slice(0,2).forEach(c=>c.f());save();return Promise.resolve()}return new Promise(res=>{const P=PG[k];
+ const o=ovl(`<div class="carte"><div class="ctop"><span class="cp" style="--c:${P.c}">${volto(k)}</span><div><small>Hai battuto ${P.n}</small><b>Scegli 2 carte</b></div></div><div class="cg">${C.map((c,i)=>`<button class="cc" data-i="${i}"><span class="cin"><span class="cf">${ic('corona')}<i>?</i></span><span class="cb">${med(c.i,c.c)}<b>${c.t}</b><small>${c.v}</small></span></span></button>`).join('')}</div><button class="b gold big" id="cOk" style="visibility:hidden">Prendi</button></div>`,'carteov');
+ let n=0;const presi=[];o.querySelectorAll('.cc').forEach(b=>b.onclick=()=>{if(n>=2||b.classList.contains('su'))return;b.classList.add('su','mia');presi.push(C[+b.dataset.i]);n++;sfx('pop');
+  if(n===2)setTimeout(()=>{o.querySelectorAll('.cc:not(.su)').forEach(x=>x.classList.add('su','altra'));sfx('chime');o.querySelector('#cOk').style.visibility='visible'},650)});
+ o.querySelector('#cOk').onclick=()=>{presi.forEach(c=>c.f());sfx('cash');ovlVia();save();setTimeout(res,260)}})}
+function contoRovescia(){if(TURBO())return;const o=ovl('<div class="via3"><b>3</b></div>','cdov'),b=o.querySelector('b');let n=3;sfx('tick');const t=setInterval(()=>{n--;if(n>0){b.textContent=n;sfx('tick')}else if(n===0){b.textContent='VIA!';b.classList.add('go');sfx('fanfare')}else{clearInterval(t);ovlVia()}b.style.animation='none';void b.offsetWidth;b.style.animation=''},900)}
+
+/* ---------- la Lista dei Signori dell'olio e le sfide ---------- */
+const LISTA=['rocco','nico','pasquale','ruggiero','gina','cosimo'];// dal numero 1 al numero 6
+const SFIDE={cosimo:{n:6,tit:'La gara dei lavori',d:'Finire i lavori della stagione su tutti gli uliveti prima di lui'},
+ gina:{n:5,tit:'I clienti contesi',d:'Tre ristoranti cercano olio: chi ne serve due, vince'},
+ ruggiero:{n:4,tit:'Il prezzo giusto',d:'Vendere olio in Borsa sopra la sua soglia, prima che chiuda gli acquisti'},
+ pasquale:{n:3,tit:'La Fiera dell’olio',d:'Seicento chili di olio a tre stelle al Sindaco, prima dei Dibenedetto'},
+ nico:{n:2,tit:'Il contratto tedesco',d:'Tre consegne a tre stelle a Klaus, prima di Nico'},
+ rocco:{n:1,tit:'La guerra dell’olio',d:'Vendere più olio dei Malerba in un anno'}};
+const sfK=()=>S.tr&&S.tr.sf&&S.tr.sf.k;
+function sfAvvia(k){initTr();if(S.tr.lista[k])return;if(!S.tr.sf||S.tr.sf.k!==k)S.tr.sf={k,stato:'attesa',tent:0};sfProva();save()}
+function garaLavori(){const L=[];tuoi().filter(f=>f.crop==='olivo').forEach(f=>lavoriDi(f).forEach(id=>{if(id==='acqua'||id==='sputa')return;const s=statoLav(f,id);if(s==='dafare'||s==='corso')L.push([f,id])}));return L}
+function sfProva(){const F=S.tr&&S.tr.sf;if(!F||F.stato!=='attesa'||(F.next&&S.stTot<F.next)||DLGRUN)return;const k=F.k;
+ if(k==='cosimo'){const P=garaLavori();if(!P.length)return;F.P=P.map(([f,id])=>[f.id,id]);F.dur=Math.round(Math.max(...P.map(([f,id])=>opzioniLav(f,id)[1].t))*1.3+25);via(F)}
+ else if(k==='gina'){const tot=dispon('olio',1);if(tot<150)return;const d2=dispon('olio',2),CL=['Osteria del Borgo','Ristorante Lungomare','Masseria Hotel Le Lame'],T=[100,165,230],Q=[.3,.35,.3];
+  CL.forEach((cli,i)=>{const st=i===2&&d2>=80?2:1,base=i===2&&st===2?d2:tot,q=Math.max(40,Math.round(base*Q[i]/10)*10);S.ordini.unshift({id:'o'+(++S.ordId),chi:'chef',cli,p:'olio',q,st,pay:Math.round(q*prezzoBase('olio')*PRODOTTI.olio.p[st]/PRODOTTI.olio.p[2]*1.35/10)*10,xp:Math.round(15+q/10),stelle:1,scade:9999,spec:'gina',gfine:ORA()+(T[i]+3)*1000})});F.tuoi=0;F.suoi=0;via(F)}
+ else if(k==='ruggiero'){const tot=dispon('olio',1);if(tot<200)return;F.tgt=clamp(Math.round(tot*.5/50)*50,150,1500);F.kg=0;F.dur=300;F.soglia=1.04;via(F)}
+ else if(k==='pasquale'){if(!S.ordini.some(o=>o.spec==='fiera'))S.ordini.unshift({id:'o'+(++S.ordId),chi:'sindaco',p:'olio',q:600,st:3,pay:9000,xp:120,stelle:3,scade:9999,spec:'fiera'});F.riv=0;F.ok=0;via(F,1)}
+ else if(k==='nico'){F.n=0;F.riv=0;S.ordini=S.ordini.filter(o=>o.spec!=='nico');ordineKlaus();via(F,1)}
+ else if(k==='rocco')via(F,1)}
+function via(F,calmo){F.stato='via';F.t0=ORA()+(calmo||TURBO()?0:2700);F.st0=S.stTot;F.tent=(F.tent||0)+1;save();if(!calmo)contoRovescia();else if(!TURBO())toast(`${ic('corona')} Sfida aperta: ${SFIDE[F.k].tit}`)}
+function ordineKlaus(){const q=Math.round(rnd(250,420)/10)*10;S.ordini.unshift({id:'o'+(++S.ordId),chi:'klaus',p:'olio',q,st:3,pay:Math.round(q*prezzoBase('olio')*PRODOTTI.olio.p[3]/PRODOTTI.olio.p[2]*1.6/10)*10,xp:Math.round(30+q/8),stelle:2,scade:9999,spec:'nico'})}
+/* a che punto è la sfida: per le barre in alto */
+function sfStato(){const F=S.tr&&S.tr.sf;if(!F)return null;const k=F.k,now=ORA();
+ if(F.stato==='attesa')return{att:1,msg:F.next&&S.stTot<F.next?'Rivincita: la prossima stagione':{cosimo:'La gara parte con i prossimi lavori degli uliveti',gina:'Ti serve olio in magazzino: almeno 150 kg',ruggiero:'Ti servono almeno 200 kg di olio in magazzino',pasquale:'Si riparte la prossima stagione',nico:'Si riparte la prossima stagione',rocco:''}[k]||''};
+ if(F.stato!=='via')return null;
+ if(k==='cosimo'){let a=0;F.P.forEach(([fid,id])=>{const f=campo(fid),s=statoLav(f,id);if(s==='fatto'||s==='pronto')a+=1;else if(s==='corso'){const t=inCorso(f,id);a+=clamp((now-t.inizio)/(t.fine-t.inizio),0,1)}});const tu=a/F.P.length,lui=clamp((now-F.t0)/(F.dur*1000),0,1);
+  return{tu,lui,tl:Math.round(tu*100)+'%',ll:lui>=1?'finito':now<F.t0?'pronti…':mmss(Math.max(0,F.dur-(now-F.t0)/1000)),x:'Usa squadre, contoterzista e mezzi: corri!'}}
+ if(k==='gina'){const G=S.ordini.filter(o=>o.spec==='gina').sort((a,b)=>a.gfine-b.gfine),nx=G[0];return{tu:F.tuoi/2,lui:F.suoi/2,tl:F.tuoi+' clienti',ll:F.suoi+' clienti',x:nx?`${esc(nx.cli)}: Gina arriva tra ${mmss(Math.max(0,(nx.gfine-now)/1000))}`:''}}
+ if(k==='ruggiero'){const lui=clamp((now-F.t0)/(F.dur*1000),0,1),r=S.prezzi.olio/prezzoBase('olio');return{tu:clamp(F.kg/F.tgt,0,1),lui,tl:`${it(F.kg)}/${it(F.tgt)} kg`,ll:lui>=1?'chiuso':mmss(Math.max(0,F.dur-(now-F.t0)/1000)),x:`Borsa ${r>=F.soglia?'sopra':'sotto'} la soglia (${r>=1?'+':''}${it((r-1)*100,1)}% · serve +${Math.round((F.soglia-1)*100)}%)`}}
+ if(k==='pasquale'){const d=dispon('olio',3);return{tu:F.ok?1:clamp(d/600,0,.95),lui:F.riv,tl:F.ok?'consegnato':`${it(Math.min(d,600))}/600 kg`,ll:`${Math.round(F.riv*3)}/3 stagioni`,x:'Olio a tre stelle: mosca e raccolta fatte bene'}}
+ if(k==='nico')return{tu:F.n/3,lui:F.riv,tl:F.n+'/3 consegne',ll:Math.round(F.riv*3)+'/3',x:'Klaus vuole olio ⭐⭐⭐ (Ordini)'};
+ if(k==='rocco'){const q=quota();return{tu:clamp(q/.5,0,1),lui:clamp(S.tr.rq/.5,0,1),tl:Math.round(q*100)+'%',ll:Math.round(S.tr.rq*100)+'%',x:'Quota di mercato. Vendi, trattieni, svendi (Azienda)'}}
+ return null}
+/* ogni secondo: le sfide in tempo reale */
+function sfTick(){const F=S.tr&&S.tr.sf;if(!F||F.stato!=='via')return;const now=ORA(),k=F.k;
+ if(k==='gina'){S.ordini.filter(o=>o.spec==='gina'&&now>o.gfine).forEach(o=>{S.ordini=S.ordini.filter(x=>x!==o);F.suoi++;sfx('fail');toast(`Gina si è presa ${o.cli}`)})}
+ const D=sfStato();if(!D||D.att)return;
+ if((k==='cosimo'||k==='gina'||k==='ruggiero'||k==='pasquale'||k==='nico')&&D.tu>=1)return sfVinta();
+ if(k==='cosimo'&&D.lui>=1)return sfPersa('Ha finito i suoi uliveti prima di te.');
+ if(k==='gina'&&F.suoi>=2)return sfPersa('Due clienti su tre sono suoi.');
+ if(k==='ruggiero'&&D.lui>=1)return sfPersa('Ha chiuso gli acquisti prima che tu vendessi bene.')}
+/* a ogni stagione nuova: le sfide che contano le stagioni */
+function sfStagione(){const F=S.tr.sf;if(!F||F.stato!=='via')return;const k=F.k;
+ if((k==='cosimo'||k==='ruggiero')&&F.st0<S.stTot)return sfPersa(k==='cosimo'?'La stagione è finita prima dei tuoi lavori.':'La stagione è finita: Ruggiero ha chiuso gli acquisti.');
+ if(k==='pasquale'||k==='nico'){F.riv=+(F.riv+1/3).toFixed(3);if(F.riv>=.99)return sfPersa(k==='pasquale'?'I Dibenedetto hanno consegnato prima di te.':'Nico ha fatto tre consegne prima di te.')}
+ if(k==='rocco'){if(quota()>S.tr.rq)return sfVinta();S.tr.rq=Math.min(.32,S.tr.rq+.008);if(!TURBO())setTimeout(()=>toast(`Rocco: «${Math.round(S.tr.rq*100)}% del mercato. E tu, contadino?»`),2500)}}
+const RIV={cosimo:'la prossima stagione, con i lavori nuovi',gina:'appena hai olio in magazzino',ruggiero:'la prossima stagione',pasquale:'la prossima stagione',nico:'la prossima stagione'};
+const VINTA={cosimo:[['cosimo','…Ma come hai fatto? Alla tua età io…'],['cosimo','Va bene, va bene. Mi levo la coppola. Il numero sei è tuo, ragazzo.'],['cosimo','E ti dico un’altra cosa: l’Uliveto Petrosa è mio, e io la schiena non ce l’ho più. Se lo vuoi, te lo lascio a prezzo d’amico. Meglio a te che ai Malerba.'],()=>{S.tr.sconti=Object.assign(S.tr.sconti||{},{C:.6});return banner({tipo:'oro',ico:['casa','#4f7a2e'],etichetta:'Prezzo d’amico',titolo:'Uliveto Petrosa −40%',sotto:`Sei ettari di Coratina: ${eur(prezzoTerra('C'))} invece di ${eur(TERRE.C.p)}`,dur:3200})},['nico','Uno è andato! Ne mancano cinque!']],
+ gina:[['gina','Tesoro… mi hai soffiato due clienti. Due!'],['gina','Brav’, brav’. Il numero cinque è tuo. E i ristoranti della costa, da oggi, chiamano anche te: in bacheca vedrai i loro ordini.']],
+ ruggiero:[['ruggiero','Hai venduto meglio di me. A me! Ruggiero!'],['ruggiero','Il numero quattro è tuo. E quando vorrai imparare il mercato vero, chiamami: la Borsa è una bestia che si doma.']],
+ pasquale:[()=>banner({tipo:'oro',ico:['trofeo','#b8860b'],etichetta:'Fiera dell’olio',titolo:'Hai vinto la Fiera!',sotto:'Il tuo olio è il migliore della Murgia'}),['sindaco','Il premio della Fiera dell’olio va a… {az}!'],['pasquale','Sei anni di fila. Sei! E arriva questo qui…'],['pasquale','Il numero tre è tuo. Ma stai attento: chi sale così in alto, di solito ha qualcuno vicino che lo spinge giù.']],
+ nico:[['klaus','Il contratto è suo. Nico… il suo olio arrivava tagliato. Così non si fa, nein.'],['nico','Rocco mi ha buttato fuori. Dice che sono un perdente. Forse ha ragione.'],['nico','Mimmo… non ho più niente. Nemmeno la faccia per chiederti scusa.',[['🤝 Ti do una seconda possibilità',()=>{S.tr.nico=2;trofeo('perdono');return[['nico','…Non so cosa dire. Lavoro in squadra, in silenzio. Te lo devo.'],['nonno','Il perdono è dei forti. Ma la chiave del magazzino, tienila tu.']]}],['🚪 Vattene, Nico',()=>{S.tr.nico=3;return[['nico','Hai ragione. Me lo merito.'],['tonino','Hai fatto bene, capo. Certe porte, una volta chiuse, restano chiuse.']]}]]]],
+ rocco:[['rocco','No… non è possibile. I Malerba non perdono. Mai!'],['rocco','Ti sei preso i miei clienti, i miei prezzi, la mia Lista. Contento?'],['io','Non ancora. Mi manca una cosa. E lo sai benissimo qual è.']]};
+const PERSA={cosimo:[['cosimo','Finito! E tu stai ancora lì a guardare gli alberi. Ah, i giovani.'],['nonno','Non ti abbattere. La prossima volta chiama il contoterzista, o compra lo scuotitore. Cosimo non aspetta nessuno.']],
+ gina:[['gina','Ops! Due clienti miei. Ci vuole l’olio in magazzino, tesoro, non le chiacchiere.']],
+ ruggiero:[['ruggiero','Troppo tardi: ho chiuso gli acquisti. Il prezzo l’ho fatto io, come sempre.'],['nonno','In Borsa si vende quando il prezzo sale, non quando hai fretta. Guarda la soglia e aspetta il momento.']],
+ pasquale:[['pasquale','Seicento chili a tre stelle, consegnati. Sette anni di fila. Ci vediamo alla prossima Fiera.'],['nonno','Tre stelle vuol dire mosca combattuta e olive molite subito. Riprova.']],
+ nico:[['nico','Terza consegna fatta. Klaus firma con i Malerba. Mi dispiace, Mimmo. Anzi no.']]};
+let VINCO='';
+function chiudiVinta(k){VINCO='';S.tr.lista[k]=1;S.tr.sf=null;const nb=Object.keys(S.tr.lista).length;if(nb>=3)trofeo('lista3');if(nb>=6)trofeo('lista');dopoVinta(k);save()}
+function sfVinta(){const F=S.tr.sf,k=F.k;F.stato='vinta';VINCO=k;sfx('fanfare');S.ordini=S.ordini.filter(o=>o.spec!=='gina'&&o.spec!=='nico');
+ if(k==='nico')S.tr.klausNo=0;
+ const fine=()=>chiudiVinta(k);
+ if(TURBO()){dialogo(VINTA[k]||[]).then(()=>scegliCarte(k)).then(fine);save();return}
+ banner({tipo:'oro',ico:['corona','#b8860b'],etichetta:`La Lista · numero ${SFIDE[k].n}`,titolo:`Hai battuto ${PG[k].n}!`,sotto:SFIDE[k].tit});
+ dialogo(VINTA[k]||[]).then(()=>scegliCarte(k)).then(fine);save()}
+function dopoVinta(k){if(TURBO())return;const R=FL().riscatto;
+ if(k==='cosimo'&&!R){S.tr.molR=.25;setTimeout(()=>dialogo([['rocco','Hai battuto il vecchio Cosimo? Che emozione. Da oggi la molitura ti costa venticinque centesimi. Inflazione, ah ah.']]),600)}
+ if(k==='ruggiero'&&!R){S.tr.chiuso=S.stTot+1;setTimeout(()=>dialogo([['rocco','Anche Ruggiero? Allora facciamo così: per tutta la prossima stagione il mio frantoio per te è chiuso.'],['rocco','Vai a molire ad Andria, contadino. Il viaggio ti farà bene.']]),600)}}
+function sfPersa(perche){const F=S.tr.sf,k=F.k;F.stato='attesa';F.next=S.stTot+1;S.ordini=S.ordini.filter(o=>o.spec!=='gina'&&o.spec!=='nico');sfx('fail');
+ if(!TURBO()){scossa(.5);banner({tipo:'rosso',ico:['giu','#8a2a2a'],etichetta:`La Lista · numero ${SFIDE[k].n}`,titolo:`${PG[k].n} ti ha battuto`,sotto:`${perche} Rivincita: ${RIV[k]||'presto'}.`,suono:'alarm'});dialogo(PERSA[k]||[])}save()}
+
+/* ---------- il fattore: i lavori di tutti i giorni partono da soli ---------- */
+let AUTOLAV=0,FATT=0;
+const fattoreOk=()=>S.tr&&S.tr.fat.on&&S.tr.fat.chi&&(S.tr.fat.chi!=='tonino'||S.tonino);
+const RACC={raccolta:1,vendemmia:1,raccoltaM:1};
+function fattoreTick(){if(!fattoreOk()||DLG||DLGRUN||S.finita)return;const now=ORA();if(now-FATT<3000)return;FATT=now;const fatti=[];
+ S.task.filter(t=>now>=t.fine&&!(RACC[t.lav]&&!S.tr.fat.racc)).forEach(t=>{chiudiLav(t.id,1);fatti.push(LAV[t.lav].n.toLowerCase())});
+ tuoi().forEach(f=>lavoriDi(f).forEach(id=>{if(statoLav(f,id)!=='dafare'||(RACC[id]&&!S.tr.fat.racc))return;const O=opzioniLav(f,id),sq=O[0];let k=null;
+  if(!sq.manca&&!sq.fermo&&squadreUsate()<squadreTot()&&puoSpendere(sq.c))k='sq';else if((sq.manca||sq.fermo)&&S.soldi-O[1].c>0)k='ct';if(!k)return;
+  AUTOLAV=1;try{if(avviaLav(f,id,k))fatti.push(LAV[id].n.toLowerCase())}finally{AUTOLAV=0}}));
+ if(S.coda.olive.length&&!S.mol){const dove=lv('frantoio')?null:S.tr.fat.chi==='nico'&&!roccoChiuso()?'rocco':'coop';AUTOLAV=1;try{molisci(dove);if(S.mol)fatti.push('olive al frantoio'+(dove==='coop'?' di Andria':dove==='rocco'?' di Rocco':''))}finally{AUTOLAV=0}}
+ if(S.mol&&now>=S.mol.fine&&!S.mol.pieno){raccogliOlio()}
+ if(fatti.length&&!TURBO())toast(`${PG[S.tr.fat.chi].n}: ${fatti.slice(0,2).join(', ')}${fatti.length>2?'…':''}`)}
+
+/* ---------- il frantoio: da Rocco, o alla cooperativa ---------- */
+const roccoChiuso=()=>!!(S.tr&&S.tr.chiuso>=S.stTot);
+function molPrezzo(dove){if(lv('frantoio'))return EDI5.frantoio.mol[lv('frantoio')];if(!FL().frantoioPerso)return EDI5.frantoio.mol[0];return dove==='coop'?.15:(S.tr&&S.tr.molR)||.22}
+function moliRocco(){if(S.mol||!oliveAttesa())return moliHTML(molPrezzo('rocco'));const kg=oliveAttesa(),cR=kg*molPrezzo('rocco'),cC=kg*molPrezzo('coop'),ch=roccoChiuso();
+ return`<div class="card"><b>🫒 ${it(kg)} kg di olive in attesa</b><p class="mut">Diventeranno circa ${it(kg*.145)} kg di olio. Dove le porti? Se aspetti la stagione dopo, marciscono.</p><div class="mol2"><button class="b ${ch?'gray':'gold'}" data-act="molisci" data-v="rocco" ${ch||!puoSpendere(cR)?'disabled':''}><span>Da Rocco</span><small>${it(molPrezzo('rocco'),2)} €/kg · ${ch?'chiuso per te':'sotto casa'}</small><b>${eur(cR)}</b></button><button class="b blue" data-act="molisci" data-v="coop" ${!puoSpendere(cC)?'disabled':''}><span>Coop. di Andria</span><small>0,15 €/kg · viaggio lungo</small><b>${eur(cC)}</b></button></div></div>`}
+function htmlFrantoioPerso(){const F=FL();let h=testa('🏭',F.frantoioPerso?'Frantoio Malerba':'Frantoio di Michele',F.frantoioPerso?'Era di Michele. Ora è di Rocco: molitura cara, e lui ti guarda storto':'Ti molisce le olive a pagamento');
+ const q=Q[S.storia.q];if(q&&q.id==='sfida'&&!F.sfida)h+=`<div class="card gold"><b>🏆 La Sfida dell’olio nuovo</b><p>Assaggio alla cieca. Chi fa l’olio più buono compra il frantoio di Michele a rate. Nico ha preparato il campione.</p><button class="b gold big" data-act="sfidaolio">Consegna il campione</button></div>`;
+ h+=F.frantoioPerso?moliRocco():moliHTML(EDI5.frantoio.mol[0]);
+ if(F.astaFrantoio&&!F.riscatto)h+=`<div class="card gold"><b>🔨 All’asta: il frantoio di Michele</b><p>La banca lo vende per i debiti dei Malerba. Tuo, con le macine di tre generazioni: molitura a 4,5 cent e olio «Frantoio storico» +7%.</p><button class="b gold big" data-act="riscatto" ${S.soldi<80000?'disabled':''}>Compra all’asta · € 80.000</button></div>`;
+ else if(F.frantoioPerso)h+=`<div class="card mut">🔒 Il frantoio lo riprendi solo battendo i Malerba. Guarda la Lista, in Azienda.</div>`;return h}
+/* la sfida dell'olio nuovo: qui si perde il frantoio (e non per colpa tua) */
+function sfidaOlio(){const F=FL();if(F.sfida)return;chiudi();vaiSu('e:frantoio',1);F.sfida=1;F.frantoioPerso=1;F.rocco=1;segna('sfida');save();
+ dialogo([()=>banner({tipo:'stagione',ico:['trofeo','#b8860b'],etichetta:'Sabato, al frantoio di Michele',titolo:'La Sfida dell’olio nuovo',sotto:'Tre campioni, tre bicchierini blu. Nessuno sa di chi è cosa.',dur:3000,suono:'none'}),
+  ['michele','Si assaggia alla cieca. Prima si annusa, poi un sorso, e si fa entrare l’aria. Fruttato, amaro, piccante.'],()=>giuria(),
+  ['michele','…Il campione numero tre sa di riscaldo. Olive ammuffite, rimaste nei sacchi giorni interi. Non è possibile…'],['michele','Vince il numero uno. Il campione dei Malerba.'],
+  ['rocco','Te l’avevo detto, contadino. I Malerba non perdono mai.'],['rocco','Michele, le chiavi. E tu, nipote di Vito: da oggi le tue olive le moli da me. Al mio prezzo.'],
+  ()=>{trofeo('sabotato');return banner({tipo:'rosso',ico:['frantoio','#8a2a2a'],etichetta:'Sfida persa',titolo:'Il frantoio di Michele è dei Malerba',sotto:'Da oggi la molitura la paghi a Rocco: 22 centesimi al chilo. O vai fino ad Andria.',suono:'alarm'})},
+  ['nonno','Il nostro olio non sa di riscaldo. Mai saputo. Quella bottiglia non era la nostra.'],['nico','Mimmo… mi dispiace. Forse un sacco è rimasto troppo al sole. È colpa mia, dovevo stare più attento.'],
+  ['io','Non è colpa tua, Nico. Ma quel frantoio me lo riprendo. Fosse l’ultima cosa che faccio.'],['michele','Ho dato la mia parola, e la mantengo. Ma ricordati: chi vince sporco, prima o poi inciampa.']]).then(save)}
+/* il riscatto: le chiavi tornano a casa */
+function riscatta(){const F=FL(),P=80000;if(lv('frantoio')||!F.astaFrantoio||F.riscatto)return;if(S.soldi<P){toast(`💶 Servono ${eur(P)}`);sfx('fail');scossa(.4);return}
+ paga(P,'edifici');S.ed.frantoio=2;F.riscatto=1;S.tr.storico=1;segna('frantoio');chiudi();vaiSu('e:frantoio',1);sfx('fanfare');save();
+ dialogo([()=>banner({tipo:'oro',ico:['chiave','#b8860b'],etichetta:'Asta giudiziaria',titolo:'Aggiudicato!',sotto:`Il frantoio di Michele è di ${S.azienda||S.nome}`}),
+  ['rocco','Aspetta. Aspetta! Quel frantoio è dei Malerba da…'],['direttore','Da qualche anno, signor Malerba. Comprato con i soldi della banca. Che lei non ha restituito.'],
+  ['rocco','Contadino… goditela finché dura.',[['😏 «Da oggi le tue olive le moli da me. Al mio prezzo.»',()=>[['rocco','…'],['nonno','Ah! Le parole sue, Rocco. Me le ero segnate. Te le restituiamo con gli interessi.']]],
+   ['🫒 «Ventidue centesimi al chilo. E ringrazia.»',()=>[['rocco','Tu… tu non sai chi sono io.'],['io','Lo so benissimo. Sei il numero uno. Della lista di quelli che ho battuto.']]],
+   ['🧺 «Se cerchi lavoro, in squadra serve uno che stende le reti.»',()=>[['rocco','Io?! Stendere le reti?!'],['tonino','Tranquillo, Rocco. Ti insegno io. Si comincia dal basso, come le olive.']]]]],
+  ['michele','Le chiavi. Le mie chiavi. Tre generazioni di olio… e adesso quattro.'],['michele','Trattalo bene, Mimmo. E la prima bottiglia di olio nuovo, portala a me.'],['nonno','Lo sapevo. Lo sapevo dal primo giorno, sotto l’ulivo.'],
+  ()=>{trofeo('riscatto');trofeo('frantoio');return Promise.resolve()}]).then(save)}
+
+/* ---------- il pizzo e i vandali ---------- */
+const pizzoImp=()=>3000+1000*Math.floor((S.stTot-S.tr.pz.da)/4);
+function pizzoScelta(s){const P=S.tr.pz;P.stato=s;P.da=S.stTot;save();
+ if(s==='denuncia'){trofeo('schiena');return[['maresciallo','Maresciallo Lamacchia, Carabinieri. Ha fatto la cosa giusta, e lo dico sapendo cosa costa.'],['maresciallo','Le dico la verità: chi denuncia, all’inizio, subisce qualche ritorsione. Ma non è solo. Ci siamo noi, e ci sono le associazioni antiracket.'],['maresciallo','E se le fanno danni, lo Stato la rimborsa con il Fondo di solidarietà. Tenga le ricevute di tutto.'],['nonno','Mio padre diceva: chi paga una volta, paga per sempre. Sono fiero di te.']]}
+ nuovaGrana('pizzo',{},S.stTot+99,1);
+ if(s==='rifiuta')return[['avvocato','Come preferisce. Le auguro un buon raccolto. Davvero.'],['nonno','Hai fatto bene a dire no. Ma da soli non si vince: i Carabinieri ci sono per questo. Pensaci.'],['tonino','Capo, da stanotte faccio il giro dei campi col cane. Non si sa mai.']];
+ return[['avvocato','Vede che ci capiamo? Tremila a stagione. Passa un ragazzo a ritirare.'],['nonno','…Mio padre non ha mai pagato. Mai.'],['nonno','Chi paga una volta, Mimmo, paga per sempre. E ogni anno di più.']]}
+const artMz=z=>({atomizzatore:'l’',scuotitore:'lo ',spandiconcime:'lo ',seminatrice:'la '}[z]||'il ')+MEZZI[z].n.toLowerCase();
+function vandalo(){const P=S.tr.pz,p=(P.stato==='rifiuta'?.55:S.stTot-P.da<3?.45:.12)*(P.vig?.5:1);if(Math.random()>p)return;
+ const O=tuoi().filter(f=>f.crop==='olivo'&&!f.raccolto),opz=['trattore','scritte'];if(O.length)opz.push('alberi','alberi');if(S.st===0&&S.mat.reti>30)opz.push('reti');if(S.st===3&&tuoi().some(f=>!f.raccolto))opz.push('incendio');
+ const MZ=['atomizzatore','scuotitore','spandiconcime','seminatrice'].filter(z=>S.mz[z]&&S.mz[z].lv&&!S.mz[z].rub);if(MZ.length)opz.push('cavallo');
+ const k=pick(opz);let danno=0,tit='',sot='',ico='furto';
+ if(k==='alberi'){const f=pick(O);f.y.danni.push(['🪓 Ulivi tagliati',.85]);danno=valDanno(f,.15);tit='Ti hanno tagliato gli ulivi';sot=`Stanotte, a ${f.nome}, quaranta piante segate alla base. Quest’anno quel campo darà il 15% in meno.`}
+ else if(k==='trattore'){danno=3500;paga(danno,'vandali',1);S.mz.trattore.us=Math.min(mzUs('trattore'),20);tit='Il trattore incendiato';sot='Una tanica di benzina e un accendino. Riparazione € 3.500, e il trattore è da revisionare.';ico='fuoco'}
+ else if(k==='scritte'){danno=400;paga(danno,'vandali',1);S.gr.op.mor=Math.max(0,S.gr.op.mor-8);tit='Scritte sui muri';sot='Sul muro della masseria, in vernice rossa: «PAGA». Gli operai hanno paura.'}
+ else if(k==='reti'){S.mat.reti=0;danno=RETI;tit='Le reti tagliate';sot='Tutte le reti della raccolta, fatte a pezzi col coltello. Ne servono di nuove (Negozio → Mezzi).'}
+ else if(k==='incendio'){const f=pick(tuoi().filter(f=>!f.raccolto));f.y.danni.push(['🔥 Incendio',.7]);danno=valDanno(f,.3);tit='Fuoco nei campi';sot=`Un incendio partito «per caso» ai margini di ${f.nome}. Bruciato il 30% del raccolto.`;ico='fuoco'}
+ else if(k==='cavallo'){const z=pick(MZ);S.mz[z].rub=1;const imp=Math.round(valMezzo(z)*.25/100)*100+800;nuovaGrana('cavallo',{z,imp},S.stTot+1,1);tit=`Ti hanno rubato ${artMz(z)}`;sot=`Sparito dalla rimessa. Il giorno dopo, una telefonata: «Per ${eur(imp)} si ritrova». È il cavallo di ritorno.`}
+ P.n++;P.danni+=danno;segna('vandali');const R=[];if(P.stato==='denuncia'&&danno){S.gr.crediti.push({imp:Math.round(danno*.7),chi:'Fondo di solidarietà',quando:S.stTot+2,sicuro:1});R.push(`Il Fondo di solidarietà ti rimborserà ${eur(Math.round(danno*.7))}`)}
+ if(!P.vig&&!S.gr.att.some(g=>g.k==='vigilanza'))nuovaGrana('vigilanza',{},S.stTot+1,1);
+ if(!TURBO()){setTimeout(()=>{banner({tipo:'rosso',ico:[ico,'#8a2a2a'],etichetta:'Di notte',titolo:tit,sotto:sot,righe:R.length?R:null,suono:'alarm'});scossa(.6)},1800)}}
+function mezziRubati(){Object.keys(S.mz||{}).forEach(z=>{const m=S.mz[z];if(!m.rub||m.trov==null||m.trov>S.stTot)return;const ok=Math.random()<(S.tr.pz.stato==='denuncia'?.75:.45);m.rub=0;m.trov=null;
+ if(ok){m.us=Math.min(mzUs(z),30);if(!TURBO())banner({tipo:'blu',ico:['scudo','#2f4a6e'],etichetta:'Carabinieri',titolo:`Ritrovato: ${artMz(z)}`,sotto:'In un capannone abbandonato. Rovinato, ma è tuo: fagli la revisione.'})}
+ else{m.lv=0;m.us=100;if(!TURBO())banner({tipo:'rosso',ico:['furto','#8a2a2a'],etichetta:'Cavallo di ritorno',titolo:`${MEZZI[z].n}: perso`,sotto:'Non si è più trovato. Se ti serve, va ricomprato (Negozio → Mezzi).'})}})}
+/* le grane nuove: pizzo, vigilanza, cavallo di ritorno, proteste */
+Object.assign(GR,{
+ pizzo:{t:'Il pizzo',ico:['furto','#2a2a30'],chi:'avvocato',q:'pizzo',
+  testo:()=>S.tr.pz.stato==='paga'?`Paghi ${eur(pizzoImp())} a stagione all’Avvocato, e ogni anno la cifra sale. Chi paga una volta, paga per sempre.`:'Hai detto no all’Avvocato. Da allora, di notte, succedono cose. Da soli è dura: con la denuncia hai i Carabinieri dalla tua parte e il diritto ai rimborsi del Fondo di solidarietà.',
+  sc:()=>[{id:'den',t:'Vai dai Carabinieri',s:'Denuncia: indagini, protezione, rimborsi dei danni'}],
+  fai:()=>{const P=S.tr.pz;P.stato='denuncia';P.da=S.stTot;trofeo('schiena');if(!TURBO())dialogo([['maresciallo','Ha fatto bene a venire. Mi racconti tutto, dall’inizio: nomi, macchine, orari.'],['maresciallo','Per un po’ potrebbero farsi sentire. Ma da oggi i suoi campi li guardiamo anche noi.']]);return'🚔 Denuncia presentata: i Carabinieri sono con te'},scade:()=>null,dur:99},
+ vigilanza:{t:'Telecamere e vigilanza',ico:['scudo','#2f4a6e'],chi:'tonino',q:'pizzo',
+  testo:()=>'Dopo quello che è successo, Tonino propone telecamere sui cancelli e una guardia giurata che passa di notte. Non ferma tutto, ma dimezza i rischi.',
+  sc:()=>[{id:'si',t:'Telecamere e guardia',s:'Metà dei rischi, da subito',c:2500},{id:'no',t:'Per ora no',s:'Ci si pensa più avanti'}],
+  fai:s=>{if(s==='si'){S.tr.pz.vig=1;return'📹 Telecamere montate: di notte qualcuno guarda'}return null},scade:()=>null,dur:1},
+ cavallo:{t:'Cavallo di ritorno',ico:['furto','#3a3a4a'],chi:'tonino',q:'pizzo',
+  testo:d=>`Ti hanno rubato ${artMz(d.z)}. Chiedono ${eur(d.imp)} per «farlo ritrovare». Pagare vuol dire finanziare chi te l’ha rubato.`,
+  sc:d=>[{id:'den',t:'Denuncia il furto',s:'I Carabinieri lo cercano: forse si ritrova, forse no'},{id:'paga',t:'Paga il riscatto',s:'Lo riavrai domani. E loro sapranno che paghi',c:d.imp}],
+  fai:(s,d)=>{const m=S.mz[d.z];if(s==='paga'){m.rub=0;if(S.tr.pz.stato!=='paga')S.tr.pz.vig=0;return'💶 Il mezzo è tornato. Ma adesso sanno che paghi'}m.trov=S.stTot+1;return'🚔 Denuncia fatta: la prossima stagione si saprà'},
+  scade:d=>{S.mz[d.z].trov=S.stTot+1;return null},dur:1},
+ trattori:{t:'La protesta dei trattori',ico:['megafono','#8a5a2a'],chi:'tonino',q:'proteste',
+  p:()=>capitolo()>=2&&S.st===1&&!S.tr.protFatta?.95:0,crea:()=>({}),
+  testo:()=>'Gli agricoltori della Murgia scendono in strada con i trattori: prezzi all’ingrosso troppo bassi, gasolio e concimi alle stelle. Si va in prefettura a Bari, e chiedono se ci sei anche tu.',
+  sc:()=>[{id:'si',t:'Vado col mio trattore',s:'Questa stagione il trattore sta in piazza. Se vi fate sentire, i prezzi salgono'},{id:'no',t:'Resto a lavorare',s:'Nessun costo, nessun guadagno'}],
+  fai:s=>{S.tr.protFatta=1;if(s==='si'){S.tr.prot=S.stTot;S.tr.bonP={k:1.08,fino:S.stTot+3};segna('protesta');return'🚜 Sei in piazza con gli altri: trattore fermo per questa stagione, prezzi di olio e grano +8%'}return'Hai scelto il campo, non la piazza'},
+  scade:()=>{S.tr.protFatta=1;return null},dur:0,
+  intro:[['tonino','Capo, la protesta dei trattori. Bloccano la statale e vanno in prefettura.'],['tonino','Se andiamo anche noi, il trattore sta fermo una stagione. Ma se si fanno sentire in tanti, i prezzi salgono. Decidi tu.']]},
+ comitato:{t:'Il comitato contro il fumo',ico:['fuoco','#8a3a1a'],chi:'rosa',q:'proteste',
+  p:()=>capitolo()>=3&&S.st===1&&!S.tr.trincia&&S.tr.comAnno!==S.anno?.75:0,crea:()=>{S.tr.comAnno=S.anno;return{}},
+  testo:()=>'È nato un comitato, «Aria pulita»: raccoglie firme contro chi brucia le potature. Il Comune ha fatto un’ordinanza e ti hanno già segnalato. I volantini? Li ha stampati la tipografia pagata dai Malerba.',
+  sc:()=>[{id:'trin',t:'Compra la trinciatrice',s:'I rami diventano concime nel campo. Mai più fumo',c:3500},{id:'multa',t:'Paga la sanzione',s:'Il problema torna l’anno prossimo',c:800},{id:'no',t:'Ignora',s:'Sanzione più alta, e brutta fama'}],
+  fai:s=>{if(s==='trin'){S.tr.trincia=1;return'🌿 Trinciatrice comprata: le potature restano nel campo'}if(s==='multa')return'📄 Sanzione pagata';return GR.comitato.scade()},
+  scade:()=>{nuovaVoce('multa','Sanzione: abbruciamento delle potature',1500,S.stTot+1);return'🔥 Comitato: sanzione per l’abbruciamento delle potature'},dur:1,
+  intro:[['rosa','Mimmo, il comitato «Aria pulita». Sembrano brava gente, ma i volantini li ha pagati Rocco Malerba: me l’ha detto la tipografa.'],['rosa','Però su una cosa hanno ragione: bruciare le potature fa fumo, e con l’ordinanza ti multano. La trinciatrice risolve: trita i rami e li lascia nel campo.']]}});
+Object.assign(QUAD,{
+ pizzo:{t:'Pizzo e intimidazioni',ico:['furto','#2a2a30'],p:[['Cos’è','Il pizzo è un’estorsione: soldi chiesti «per la tranquillità», con la minaccia di danni. Chi paga una volta non smette più: la cifra sale e arrivano altre richieste.'],['Cosa si fa','Si denuncia ai Carabinieri o alla Polizia (112). Le associazioni antiracket accompagnano chi denuncia. Una legge del 1999 (n. 44) ha creato un fondo dello Stato che risarcisce i danni a chi denuncia.'],['Il cavallo di ritorno','Ti rubano un mezzo e chiedono soldi per «farlo ritrovare». Pagare finanzia chi ruba: la denuncia è l’unica strada.'],['Nel gioco','Se paghi, ogni stagione ti costa di più. Se rifiuti senza denunciare, arrivano i danni. Se denunci, qualche ritorsione all’inizio, ma i rimborsi del Fondo e la fine della paura.']]},
+ proteste:{t:'Proteste e comitati',ico:['megafono','#8a5a2a'],p:[['Le proteste dei trattori','Quando i prezzi all’ingrosso crollano e i costi salgono, gli agricoltori scendono in strada con i trattori. Si perde qualche giorno di lavoro, ma a volte si ottiene ascolto.'],['Il fumo delle potature','Bruciare i rami potati è regolato e spesso vietato da ordinanze comunali, soprattutto nei mesi a rischio incendio. L’alternativa è trinciarli: tornano alla terra come sostanza organica.']]}});
+Object.assign(QKG,{pizzo:'pizzo',vigilanza:'pizzo',cavallo:'pizzo',trattori:'proteste',comitato:'proteste'});
+
+/* ---------- il mercato: quote, trattenere, svendere ---------- */
+const MERC=40000;// kg di olio venduti in un anno nella zona (per fare le quote)
+const quota=()=>S.tr?clamp(((S.tr.vh||[]).slice(-3).reduce((a,b)=>a+b,0)+S.tr.vk)/MERC,0,.9):0;
+const bonusOlio=()=>{const T=S&&S.tr;if(!T)return 1;return(T.marchio?1.06:1)*(T.storico?1.07:1)*(T.bon&&T.bon.fino>=S.stTot?T.bon.k:1)};
+const mktK=k=>{const T=S&&S.tr;return T&&T.bonP&&T.bonP.fino>=S.stTot&&(k==='olio'||k==='grano')?T.bonP.k:1};
+const trattOk=()=>S.stTot-S.tr.trat>=4,trattPerc=()=>Math.round((.06+Math.min(.12,quota()*.4))*100);
+function trattieni(){if(!S.tr.mkt||!trattOk())return;S.tr.trat=S.stTot;FL().mercatoUsato=1;trofeo('mercato');sfx('drum');banner({tipo:'blu',ico:['olio','#6a7a1a'],etichetta:'Mercato',titolo:'Trattieni l’olio',sotto:`Questa stagione il tuo olio non va in borsa. La prossima, il prezzo salirà di circa il ${trattPerc()}%.`,dur:3000});save()}
+function svendi(){const T=S.tr;if(!T.mkt||T.sv===S.stTot)return;if(dispon('olio',1)<200){toast('🫙 Servono almeno 200 kg di olio');sfx('fail');return}
+ let q=0,r=0;[1,2,3].forEach(s=>{const x=Math.min(S.stock.olio[s],1000-q);if(x>0){S.stock.olio[s]-=x;q+=x;r+=x*prezzo('olio',s)*.85}});incassa(r,'olio');T.vk+=q;T.sv=S.stTot;const g=+(.03*q/1000).toFixed(3);T.rq=Math.max(.08,T.rq-g);S.prezzi.olio*=.96;
+ FL().mercatoUsato=1;trofeo('mercato');sfx('cash');banner({tipo:'rosso',ico:['giu','#8a2a2a'],etichetta:'Guerra dei prezzi',titolo:`Svenduti ${it(q)} kg a −15%`,sotto:`I clienti dei Malerba vengono da te. La loro quota scende al ${Math.round(T.rq*100)}%.`,dur:3000});save()}
+function registraMarchio(){const T=S.tr;if(T.marchio||!S.azienda)return;if(S.soldi<5000){toast('💶 Servono € 5.000');sfx('fail');return}paga(5000,'marchio');T.marchio=1;sfx('fanfare');banner({tipo:'oro',ico:['penna','#5a2e44'],etichetta:'Marchio registrato',titolo:`${S.azienda} ®`,sotto:'Da oggi l’olio col tuo nome vale il 6% in più, in borsa e negli ordini.'});save()}
+
+/* ---------- il tradimento e l'operazione ---------- */
+function tradimento(){const F=FL();F.tradito=1;S.tr.nico=1;S.tr.klausNo=1;S.tr.fat.chi=S.tonino?'tonino':null;S.tr.fat.on=0;S.ordini=S.ordini.filter(o=>o.chi!=='klaus');segna('tradimento');save();
+ return banner({tipo:'rosso',ico:['spada','#6a1a1a'],etichetta:'Il tradimento',titolo:'Nico ti ha venduto',sotto:'Il campione della Sfida l’aveva cambiato lui.',righe:['Se ne va all’Oleificio Malerba','Si porta via Klaus e i clienti tedeschi','Il fattore non c’è più: riaccendilo con Tonino, in Azienda'],suono:'alarm'})}
+function operazione(){const F=FL(),P=S.tr.pz;F.operazione=1;S.tr.rq=Math.max(.1,S.tr.rq-.06);S.gr.att=S.gr.att.filter(g=>g.k!=='pizzo'&&g.k!=='vigilanza');const era=P.stato;P.stato=era?'chiuso':null;P.era=era;
+ if(era==='denuncia'&&P.danni)incassa(Math.round(P.danni*.15),'indennizzi');save()}
+function linesOperazione(){const P=S.tr.pz,e=P.stato;const L=[['maresciallo','Buongiorno. Stanotte abbiamo arrestato undici persone. Estorsioni, incendi, usura. Operazione «Ulivo nero».'],['maresciallo','L’Avvocato era il loro uomo per le campagne. Non tornerà a disturbarla.']];
+ if(e==='denuncia')L.push(['maresciallo','È partito tutto dalla sua denuncia. È stato il primo. Dopo di lei, altri sette hanno trovato il coraggio.'],['nonno','Hai sentito, Mimmo? Sette. Il coraggio è contagioso.']);
+ else if(e==='rifiuta')L.push(['maresciallo','Lei non ha mai pagato, lo sappiamo dalle intercettazioni. Poteva aiutarci prima, ma ha tenuto la schiena dritta. Non è poco.']);
+ else if(e==='paga')L.push(['maresciallo','Nei quaderni dell’Avvocato c’è il suo nome. Lei pagava, vero?',[['🙋 Sì, pagavo. Avevo paura.',()=>[['maresciallo','Lo capisco. Chi paga è una vittima, non un complice. Mi metta tutto per iscritto: da oggi non paga più nessuno.']]],['🤐 Non so di cosa parla',()=>{nuovaVoce('multa','Sanzione: false dichiarazioni nell’indagine «Ulivo nero»',6000,S.stTot+1);return[['maresciallo','…Come vuole. Ma mentire in un’indagine così è favoreggiamento. Ne risponderà.']]}]]]);
+ L.push(['maresciallo','Una cosa ancora. Tra i telefoni ascoltati c’era quello di Rocco Malerba. Parlarci non è reato. Ma da dove vengono i soldi del suo oleificio, adesso lo guardiamo da vicino.'],['nonno','Il castello di carte dei Malerba comincia a tremare.'],()=>{operazione();return banner({tipo:'blu',ico:['scudo','#2f4a6e'],etichetta:'Operazione «Ulivo nero»',titolo:'Undici arresti',sotto:'Niente più pizzo, niente più vandali. E i Malerba perdono clienti.'})});return L}
+
+/* ---------- a ogni stagione ---------- */
+function trFine(brutto){initTr();const T=S.tr;
+ if(T.pz.stato==='paga'){const imp=pizzoImp();paga(imp,'pizzo',1);brutto.push(`🐺 Il pizzo all’Avvocato: −${eur(imp)}`);if(S.stTot-T.pz.da===4)brutto.push('🐺 L’Avvocato alza la cifra: «la vita è cara per tutti»')}
+ T.vh.push(T.vk||0);T.vk=0;while(T.vh.length>4)T.vh.shift()}
+function trInizio(){initTr();const T=S.tr;
+ if(T.trat===S.stTot-1){const X=trattPerc()/100;S.shock.olio=(S.shock.olio||1)*(1+X);S.prezzi.olio*=1+X*.8;if(!TURBO())setTimeout(()=>banner({tipo:'oro',ico:['su','#2f7a3e'],etichetta:'Mercato',titolo:`L’olio sale del ${Math.round(X*100)}%`,sotto:'Il tuo olio è mancato: adesso tutti lo cercano. Vendi!',dur:3000,confetti:false}),600)}
+ if(capitolo()>=2&&(T.pz.stato==='rifiuta'||T.pz.stato==='denuncia')&&!FL().operazione)vandalo();
+ mezziRubati();sfStagione();sfProva();
+ if(roccoChiuso()&&T.chiuso===S.stTot&&!TURBO()&&S.coda.olive.length===0)setTimeout(()=>toast('🔒 Questa stagione il frantoio di Rocco è chiuso per te: si va ad Andria'),3000);save()}
+function trEvento(tipo,d){if(!S.tr)return;const T=S.tr,F=T.sf;
+ if(tipo==='vendita'&&d.k==='olio'){T.vk+=d.q;if(F&&F.stato==='via'&&F.k==='ruggiero'){if(S.prezzi.olio/prezzoBase('olio')>=F.soglia){F.kg+=d.q;if(!TURBO())toast(`✅ Venduto sopra la soglia di Ruggiero: ${it(F.kg)}/${it(F.tgt)} kg`)}else if(!TURBO())toast('❌ Sotto la soglia di Ruggiero: questa vendita non conta')}}
+ if(tipo==='ordine'){if(d.p==='olio')T.vk+=d.q;if(F&&F.stato==='via'){if(F.k==='gina'&&d.spec==='gina')F.tuoi++;if(F.k==='pasquale'&&d.spec==='fiera')F.ok=1;if(F.k==='nico'&&d.spec==='nico'){F.n++;if(F.n<3)ordineKlaus()}}}}
+let RIPQ='';
+function trTick(){if(!S||!S.tr)return;if(S.tr.sf&&S.tr.sf.stato==='attesa'&&!DLG)sfProva();if(S.tr.sf&&S.tr.sf.stato==='vinta'&&VINCO!==S.tr.sf.k)chiudiVinta(S.tr.sf.k);sfTick();
+ // se la partita si è chiusa a metà di un momento della storia, lo si riprende
+ const q=Q[S.storia.q];if(q&&S.storia.visti[q.id]&&!DLG&&!DLGRUN&&!$('#ovl').className.includes('on')){
+  if(q.duello&&!S.tr.lista[q.duello]&&(!S.tr.sf||S.tr.sf.k!==q.duello))sfAvvia(q.duello);
+  else if(q.ripeti&&RIPQ!==q.id&&q.chk()[0]<q.chk()[1]){RIPQ=q.id;setTimeout(()=>{const q2=Q[S.storia.q];if(q2===q&&!DLGRUN&&q.chk()[0]<q.chk()[1])dialogo(q.ripeti())},2500)}}fattoreTick();if(SHEET===shOrdini&&S.ordini.some(o=>o.gfine))rifai()}
+
+/* ---------- i fogli: Azienda e Lista ---------- */
+function shLista(){initTr();FL().listaVista=1;const T=S.tr,cur=sfK();
+ let h=testa(med('corona','#b8860b'),'La Lista','I Signori dell’olio della Murgia. Battili tutti, dal sei all’uno.');
+ h+=`<div class="lista">${LISTA.map((k,i)=>{const bat=T.lista[k],ign=k==='nico'&&!FL().tradito,now=cur===k,P=PG[k];
+  return`<div class="lrow${bat?' bat':''}${now?' now':''}${ign?' ign':''}${i===0?' uno':''}"><span class="ln">${i+1}</span><span class="lp" style="--c:${ign?'#1b1b1b':P.c}">${ign?'<i>?</i>':volto(k)}</span><div class="ltx"><b>${ign?'Sconosciuto':P.n}</b><small>${ign?'Nessuno sa chi sia il numero due':`${SFIDE[k].tit}: ${SFIDE[k].d.charAt(0).toLowerCase()+SFIDE[k].d.slice(1)}`}</small></div>${bat?'<span class="lst">Battuto</span>':now?'<span class="lnow">In sfida</span>':''}</div>`}).join('')}</div>`;
+ return h}
+function shAzienda(){initTr();const T=S.tr,F=FL(),nb=Object.keys(T.lista).length;
+ let h=testa(med('corona','#b8860b'),S.azienda?esc(S.azienda):'La tua azienda',S.azienda?`di ${esc(S.nome)} · ${TAGLIE[taglia()]}`:'Ancora senza nome: arriverà il momento');
+ h+=`<div class="card az"><div class="tmb"><span>${S.azienda?esc(S.azienda):'—'}</span><small>${T.marchio?'marchio registrato':'masseria'}</small></div><div class="azt">${T.storico?`<p>${ic('frantoio')} Frantoio storico: olio +7%</p>`:''}${T.marchio?`<p>${ic('penna')} Marchio registrato: olio +6%</p>`:''}${!T.marchio&&S.azienda?`<button class="b sm gold" data-act="marchio" ${S.soldi<5000?'disabled':''}>Registra il marchio · € 5.000</button><small class="mut">L’olio col tuo nome vale il 6% in più, in borsa e negli ordini.</small>`:''}${!S.azienda?'<small class="mut">Il nome lo scegli all’inizio del secondo anno.</small>':''}</div></div>`;
+ h+=`<button class="row" data-act="lista"><span class="re">${med('corona','#b8860b')}</span><span class="rt"><b>La Lista</b><small>${F.listaVista||nb?`${nb} Signori dell’olio battuti su 6${sfK()?' · in sfida: '+PG[sfK()].n:''}`:'Si apre nel secondo anno'}</small></span></button>`;
+ if(T.fat.chi){const P=PG[T.fat.chi],ok=fattoreOk();h+=`<div class="card fat"><div class="fh"><span class="fp" style="--c:${P.c}">${volto(T.fat.chi)}</span><div><b>Il fattore: ${P.n}</b><small>${ok?'Fa partire i lavori di stagione, ritira i risultati e porta le olive al frantoio. Tu pensi alle sfide.':T.fat.chi==='tonino'&&!S.tonino?'Assumi Tonino (Negozio → Squadre)':'Spento: i lavori li fai partire tu.'}</small></div></div><div class="tg"><button class="b sm ${T.fat.on?'':'gray'}" data-act="fatt">${T.fat.on?(T.fat.chi==='nico'?'Acceso · gratis':'Acceso · € 350 a stagione'):'Spento'}</button><button class="b sm ${T.fat.racc?'blue':'gray'}" data-act="fattr">${T.fat.racc?'Raccolte: le fa lui':'Raccolte: le faccio io'}</button></div></div>`}
+ else if(F.tradito)h+=`<div class="card mut">${ic('spada')} Il fattore se n’è andato con i Malerba. Assumi Tonino per avere un fattore di cui fidarti.</div>`;
+ if(T.mkt){const q=quota(),rq=T.rq,tk=trattOk();h+=`<div class="card mkt"><div class="pt">${ic('su')} Il mercato dell’olio della Murgia</div><div class="qv"><span>${esc(S.azienda||S.nome)}</span><div class="qb2"><i style="width:${clamp(q/.5*100,0,100)}%"></i></div><b>${Math.round(q*100)}%</b></div><div class="qv mal"><span>Malerba</span><div class="qb2"><i style="width:${clamp(rq/.5*100,0,100)}%"></i></div><b>${Math.round(rq*100)}%</b></div><small class="mut">La quota è l’olio venduto nell’ultimo anno (borsa e ordini) su circa ${it(MERC/1000)} tonnellate che si vendono in zona.</small>
+  <button class="b sm ${tk&&T.trat!==S.stTot?'':'gray'}" data-act="trat" ${tk?'':'disabled'}>${T.trat===S.stTot?'Stai trattenendo l’olio':tk?'Trattieni l’olio':'Trattieni: tra '+(4-(S.stTot-T.trat))+' stagioni'}</button><small class="mut">Per una stagione non vendi olio in borsa; la stagione dopo il prezzo sale di circa il ${trattPerc()}%. Più è grande la tua quota, più sale.</small>
+  <button class="b sm red" data-act="svendi" ${T.sv===S.stTot||dispon('olio',1)<200?'disabled':''}>Svendi fino a 1.000 kg a −15%</button><small class="mut">Guerra dei prezzi: guadagni meno, ma i clienti dei Malerba vengono da te e la loro quota scende. Una volta a stagione.</small></div>`}
+ if(T.pz.stato){const st=T.pz.stato,M={paga:`Paghi il pizzo: ${eur(pizzoImp())} a stagione.`,rifiuta:'Hai rifiutato il pizzo, senza denunciare.',denuncia:'Hai denunciato il pizzo: i Carabinieri ti proteggono.',chiuso:'Il clan è stato arrestato. Nessuno chiede più niente.'};h+=`<div class="card"><div class="pt">${ic('scudo')} Sicurezza</div><p>${M[st]}${T.pz.vig?' Telecamere e guardia notturna attive.':''}${T.pz.danni?` Danni subiti: ${eur(T.pz.danni)}.`:''}</p></div>`}
+ return h}
+/* ---------- i tocchi nuovi ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!S)return;const a=b.dataset.act;
+ const O={lista:()=>apri(shLista),azienda:()=>apri(shAzienda),fatt:()=>{if(!S.tr.fat.on&&S.tr.fat.chi==='tonino'&&!S.tonino){toast('Prima assumi Tonino (Negozio → Squadre)');sfx('fail');return}S.tr.fat.on=S.tr.fat.on?0:1;sfx('tap');save();rifai()},fattr:()=>{S.tr.fat.racc=S.tr.fat.racc?0:1;sfx('tap');save();rifai()},
+  trat:()=>{trattieni();rifai()},svendi:()=>{svendi();rifai()},marchio:()=>{registraMarchio();rifai()},sfidaolio:()=>sfidaOlio(),riscatto:()=>riscatta()};
+ if(O[a]){e.stopPropagation();O[a]()}},true);
+
+/* ---------- vecchi salvataggi: si entra nella storia nuova dal secondo anno ---------- */
+const OLDQ=['racc','olio','lucia','semina','inverno','pota','tonino','prim','rata','mosca','treb','anno','mag','ovile','rata2','frant','scuot','petrosa','vigna','cantina','rata3','vino','agri','fiera','m4','asta','re'];
+function migraStoria(){initTr();const St=S.storia;if(St.v===6)return;St.v=6;if(!S.started)return;const qi=St.q,old=OLDQ[Math.min(qi,OLDQ.length-1)],F=St.flags;
+ const idx=id=>Q.findIndex(q=>q.id===id);if(qi<=1)return;
+ St.skip={};OLDQ.slice(0,qi).forEach(id=>St.skip[id]=1);
+ if(qi<=OLDQ.indexOf('anno')){St.q=idx('sfida');return}
+ S.tr.sf=null;F.sfida=1;F.rocco=1;St.visti.sfida=1;if(lv('frantoio'))F.riscatto=1;else F.frantoioPerso=1;delete F.frantoio;delete F.frantoioAsta;St.q=idx('nome');S.tr.migrata=1}
 
 /* ============ 15) INTERFACCIA: HUD, missione, bolle sul mondo, schede ============ */
 let SHEET=null,PAUSA=false;
@@ -1996,7 +2372,7 @@ function didascalia(t,s){const e=$('#cine');e.innerHTML=`${t}<small>${s||''}</sm
 let VSOLDI=null;
 function hud(){if(!S)return;const av=$('#prof .av');if(av&&!av.querySelector('svg'))av.insertAdjacentHTML('afterbegin',volto('io'));const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.innerHTML!==String(v))e.innerHTML=v};
  if(VSOLDI==null)VSOLDI=S.soldi;VSOLDI+=(S.soldi-VSOLDI)*.18;if(Math.abs(S.soldi-VSOLDI)<1)VSOLDI=S.soldi;set('hSoldi',it(Math.round(VSOLDI)));$('#cassa').classList.toggle('rosso',S.soldi<0);
- set('hStelle',S.stelle);set('hLiv',S.liv);set('hNome',esc(S.nome));const x0=S.liv>1?XPLIV(S.liv-1):0,x1=XPLIV(S.liv);$('#hXp').style.width=clamp((S.xp-x0)/(x1-x0)*100,0,100)+'%';
+ set('hStelle',S.stelle);set('hLiv',S.liv);set('hNome',esc(S.azienda||S.nome));const x0=S.liv>1?XPLIV(S.liv-1):0,x1=XPLIV(S.liv);$('#hXp').style.width=clamp((S.xp-x0)/(x1-x0)*100,0,100)+'%';
  const SG=STAGIONI[S.st];set('hStag',`${SG.n} · anno ${S.anno}`);const si=$('#stag .med');if(si&&si.dataset.k!==String(S.st)){si.dataset.k=S.st;si.style.setProperty('--m',STCOL[S.st]);si.innerHTML=ic(STIC[S.st])}const hb=$('#hud').getBoundingClientRect().bottom;$('#quest').style.top=(hb+6)+'px';$('#stag').style.setProperty('--c',SG.c);
  set('hMag',`${it(occMag())}/${it(capMag())}`);$('#magbtn').classList.toggle('pieno',occMag()>=capMag()*.95);
  
@@ -2005,11 +2381,18 @@ function hud(){if(!S)return;const av=$('#prof .av');if(av&&!av.querySelector('sv
  const sq=squadreTot()-squadreUsate();set('hSq',`${ic('operai')}<span>${sq}/${squadreTot()}</span>`);set('grB',badgeProblemi()||'');
  aggiornaMissione()}
 /* la missione in alto a sinistra: breve e chiara, con l'obiettivo lungo sotto */
-let QK='';function aggiornaMissione(){const q=Q[S.storia.q],el=$('#quest');let h;
- if(!q)h=`<div class="qc">🌳 Gioco libero</div><div class="qt">Fai crescere la masseria</div>`;
+let QK='',QA='';function aggiornaMissione(){const q=Q[S.storia.q],el=$('#quest');let h;
+ if(!q)h=`<div class="qc">🌳 Gioco libero</div><div class="qt">Fai crescere ${S.azienda?esc(S.azienda):'la masseria'}</div>`;
  else{const[a,b]=q.chk(),C=CAP[q.cap],att=q.st!=null&&q.st!==S.st&&!S.storia.visti[q.id],ol=obiettivoLungo();
-  h=`<div class="qc">${C.e} Cap. ${q.cap+1} · ${C.n}</div><div class="qt">${att?`⏳ Aspetta ${STAGIONI[q.st].n.toLowerCase()}…`:q.t}</div>${!att&&b>1?`<div class="qb"><i style="width:${clamp(a/b*100,0,100)}%"></i><span>${it(Math.min(a,b))}/${it(b)}</span></div>`:''}${!att&&q.premio?`<div class="qp">${q.premio.s?`<span>${ICO.m}${keur(q.premio.s)}</span>`:''}${q.premio.st?`<span>${ICO.s}${q.premio.st}</span>`:''}<span>${ICO.x}${q.premio.xp}</span></div>`:''}${ol?`<div class="ql${ol.urg?' urg':''}">${ol.t} · ${ol.s}</div>`:''}`}
- if(h!==QK){QK=h;el.innerHTML=h;el.classList.remove('nuova');void el.offsetWidth;el.classList.add('nuova')}}
+  h=`<div class="qc">${C.e} Cap. ${q.cap+1} · ${C.n}</div><div class="qt">${att?`⏳ Aspetta ${STAGIONI[q.st].n.toLowerCase()}…`:q.t}</div>`;
+  const D=q.duello&&S.storia.visti[q.id]&&sfK()===q.duello?sfStato():null;
+  if(D&&!D.att){const P=PG[q.duello];h+=`<div class="duel"><div class="dr tu"><span class="dl">Tu</span><div class="db"><i style="width:${clamp(D.tu*100,0,100)}%"></i></div><b>${D.tl}</b></div><div class="dr lui"><span class="dl" style="--c:${P.c}">${P.n.split(' ')[0]}</span><div class="db"><i style="width:${clamp(D.lui*100,0,100)}%"></i></div><b>${D.ll}</b></div>${D.x?`<small>${D.x}</small>`:''}</div>`}
+  else if(D&&D.att&&D.msg)h+=`<div class="ql">${D.msg}</div>`;
+  else if(!att&&b>1)h+=`<div class="qb"><i style="width:${clamp(a/b*100,0,100)}%"></i><span>${it(Math.min(a,b))}/${it(b)}</span></div>`;
+  if(!att&&q.premio&&!D)h+=`<div class="qp">${q.premio.s?`<span>${ICO.m}${keur(q.premio.s)}</span>`:''}${q.premio.st?`<span>${ICO.s}${q.premio.st}</span>`:''}<span>${ICO.x}${q.premio.xp}</span></div>`;
+  if(ol&&!D)h+=`<div class="ql${ol.urg?' urg':''}">${ol.t} · ${ol.s}</div>`}
+ el.classList.toggle('vs',!!(q&&q.duello&&sfK()===q.duello));
+ if(h!==QK){QK=h;el.innerHTML=h;const ak=q?q.id+(q.chk()[0]):'';if(ak!==QA){QA=ak;el.classList.remove('nuova');void el.offsetWidth;el.classList.add('nuova')}}}
 /* ---------- bolle e timer sopra campi ed edifici ---------- */
 const BOL=new Map();
 function bolle(){const L=[],now=ORA();
@@ -2017,7 +2400,7 @@ function bolle(){const L=[],now=ORA();
   if(T){const k=clamp((now-T.inizio)/(T.fine-T.inizio),0,1),L2=LAV[T.lav];if(now>=T.fine)L.push({id:'f'+f.id,x:cx,z:cz,y:7,c:'bolla pronta',a:'chiudilav',v:T.id,h:`<i>${L2.e}</i><small>Fatto!</small>`});else L.push({id:'f'+f.id,x:cx,z:cz,y:7,c:'tmr',a:'campo',f:f.id,h:`${L2.e} ${mmss((T.fine-now)/1000)}<span class="tb"><i style="width:${k*100}%"></i></span>`});return}
   const td=lavoriDi(f).filter(id=>statoLav(f,id)==='dafare');if(td.length){const L2=LAV[td[0]];L.push({id:'f'+f.id,x:cx,z:cz,y:7,c:'bolla tsk'+(L2.must?' must':''),a:'campo',f:f.id,h:`<i>${L2.e}</i>${td.length>1?`<b>${td.length}</b>`:''}`})}});
  Object.keys(EDI5).forEach(k=>{if(lv(k)||k==='frantoio'||k==='masseria'||k==='rimessa'||S.cant.some(c=>c.k===k))return;const E=EDI5[k],r=reqEd(k);L.push({id:'l'+k,x:E.x,z:E.z,y:2.5,c:r?'vend lockt':'vend',a:'ed',v:k,h:r?`${ic('chiuso')}${E.n}`:`${ic('chiave')}${E.n} · ${keur(costoEd(k))}`})});
- S.campi.forEach(f=>{if(f.mine||!TERRE[f.id]||S.liv<TERRE[f.id].liv)return;L.push({id:'v'+f.id,x:(f.x0+f.x1)/2,z:(f.z0+f.z1)/2,y:4,c:'vend',a:'campo',f:f.id,h:`${ic('euro')}${keur(TERRE[f.id].p)}`})});
+ S.campi.forEach(f=>{if(f.mine||!TERRE[f.id]||S.liv<TERRE[f.id].liv)return;L.push({id:'v'+f.id,x:(f.x0+f.x1)/2,z:(f.z0+f.z1)/2,y:4,c:'vend',a:'campo',f:f.id,h:`${ic('euro')}${keur(prezzoTerra(f.id))}`})});
  const E=EDI5.frantoio,EC=EDI5.cantina;
  if(S.mol){if(now>=S.mol.fine)L.push({id:'mol',x:E.x,z:E.z,y:12,c:'bolla pronta',a:'olio',h:`<i>🫙</i><small>Olio!</small>`});else L.push({id:'mol',x:E.x,z:E.z,y:12,c:'tmr',a:'ed',v:'frantoio',h:`🏭 ${mmss((S.mol.fine-now)/1000)}<span class="tb"><i style="width:${clamp((now-S.mol.inizio)/(S.mol.fine-S.mol.inizio),0,1)*100}%"></i></span>`})}
  else if(S.coda.olive.length)L.push({id:'mol',x:E.x,z:E.z,y:12,c:'bolla tsk must',a:'ed',v:'frantoio',h:`<i>🫒</i><small>${keur(oliveAttesa()).replace('€ ','')} kg</small>`});
@@ -2046,8 +2429,8 @@ function aggiornaMano(){const h=$('#mano'),q=Q[S.storia.q];let p=null;
 /* ---------- la scheda del campo: lavori della stagione e raccolto previsto ---------- */
 function shCampo(id){const f=campo(id),C=COLT[f.crop],SG=STAGIONI[S.st];
  if(!f.mine){const T=TERRE[f.id];const lock=!T||S.liv<T.liv,cap=tuoi().length>=EDI5.masseria.campi[lvM()];
-  return testa(C.e,f.nome,`${f.ha} ha · ${C.n.toLowerCase()}${f.eta?` · ${f.eta} anni`:''}`)+`<div class="card"><div class="big">${T?eur(T.p):'—'}</div><p class="mut">${lock?`🔒 Si sblocca al livello ${T?T.liv:'?'}`:cap?`🏠 Masseria piena: con il livello ${lvM()} puoi avere ${EDI5.masseria.campi[lvM()]} campi`:'Rende circa '+it(C.resa*f.ha)+' kg di '+PRODOTTI[C.prod].n.toLowerCase()+' l’anno'}</p></div>
-   <button class="b gold big" data-act="compra" data-v="${f.id}" ${lock||cap?'disabled':''}>🪧 Compra ${T?eur(T.p):''}</button>`}
+  return testa(C.e,f.nome,`${f.ha} ha · ${C.n.toLowerCase()}${f.eta?` · ${f.eta} anni`:''}`)+`<div class="card"><div class="big">${T?eur(prezzoTerra(f.id)):'—'}</div>${T&&prezzoTerra(f.id)<T.p?`<p class="mut">Prezzo d’amico: valeva ${eur(T.p)}</p>`:''}<p class="mut">${lock?`🔒 Si sblocca al livello ${T?T.liv:'?'}`:cap?`🏠 Masseria piena: con il livello ${lvM()} puoi avere ${EDI5.masseria.campi[lvM()]} campi`:'Rende circa '+it(C.resa*f.ha)+' kg di '+PRODOTTI[C.prod].n.toLowerCase()+' l’anno'}</p></div>
+   <button class="b gold big" data-act="compra" data-v="${f.id}" ${lock||cap?'disabled':''}>🪧 Compra ${T?eur(prezzoTerra(f.id)):''}</button>`}
  let h=testa(C.e,f.nome,`${f.ha} ha · ${C.n.toLowerCase()}${f.ultimo&&f.ultimo.kg?` · ultimo raccolto ${stelleH(f.ultimo.stelle)}`:''}`);
  if(f.crop==='grano'&&!f.y.seminato&&!f.raccolto)h+=`<div class="card mut">🌱 Non ancora seminato: senza semina in autunno, niente grano in estate.</div>`;else if(!f.raccolto){const P=previsione(f);h+=`<div class="card prev"><div class="pt">Raccolto previsto</div><div class="big">${it(P.kg)} kg ${f.crop==='olivo'||f.crop==='vite'?stelleH(P.stelle):''}</div><div class="chips">${P.L.map(([n,k])=>`<span class="${k>1?'su':k<1?'giu':''}">${n}${k!==1?` ${k>1?'+':'−'}${Math.round(Math.abs(k-1)*100)}%`:''}</span>`).join('')}</div></div>`}
  else if(f.raccolto)h+=`<div class="card prev"><div class="pt">Raccolto di quest’anno</div><div class="big">${f.ultimo&&f.ultimo.kg?it(f.ultimo.kg)+' kg '+stelleH(f.ultimo.stelle):'perso 😢'}</div></div>`;
@@ -2068,15 +2451,13 @@ function scontrino(f,P){if(TURBO())return Promise.resolve();return BANQ=BANQ.the
  r.querySelector('button').onclick=()=>{sfx('pop');r.className='';r.innerHTML='';res()}}))}
 /* ---------- le schede degli edifici ---------- */
 function shEd(k){const E=EDI5[k],l=lv(k),c=S.cant.find(x=>x.k===k),rq=reqEd(k);let h='';
- if(k==='frantoio'&&!l){const dc=S.storia.flags.frantoioPerso;h=testa('🏭',dc?'Frantoio di Don Carmine':'Frantoio di Michele',dc?'Molitura cara, ma l’unico in zona':'Ti molisce le olive a pagamento');
-  h+=moliHTML(dc?.22:EDI5.frantoio.mol[0]);if(S.storia.flags.frantoio&&!dc)h+=`<div class="card gold"><b>🔑 Michele lo vende</b><p>Tuo per sempre: molitura a 6 cent, più veloce, e in autunno moli per gli altri.</p><button class="b gold big" data-act="costr" data-v="frantoio" ${costoEd('frantoio')>S.soldi?'disabled':''}>Compra · ${eur(costoEd('frantoio'))}</button></div>`;
-  else if(dc)h+=`<div class="card"><b>🏗️ Costruisci il tuo frantoio</b><p class="mut">Sullo stesso terreno, tutto nuovo.</p><button class="b gold big" data-act="costr" data-v="frantoio" ${rq||costoEd('frantoio')>S.soldi?'disabled':''}>Costruisci · ${eur(costoEd('frantoio'))}</button>${rq?`<p class="mut">🔒 ${rq}</p>`:''}</div>`;return h}
- h=testa(E.e,E.n+(l?` <span class="lvp">Lv ${l}</span>`:''),E.d);
+ if(k==='frantoio'&&!l)return htmlFrantoioPerso();
+ h=testa(E.e,(k==='frantoio'&&S.tr&&S.tr.storico?'Frantoio storico di Michele':E.n)+(l?` <span class="lvp">Lv ${l}</span>`:''),E.d);
  if(k==='frantoio')h+=moliHTML(EDI5.frantoio.mol[l]);
  if(k==='cantina'&&l){h+=S.vin?`<div class="card"><b>🍷 Vinificazione</b>${ORA()>=S.vin.fine?`<button class="b big" data-act="vino">🍷 Raccogli il vino</button>`:`<div class="qb"><i style="width:${clamp((ORA()-(S.vin.fine-EDI5.cantina.dur[l]*1000))/(EDI5.cantina.dur[l]*1000)*100,0,100)}%"></i><span>${mmss((S.vin.fine-ORA())/1000)}</span></div>`}</div>`:S.coda.uva.length?`<div class="card"><b>🍇 ${it(S.coda.uva.reduce((a,x)=>a+x.kg,0))} kg di uva</b><button class="b big" data-act="vinifica">🍷 Fai il vino</button></div>`:`<div class="card mut">Cantina: ${it(occVino())}/${it(capVino())} L</div>`}
  if(k==='magazzino')h+=`<div class="card"><div class="pt">Dentro: ${it(occMag())} / ${it(capMag())} kg</div><div class="qb"><i style="width:${clamp(occMag()/capMag()*100,0,100)}%"></i></div><div class="stk">${[3,2,1].map(s=>S.stock.olio[s]?`<span>🫙 ${it(S.stock.olio[s])} kg ${stelleH(s)}</span>`:'').join('')}${S.stock.mandorle?`<span>🌰 ${it(S.stock.mandorle)} kg</span>`:''}${S.stock.formaggio?`<span>🧀 ${it(S.stock.formaggio)} kg</span>`:''}${S.stock.grano?`<span>🌾 ${it(S.stock.grano)} kg (silos)</span>`:''}</div><button class="b blue" data-act="borsa">📈 Vendi in borsa</button></div>`;
  if(k==='masseria')h+=`<div class="card"><div class="pt">Con questo livello</div><p>🗺️ Fino a ${EDI5.masseria.campi[l]} campi (ne hai ${tuoi().length}) · 🏗️ edifici fino al livello ${l}</p></div>`;
- if(k==='alloggi')h+=`<div class="card"><p>👷 Squadre: ${squadreTot()} (tu e il nonno${S.tonino?', Tonino':''}${l?`, ${l} dagli alloggi`:''})</p></div>`;
+ if(k==='alloggi')h+=`<div class="card"><p>👷 Squadre: ${squadreTot()} (tu e il nonno${S.tonino?', Tonino':''}${S.tr&&S.tr.nico===2?', Nico':''}${l?`, ${l} dagli alloggi`:''})</p></div>`;
  if(k==='rimessa')h+=listaMezzi(1);
  if(S.rac[k])h+=`<button class="b gold big" data-act="rac" data-v="${k}">${k==='ovile'?'🧀':'💶'} Raccogli ${k==='ovile'?it(S.rac[k])+' kg':eur(S.rac[k])}</button>`;
  if(c){const n=stelleTempo((c.fine-ORA())/1000);h+=`<div class="card"><b>🔨 In cantiere: livello ${c.lv}</b><div class="qb"><i style="width:${clamp((ORA()-c.inizio)/(c.fine-c.inizio)*100,0,100)}%"></i><span>${mmss((c.fine-ORA())/1000)}</span></div><button class="b blue" data-act="cantora" data-v="${k}">⚡ Finisci ora · ⭐${n}</button></div>`}
@@ -2091,7 +2472,7 @@ let NEG='edifici';
 function shNegozio(){const T=[['edifici','🏗️','Edifici'],['mezzi','🚜','Mezzi'],['terreni','🗺️','Terre'],['squadre','👷','Squadre'],['speciali','✨','Extra']];let h=testa('🛒','Negozio','')+`<div class="tabs">${T.map(([k,e,n])=>`<button class="${NEG===k?'on':''}" data-act="neg" data-v="${k}">${e} ${n}</button>`).join('')}</div>`;
  if(NEG==='edifici')h+=`<div class="grid">${Object.keys(EDI5).map(k=>{const E=EDI5[k],l=lv(k),r=reqEd(k),c=S.cant.find(x=>x.k===k);return`<button class="ecard${r&&!l?' lock':''}" data-act="ed" data-v="${k}"><span class="ee">${E.e}</span><b>${E.n}</b><small>${c?'🔨 in cantiere':l?`Lv ${l}${l<E.max?` → ${keur(costoEd(k))}`:' ⭐'}`:r?'🔒 '+r:keur(costoEd(k))}</small></button>`}).join('')}</div>`;
  if(NEG==='mezzi')h+=listaMezzi();
- if(NEG==='terreni')h+=S.campi.filter(f=>!f.mine&&TERRE[f.id]).sort((a,b)=>TERRE[a.id].liv-TERRE[b.id].liv).map(f=>{const t=TERRE[f.id],lock=S.liv<t.liv;return`<button class="row${lock?' lock':''}" data-act="vedi" data-f="${f.id}"><span class="re">${COLT[f.crop].e}</span><span class="rt"><b>${f.nome}</b><small>${f.ha} ha · ${COLT[f.crop].n.toLowerCase()}${lock?` · 🔒 livello ${t.liv}`:''}</small></span><span class="rv">${keur(t.p)}</span></button>`}).join('');
+ if(NEG==='terreni')h+=S.campi.filter(f=>!f.mine&&TERRE[f.id]).sort((a,b)=>TERRE[a.id].liv-TERRE[b.id].liv).map(f=>{const t=TERRE[f.id],lock=S.liv<t.liv;return`<button class="row${lock?' lock':''}" data-act="vedi" data-f="${f.id}"><span class="re">${COLT[f.crop].e}</span><span class="rt"><b>${f.nome}</b><small>${f.ha} ha · ${COLT[f.crop].n.toLowerCase()}${lock?` · 🔒 livello ${t.liv}`:''}</small></span><span class="rv">${keur(prezzoTerra(f.id))}</span></button>`}).join('');
  if(NEG==='squadre'){h+=`<div class="card"><p>👷 Squadre: <b>${squadreTot()}</b>. Ogni squadra fa un lavoro alla volta. Il contoterzista non usa le tue squadre.</p></div>`;
   h+=S.tonino?`<div class="row"><span class="re">👨‍🌾</span><span class="rt"><b>Tonino e la sua squadra</b><small>€ 900 a stagione</small></span><span class="rv">✅</span></div>`:`<button class="row" data-act="tonino"><span class="re">👨‍🌾</span><span class="rt"><b>Assumi Tonino</b><small>+1 squadra · € 900 a stagione</small></span><span class="rv">Assumi</span></button>`;
   h+=`<button class="row" data-act="ed" data-v="alloggi"><span class="re">🛖</span><span class="rt"><b>Alloggi operai</b><small>+1 squadra per livello · € 700 a stagione l’una</small></span><span class="rv">›</span></button>`;
@@ -2101,10 +2482,12 @@ function shNegozio(){const T=[['edifici','🏗️','Edifici'],['mezzi','🚜','M
  return h}
 /* ---------- ordini ---------- */
 function shOrdini(){let h=testa('📋','Ordini','Pagano più della borsa. Consegna prima che scadano!');if(!S.ordini.length)h+=`<div class="card mut">Nessun ordine per ora. ${S.storia.q<3?'Arriveranno quando avrai il primo olio.':'Ne arrivano di nuovi ogni stagione.'}</div>`;
- h+=S.ordini.map(o=>{const P=PG[o.chi],pr=PRODOTTI[o.p],ok=dispon(o.p,o.st)>=o.q,sc=o.scade-S.stTot;return`<div class="ocard${ok?' ok':''}"><div class="op" style="--c:${P.c}">${volto(o.chi)}</div><div class="ob"><small>${P.n}${o.spec?' · speciale':''}</small><b>${pr.e} ${it(o.q)} ${pr.u} di ${pr.n.toLowerCase()} ${o.st?stelleH(o.st):''}</b><div class="or">💶 ${eur(o.pay)} · ✨${o.xp}${o.stelle?` · ⭐${o.stelle}`:''}${!o.spec?` · <span class="${sc<=1?'r':''}">⏳ ${sc} st.</span>`:''}</div><div class="oh">Hai ${it(dispon(o.p,o.st))} ${pr.u}</div></div><button class="b sm ${ok?'':'gray'}" data-act="consegna" data-v="${o.id}">${ok?'🚚<br>Consegna':'Manca'}</button></div>`}).join('');return h}
+ h+=S.ordini.map(o=>{const P=PG[o.chi],pr=PRODOTTI[o.p],ok=dispon(o.p,o.st)>=o.q,sc=o.scade-S.stTot,tag=o.spec==='gina'?`<em class="oct">Conteso con Gina · ${mmss(Math.max(0,(o.gfine-ORA())/1000))}</em>`:o.spec==='nico'?'<em class="oct">Il contratto: contro Nico</em>':o.spec==='fiera'?'<em class="oct">La Fiera: contro i Dibenedetto</em>':'';return`<div class="ocard${ok?' ok':''}${tag?' sfo':''}"><div class="op" style="--c:${P.c}">${volto(o.chi)}</div><div class="ob">${tag}<small>${o.cli?esc(o.cli):P.n}${o.spec&&!tag?' · speciale':''}</small><b>${pr.e} ${it(o.q)} ${pr.u} di ${pr.n.toLowerCase()} ${o.st?stelleH(o.st):''}</b><div class="or">💶 ${eur(o.pay)} · ✨${o.xp}${o.stelle?` · ⭐${o.stelle}`:''}${!o.spec?` · <span class="${sc<=1?'r':''}">⏳ ${sc} st.</span>`:''}</div><div class="oh">Hai ${it(dispon(o.p,o.st))} ${pr.u}</div></div><button class="b sm ${ok?'':'gray'}" data-act="consegna" data-v="${o.id}">${ok?'🚚<br>Consegna':'Manca'}</button></div>`}).join('');return h}
 /* ---------- borsa ---------- */
 function spark(a,w=90,h=28){if(!a||a.length<2)return'';const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;const pts=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-(v-mn)/r*h).toFixed(1)}`).join(' ');const up=a[a.length-1]>=a[0];return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${up?'#5fd35f':'#ff5a4e'}" stroke-width="2.2" stroke-linejoin="round"/></svg>`}
-function shBorsa(){let h=testa('📈','Borsa di Bari','I prezzi si muovono in diretta: vendi quando salgono');const R=[];
+function shBorsa(){let h=testa('📈','Borsa di Bari','I prezzi si muovono in diretta: vendi quando salgono');const R=[],F=S.tr&&S.tr.sf,rg=F&&F.stato==='via'&&F.k==='ruggiero',rr=S.prezzi.olio/prezzoBase('olio');
+ if(rg)h+=`<div class="card rugg${rr>=F.soglia?' ok':''}"><b>${rr>=F.soglia?'Sopra la soglia di Ruggiero: vendi!':'Sotto la soglia di Ruggiero: aspetta'}</b><p class="mut">L’olio adesso è ${rr>=1?'+':''}${it((rr-1)*100,1)}% sul prezzo normale. Contano solo le vendite sopra +${Math.round((F.soglia-1)*100)}%. Venduti bene: ${it(F.kg)}/${it(F.tgt)} kg · Ruggiero chiude tra ${mmss(Math.max(0,F.dur-(ORA()-F.t0)/1000))}</p></div>`;
+ if(S.tr&&S.tr.trat===S.stTot)h+=`<div class="card mut">🫙 Stai trattenendo l’olio: questa stagione non lo vendi in borsa. La prossima, il prezzo sale.</div>`;
  [3,2,1].forEach(s=>{if(S.stock.olio[s])R.push(['olio',s])});[3,2,1].forEach(s=>{if(S.stock.vino[s])R.push(['vino',s])});['grano','mandorle','formaggio'].forEach(k=>{if(S.stock[k])R.push([k,0])});
  if(!R.length)h+=`<div class="card mut">Il magazzino è vuoto. Raccogli, fai l’olio, poi torna qui.</div>`;
  h+=R.map(([k,s])=>{const P=PRODOTTI[k],q=s?S.stock[k][s]:S.stock[k],p=prezzo(k,s||2),a=S.storico[k]||[],d=a.length>1?(a[a.length-1]/a[0]-1)*100:0;return`<div class="bcard"><div class="bh"><span class="be">${P.e}</span><div><b>${P.n} ${s?stelleH(s):''}</b><small>${it(q)} ${P.u} · valgono ${eur(q*p)}</small></div><div class="bp"><b>${it(p,2)} €</b><small class="${d>=0?'g':'r'}">${d>=0?'▲':'▼'} ${it(Math.abs(d),1)}%</small></div></div><div class="bsl">${spark(a)}<button class="b sm gray" data-act="vendi" data-v="${k}" data-s="${s}" data-q="${Math.floor(q/2)}">Metà</button><button class="b sm" data-act="vendi" data-v="${k}" data-s="${s}" data-q="${q}">Tutto</button></div></div>`}).join('');
@@ -2115,9 +2498,9 @@ function shBanca(){const r=rataProssima();let h=testa('🏦','Banca del Tavolier
  if(r)h+=`<button class="b gold big" data-act="rata" ${S.soldi<r.imp?'disabled':''}>Paga la rata · ${eur(r.imp)}</button>`;
  h+=`<div class="card"><b>💸 Prestito veloce</b><p class="mut">+€ 10.000 subito. Restituisci € 12.500 insieme alla prossima rata. Massimo 2.</p><button class="b red" data-act="prestito" ${S.debito.prestiti>=2?'disabled':''}>Chiedi il prestito</button></div><div class="card mut">💰 Patrimonio netto: <b>${eur(patrimonio5())}</b></div>`;return h}
 /* ---------- storia: capitoli, missioni, personaggi, trofei ---------- */
-function shStoria(){const qi=S.storia.q,cap=capitolo();let h=testa('📖','La storia',`Capitolo ${Math.min(cap+1,4)} di 4`);
+function shStoria(){const qi=S.storia.q,cap=capitolo();let h=testa('📖','La storia',`Capitolo ${Math.min(cap+1,5)} di 5`);if(S.storia.flags.listaVista||(S.tr&&Object.keys(S.tr.lista).length))h+=`<button class="row" data-act="lista"><span class="re">${med('corona','#b8860b')}</span><span class="rt"><b>La Lista dei Signori dell’olio</b><small>${Object.keys(S.tr.lista).length} battuti su 6</small></span></button>`;
  h+=CAP.map((C,i)=>`<div class="capc${i<cap?' fatto':i===cap?' on':''}"><span>${i<=cap?C.e:'🔒'}</span><div><small>Capitolo ${i+1}</small><b>${i<=cap?C.n:'???'}</b></div>${i<cap?'✅':''}</div>${i===cap?`<div class="ql2">${Q.map((q,j)=>q.cap===i?`<div class="${j<qi?'ok':j===qi?'now':''}">${j<qi?'✅':j===qi?'👉':'⬜'} ${j<=qi?q.t:'…'}</div>`:'').join('')}</div>`:''}`).join('');
- h+=`<div class="sez">👥 Personaggi</div><div class="grid pg">${Object.keys(PG).filter(k=>S.storia.pg&&S.storia.pg[k]).map(k=>`<div class="pgc"><span style="--c:${PG[k].c}">${volto(k)}</span><b>${PG[k].n}</b><small>${PG[k].bio}</small></div>`).join('')}</div>`;
+ h+=`<div class="sez">👥 Personaggi</div><div class="grid pg">${Object.keys(PG).filter(k=>k!=='io'&&k!=='chef'&&S.storia.pg&&S.storia.pg[k]).map(k=>`<div class="pgc"><span style="--c:${PG[k].c}">${volto(k)}</span><b>${PG[k].n}</b><small>${PG[k].bio}</small></div>`).join('')}</div>`;
  h+=htmlAnnate();h+=`<div class="sez">🏆 Trofei ${Object.keys(S.trofei).length}/${Object.keys(TROFEI).length}</div><div class="grid tr">${Object.entries(TROFEI).map(([k,T])=>`<div class="trc${S.trofei[k]?' on':''}"><span>${S.trofei[k]?T[0]:'🔒'}</span><b>${T[1]}</b><small>${T[2]}</small></div>`).join('')}</div>`;return h}
 function shMenu(){return testa('⚙️','Menu','')+`<button class="row" data-act="audio"><span class="re">${S.audio===false?'🔇':'🔊'}</span><span class="rt"><b>Suoni</b><small>${S.audio===false?'spenti':'accesi'}</small></span></button><button class="row" data-act="banca"><span class="re">🏦</span><span class="rt"><b>Banca</b><small>Rate e prestiti</small></span></button><button class="row" data-act="storia"><span class="re">📖</span><span class="rt"><b>Storia e trofei</b></span></button><button class="row lock" data-act="nuova0"><span class="re">🔁</span><span class="rt"><b>Ricomincia da capo</b><small>Perdi la partita</small></span></button>`}
 /* ---------- schermata iniziale ---------- */
@@ -2192,7 +2575,7 @@ function render(){if(cv.width!==Math.round(innerWidth*Math.min(devicePixelRatio|
  if(lv('ovile')){const E=EDI5.ovile,n=lv('ovile')*4;for(let i=0;i<n;i++){const a=i*2.3+tt*.05,r=1.5+(i%3)*1.4;draw(mPecora,M4.model(E.x+Math.cos(a)*r,Math.abs(Math.sin(tt*2+i))*.03,E.z+Math.sin(a)*r*.7,-a,1,0,0))}}
  // i lavori in corso, animati
  let trat=0;S.task.forEach(t=>{if(ORA()<t.fine){animaLav(t,tt);if(LAV[t.lav].anim==='trat'||LAV[t.lav].anim==='acqua')trat++}});
- if(S.mol&&ORA()<S.mol.fine){scenaFrantoio(tt);const E=EDI5.frantoio;for(let i=0;i<3;i++)draw(mNube,M4.model(E.x+4,6+((tt*1.5+i*.7)%2.1)*3,E.z-2,0,.4+((tt*1.5+i*.7)%2.1)*.5),[.4,.4,.4])}
+ if(S.mol&&ORA()<S.mol.fine&&S.mol.dove!=='coop'){scenaFrantoio(tt);const E=EDI5.frantoio;for(let i=0;i<3;i++)draw(mNube,M4.model(E.x+4,6+((tt*1.5+i*.7)%2.1)*3,E.z-2,0,.4+((tt*1.5+i*.7)%2.1)*.5),[.4,.4,.4])}
  if(!trat)draw(mTrat,M4.model(-6,0,4,0));['atomizzatore','spandiconcime','seminatrice','botte'].forEach((k,i)=>{if(!mzLv(k))return;const im=k==='botte'?'rimorchio':k,mm=IMPLM[im]||(IMPLM[im]=IMPL[im].mk());draw(mm,M4.model(-12.5+i*2.6,0,10.5,Math.PI/2))});if(mzLv('scuotitore')&&!S.task.some(t=>t.mz==='scuotitore'&&ORA()<t.fine)){const mm=IMPLM.scuotitore||(IMPLM.scuotitore=IMPL.scuotitore.mk());draw(mm,M4.model(-2.5,0,10.5,Math.PI/2))}if(mzLv('mietitrebbia')&&!S.task.some(t=>t.lav==='trebbiatura'&&t.k==='sq'&&ORA()<t.fine))draw(mTreb,M4.model(-20,0,14,Math.PI/2));
  const ny=Math.atan2(ex-6,-(ez-10.2));draw(mNonno,M4.model(6,0,10.2,-ny,1,Math.sin(tt*1.3)*.02,0));
  for(let i=0;i<5;i++){const a=tt*.2+i*.35,R=60+i*3;draw(mUccello,M4.model(20+Math.cos(a)*R,38+Math.sin(tt*.7+i)*3,-10+Math.sin(a)*R,-a,1,0,Math.sin(tt*9+i)*.5))}
@@ -2239,20 +2622,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  const O={close:chiudi,campo:()=>{vaiSu(f);apri(()=>shCampo(f))},vedi:()=>{vaiSu(f);apri(()=>shCampo(f))},
   chiudilav:()=>{chiudi();chiudiLav(v)},lav:()=>{if(avviaLav(campo(f),v,b.dataset.k))chiudi()},ora:()=>{finisciOra(v);rifai()},
   ed:()=>{vaiSu('e:'+v);apri(()=>shEd(v))},costr:()=>{if(costruisci5(v))chiudi();else rifai()},cantora:()=>{finisciCantiere(v);rifai()},
-  molisci:()=>{chiudi();molisci()},olio:()=>{raccogliOlio();rifai()},vinifica:()=>{chiudi();vinifica()},vino:()=>{raccogliVino();rifai()},rac:()=>{raccogliRac(v);rifai()},
+  molisci:()=>{chiudi();molisci(v)},olio:()=>{raccogliOlio();rifai()},vinifica:()=>{chiudi();vinifica()},vino:()=>{raccogliVino();rifai()},rac:()=>{raccogliRac(v);rifai()},
   ordini:()=>apri(shOrdini),consegna:()=>{consegna(v);rifai()},borsa:()=>apri(shBorsa),vendi:()=>{vendi(v,+b.dataset.s,+b.dataset.q);rifai()},
   negozio:()=>{if(v)NEG=v;apri(shNegozio)},neg:()=>{NEG=v;sfx('tap');rifai()},compra:()=>{compraTerra(v);chiudi()},
   tonino:()=>{assumiTonino();rifai()},mezzo:()=>{compraMezzo(v);rifai()},rev:()=>{revisione(v);rifai()},reti:()=>{compraReti();rifai()},mastro2:()=>{if(S.stelle<25){toast('⭐ Servono 25 stelle');sfx('fail');return}S.stelle-=25;S.costruttori=2;banner({tipo:'oro',icona:'👷',titolo:'Secondo capomastro!',sotto:'Ora apri due cantieri insieme',dur:2400});rifai()},
   assic:()=>{if(S.assic===S.anno)return;if(S.soldi<600){toast('💶 Non bastano i soldi');return}paga(600,'assicurazione');S.assic=S.anno;toast('🛡️ Assicurazione attiva per quest’anno');rifai()},
   banca:()=>apri(shBanca),rata:()=>{pagaRata();rifai()},prestito:()=>{prestito();rifai()},storia:()=>apri(shStoria),menu:()=>apri(shMenu),audio:()=>{S.audio=S.audio===false;rifai()},
-  avanti:()=>apri(shAvanti),oratutti:()=>{finisciTutti();rifai()},quest:()=>{const q=Q[S.storia.q],t=q&&q.punta&&q.punta();if(t&&t.campo)vaiSu(t.campo);else if(t&&t.ed)vaiSu('e:'+t.ed);else apri(shStoria);sfx('pop')},
+  avanti:()=>apri(shAvanti),oratutti:()=>{finisciTutti();rifai()},quest:()=>{const q=Q[S.storia.q],t=q&&q.punta&&q.punta();if(t&&t.campo)vaiSu(t.campo);else if(t&&t.ed)vaiSu('e:'+t.ed);else if(t&&t.ui&&t.ui!=='#avanti'&&t.ui!=='#cassa'&&$(t.ui))$(t.ui).click();else if(q&&q.duello)apri(shLista);else apri(shStoria);sfx('pop')},
   nuova0:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.querySelector('b').textContent='Tocca ancora per ricominciare';return}nuova()},nuova:nuova,
   riprova:()=>{const c=S.check;if(!c)return;S=JSON.parse(c);S.check=c;S.finita=false;$('#fine').className='';$('#fine').innerHTML='';avvia()},
   gioca:()=>{const n=($('#nome').value||'').trim()||'Mimmo';nuovaPartita5(n);S.giorno=new Date().toDateString();S.serie=1;avvia(1)},continua:()=>avvia()};
  if(O[a]){e.stopPropagation();O[a]()}});
 function nuova(){localStorage.removeItem(KEY);$('#fine').className='';$('#fine').innerHTML='';chiudi();S=null;demo();startScreen()}
 function demo(){nuovaPartita5('Mimmo');S.started=false;S.demo=1;S.cam={a:.7,d:90,x:0,z:-20}}
-function avvia(nuovo){if(!S.mz)S.mz={trattore:{lv:1,us:55},atomizzatore:{lv:1,us:45}};const vecchio=!S.gr;initGr();if(vecchio){S.gr.taglia=taglia();if(haDipendenti()){S.gr.viste.operai=1;S.gr.opDa=S.stTot+2}if(S.anno>=2&&S.st!==0){S.gr.fisco=1;S.gr.viste.fisco=1}}if(!S.mat)S.mat={reti:70};$('#start').className='';document.body.classList.remove('menu');S.started=true;S.demo=0;PAUSA=false;if(!WORLD)costruisciMondo();visTutti();Object.keys(FIELDM).forEach(k=>{});VSOLDI=S.soldi;
+function avvia(nuovo){if(!S.mz)S.mz={trattore:{lv:1,us:55},atomizzatore:{lv:1,us:45}};const vecchio=!S.gr;initGr();if(vecchio){S.gr.taglia=taglia();if(haDipendenti()){S.gr.viste.operai=1;S.gr.opDa=S.stTot+2}if(S.anno>=2&&S.st!==0){S.gr.fisco=1;S.gr.viste.fisco=1}}if(!S.mat)S.mat={reti:70};initTr();migraStoria();$('#start').className='';document.body.classList.remove('menu');S.started=true;S.demo=0;PAUSA=false;if(!WORLD)costruisciMondo();visTutti();Object.keys(FIELDM).forEach(k=>{});VSOLDI=S.soldi;
  if(nuovo){VISTA.d=260;S.cam={a:.7,d:100,x:40,z:-18};const c=JSON.parse(JSON.stringify(S));delete c.check;S.check=JSON.stringify(c)}
  if(S.finita){gameOver(S.finita);return}
  // il premio del giorno
@@ -2267,13 +2650,13 @@ function frame(t){const dt=Math.min(.05,(t-LAST)/1000);LAST=t;
     if(S.mol&&!S.mol.avv&&ORA()>=S.mol.fine){S.mol.avv=1;sfx('chime');toast('🫙 L’olio è pronto al frantoio!')}if(S.vin&&!S.vin.avv&&ORA()>=S.vin.fine){S.vin.avv=1;sfx('chime');toast('🍷 Il vino è pronto!')}
     if(S.storia.q>=3&&S.ordini.length<4&&S.ordNext&&ORA()>S.ordNext){S.ordNext=0;nuovoOrdine();sfx('chime');toast('📋 Nuovo ordine in bacheca!')}}
    if(t-TICKP>2500){TICKP=t;tickPrezzi();if(SHEET===shBorsa)rifai()}
-   if(t-TICKR>1000){TICKR=t;tickGrane();ambiente();if(SHEET===shProblemi&&S.gr.att.some(g=>g.k==='furto'))rifai();if(SHEET&&SHEET!==shBorsa&&$('#sc .qb'))rifai()}
-   if(t-TICKS>600){TICKS=t;controllaStoria()}
+   if(t-TICKR>1000){TICKR=t;tickGrane();ambiente();if(!document.body.classList.contains('menu'))trTick();if(SHEET===shProblemi&&S.gr.att.some(g=>g.k==='furto'))rifai();if(SHEET&&SHEET!==shBorsa&&$('#sc .qb'))rifai()}
+   if(t-TICKS>600&&!document.body.classList.contains('menu')){TICKS=t;controllaStoria()}
    SAVET+=dt;if(SAVET>8){SAVET=0;save()}}}
  requestAnimationFrame(frame)}
 addEventListener('resize',resize);resize();
-window.__dbg={volto,get S(){return S},set S(v){S=v},avviaLav,chiudiLav,avantiStagione,molisci,raccogliOlio,consegna,costruisci5,compraTerra,pagaRata,previsione,controllaStoria,proietta,vaiSu,tocca,daiXP,get DLG(){return DLG||DLGRUN},get Q(){return Q},nuovoOrdine,vendi,campo,tuoi,lavoriDi,statoLav,opzioniLav,finisciOra,raccogliRac,get BANQ(){return BANQ},GR,risolviGr,taglia,dimAz,compraMezzo,grInizio,prestito,olioNuovo,fineLavoro,passioneInizio,shStoria,nuovaGrana,stimaTasse,pagaVoce,shProblemi,shQuaderno,banner,lento,stelleTempo,forziere,shAvanti,apri};
-if(!gl){document.body.innerHTML='<p style="padding:40px;color:#fff">Questo dispositivo non supporta la grafica 3D (WebGL).</p>'}else{if(!S||!S.started)demo();costruisciMondo();startScreen();requestAnimationFrame(frame)}
+window.__dbg={volto,get S(){return S},set S(v){S=v},avviaLav,chiudiLav,avantiStagione,molisci,raccogliOlio,consegna,costruisci5,compraTerra,pagaRata,previsione,controllaStoria,proietta,vaiSu,tocca,daiXP,get DLG(){return DLG||DLGRUN},get Q(){return Q},nuovoOrdine,vendi,campo,tuoi,lavoriDi,statoLav,opzioniLav,finisciOra,raccogliRac,get BANQ(){return BANQ},GR,risolviGr,taglia,dimAz,compraMezzo,grInizio,prestito,olioNuovo,fineLavoro,passioneInizio,shStoria,nuovaGrana,stimaTasse,pagaVoce,shProblemi,shQuaderno,banner,lento,stelleTempo,forziere,shAvanti,apri,sfAvvia,sfStato,sfProva,sfidaOlio,riscatta,trattieni,svendi,quota,shLista,shAzienda,fattoreTick,registraMarchio,get SFIDE(){return SFIDE}};
+if(!gl){document.body.innerHTML='<p style="padding:40px;color:#fff">Questo dispositivo non supporta la grafica 3D (WebGL).</p>'}else{if(!S||!S.started)demo();else{try{initTr();migraStoria()}catch(e){}}costruisciMondo();startScreen();requestAnimationFrame(frame)}
 if(!(window.claude&&claude.use)&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
