@@ -2427,15 +2427,13 @@ function shConti(){initLib();const L=S.lib,ST=L.st,r=rataProssima();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!S)return;const a=b.dataset.act;
  if(a==='conti'){e.stopPropagation();sfx('pop');apri(shConti)}
  else if(a==='contiv'){e.stopPropagation();CONTI_V=b.dataset.v;sfx('tap');rifai()}},true);
-/* ============ 13d) STELLE INFINITE (per chi sviluppa): Menu, tocca 5 volte l'ingranaggio ============ */
-let STINF=(()=>{try{return localStorage.getItem('masseria-stelle')==='1'}catch(e){return false}})(),DEVT=[];
-function stelleInfinite(on){STINF=on;try{localStorage.setItem('masseria-stelle',on?'1':'0')}catch(e){}
- if(on){if(S.stelleVere==null)S.stelleVere=S.stelle;S.stelle=999}else if(S.stelleVere!=null){S.stelle=S.stelleVere;delete S.stelleVere}
- sfx(on?'fanfare':'pop');toast(on?'⭐ Stelle infinite accese su questo telefono':'⭐ Stelle infinite spente');save();if(SHEET)rifai()}
-addEventListener('pointerdown',e=>{if(!S||SHEET!==shMenu||!e.target.closest('#sheet .she'))return;const t=performance.now();DEVT=DEVT.filter(x=>t-x<4000);DEVT.push(t);
- if(DEVT.length>=5){DEVT=[];stelleInfinite(!STINF)}},true);
-function devTick(){if(S&&STINF&&S.stelle<999){if(S.stelleVere==null)S.stelleVere=S.stelle;S.stelle=999}}
-function devHTML(){return STINF?`<button class="row" data-act="stinf"><span class="re">⭐</span><span class="rt"><b>Stelle infinite</b><small>Accese su questo telefono · tocca per spegnerle</small></span></button>`:''}
+/* ============ 13d) STELLE INFINITE (per chi sviluppa): tocca 7 volte la tua faccia in alto ============ */
+let DEVT=[];
+function stelleInfinite(on){S.dev=on?1:0;if(on){if(S.stelleVere==null)S.stelleVere=S.stelle;S.stelle=999}else if(S.stelleVere!=null){S.stelle=S.stelleVere;delete S.stelleVere}
+ sfx(on?'fanfare':'pop');toast(on?'⭐ Stelle infinite accese':'⭐ Stelle infinite spente');save();if(SHEET)rifai()}
+addEventListener('pointerdown',e=>{if(!S||!S.started||!e.target.closest('#prof'))return;const t=performance.now();DEVT=DEVT.filter(x=>t-x<3000);DEVT.push(t);if(DEVT.length>=7){DEVT=[];stelleInfinite(!S.dev)}},true);
+function devTick(){if(S&&S.dev&&S.stelle<999)S.stelle=999}
+function devHTML(){return S.dev?`<button class="row" data-act="stinf"><span class="re">⭐</span><span class="rt"><b>Stelle infinite</b><small>Accese · tocca per spegnerle</small></span></button>`:''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=stinf]');if(!b||!S)return;e.stopPropagation();stelleInfinite(false)},true);
 
 /* ============ 15) INTERFACCIA: HUD, missione, bolle sul mondo, schede ============ */
@@ -2452,7 +2450,7 @@ function didascalia(t,s){const e=$('#cine');e.innerHTML=`${t}<small>${s||''}</sm
 let VSOLDI=null;
 function hud(){if(!S)return;const av=$('#prof .av');if(av&&!av.querySelector('svg'))av.insertAdjacentHTML('afterbegin',volto('io'));const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.innerHTML!==String(v))e.innerHTML=v};
  if(VSOLDI==null)VSOLDI=S.soldi;VSOLDI+=(S.soldi-VSOLDI)*.18;if(Math.abs(S.soldi-VSOLDI)<1)VSOLDI=S.soldi;set('hSoldi',it(Math.round(VSOLDI)));$('#cassa').classList.toggle('rosso',S.soldi<0);
- set('hStelle',STINF?'∞':S.stelle);set('hLiv',S.liv);set('hNome',esc(S.azienda||S.nome));const x0=S.liv>1?XPLIV(S.liv-1):0,x1=XPLIV(S.liv);$('#hXp').style.width=clamp((S.xp-x0)/(x1-x0)*100,0,100)+'%';
+ set('hStelle',S.dev?'∞':S.stelle);set('hLiv',S.liv);set('hNome',esc(S.azienda||S.nome));const x0=S.liv>1?XPLIV(S.liv-1):0,x1=XPLIV(S.liv);$('#hXp').style.width=clamp((S.xp-x0)/(x1-x0)*100,0,100)+'%';
  const SG=STAGIONI[S.st];set('hStag',`${SG.n} · anno ${S.anno}`);const si=$('#stag .med');if(si&&si.dataset.k!==String(S.st)){si.dataset.k=S.st;si.style.setProperty('--m',STCOL[S.st]);si.innerHTML=ic(STIC[S.st])}const hb=$('#hud').getBoundingClientRect().bottom;$('#quest').style.top=(hb+6)+'px';$('#stag').style.setProperty('--c',SG.c);
  set('hMag',`${it(occMag())}/${it(capMag())}`);$('#magbtn').classList.toggle('pieno',occMag()>=capMag()*.95);
  
