@@ -2402,6 +2402,20 @@ function shConti(){initLib();const L=S.lib,ST=L.st,r=rataProssima();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!S)return;const a=b.dataset.act;
  if(a==='conti'){e.stopPropagation();sfx('pop');apri(shConti)}
  else if(a==='contiv'){e.stopPropagation();CONTI_V=b.dataset.v;sfx('tap');rifai()}},true);
+/* ============ 13d) MODALITÀ SVILUPPATORE: tocca 7 volte la tua faccia in alto ============ */
+let DEVT=[];
+addEventListener('pointerdown',e=>{if(!S||!S.started||!e.target.closest('#prof'))return;const t=performance.now();DEVT=DEVT.filter(x=>t-x<3000);DEVT.push(t);
+ if(DEVT.length>=7){DEVT=[];S.dev=S.dev?0:1;if(S.dev)S.stelle=Math.max(S.stelle,999);sfx(S.dev?'fanfare':'pop');toast(S.dev?'🛠️ Modalità sviluppatore: stelle infinite. Comandi nel Menu':'🛠️ Modalità sviluppatore spenta');save()}},true);
+function devTick(){if(S&&S.dev&&S.stelle<999)S.stelle=999}
+function devHTML(){if(!S.dev)return'';const q=Q[S.storia.q];return`<div class="card dev"><div class="pt">🛠️ Sviluppatore</div><p class="mut">Stelle infinite: «Finisci ora» non costa niente.${q?` Missione: <b>${esc(q.id)}</b>`:''}</p><div class="tg"><button class="b sm gold" data-act="dev" data-v="soldi">+ € 50.000</button><button class="b sm blue" data-act="dev" data-v="fine">Finisci tutti i lavori</button><button class="b sm blue" data-act="dev" data-v="stag">Stagione dopo</button><button class="b sm blue" data-act="dev" data-v="salta">Salta la missione</button><button class="b sm" data-act="dev" data-v="xp">+1 livello</button><button class="b sm gray" data-act="dev" data-v="off">Spegni</button></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=dev]');if(!b||!S||!S.dev)return;e.stopPropagation();const v=b.dataset.v,now=ORA();
+ if(v==='soldi'){incassa(50000,'premi');toast('💶 +€ 50.000')}
+ if(v==='fine'){S.task.forEach(t=>t.fine=now-1);(S.cant||[]).forEach(c=>c.fine=now-1);if(S.mol)S.mol.fine=now-1;toast('⏩ Tutto pronto: raccogli i risultati')}
+ if(v==='stag'){chiudi();avantiStagione();return}
+ if(v==='salta'){const q=Q[S.storia.q];if(!q)return;if(q.duello){initTr();S.tr.lista[q.duello]=1;S.tr.sf=null}else{S.storia.visti[q.id]=1;S.storia.q++}toast('⏭️ Missione saltata: '+q.id)}
+ if(v==='xp'){daiXP(Math.max(100,S.liv*150))}
+ if(v==='off'){S.dev=0;toast('🛠️ Modalità sviluppatore spenta')}
+ sfx('tap');save();rifai()},true);
 
 /* ============ 15) INTERFACCIA: HUD, missione, bolle sul mondo, schede ============ */
 let SHEET=null,PAUSA=false;
@@ -2417,7 +2431,7 @@ function didascalia(t,s){const e=$('#cine');e.innerHTML=`${t}<small>${s||''}</sm
 let VSOLDI=null;
 function hud(){if(!S)return;const av=$('#prof .av');if(av&&!av.querySelector('svg'))av.insertAdjacentHTML('afterbegin',volto('io'));const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.innerHTML!==String(v))e.innerHTML=v};
  if(VSOLDI==null)VSOLDI=S.soldi;VSOLDI+=(S.soldi-VSOLDI)*.18;if(Math.abs(S.soldi-VSOLDI)<1)VSOLDI=S.soldi;set('hSoldi',it(Math.round(VSOLDI)));$('#cassa').classList.toggle('rosso',S.soldi<0);
- set('hStelle',S.stelle);set('hLiv',S.liv);set('hNome',esc(S.azienda||S.nome));const x0=S.liv>1?XPLIV(S.liv-1):0,x1=XPLIV(S.liv);$('#hXp').style.width=clamp((S.xp-x0)/(x1-x0)*100,0,100)+'%';
+ set('hStelle',S.dev?'∞':S.stelle);set('hLiv',S.liv);set('hNome',esc(S.azienda||S.nome));const x0=S.liv>1?XPLIV(S.liv-1):0,x1=XPLIV(S.liv);$('#hXp').style.width=clamp((S.xp-x0)/(x1-x0)*100,0,100)+'%';
  const SG=STAGIONI[S.st];set('hStag',`${SG.n} · anno ${S.anno}`);const si=$('#stag .med');if(si&&si.dataset.k!==String(S.st)){si.dataset.k=S.st;si.style.setProperty('--m',STCOL[S.st]);si.innerHTML=ic(STIC[S.st])}const hb=$('#hud').getBoundingClientRect().bottom;$('#quest').style.top=(hb+6)+'px';$('#stag').style.setProperty('--c',SG.c);
  set('hMag',`${it(occMag())}/${it(capMag())}`);$('#magbtn').classList.toggle('pieno',occMag()>=capMag()*.95);
  
@@ -2549,7 +2563,7 @@ function shStoria(){const qi=S.storia.q,cap=capitolo();let h=testa('📖','La st
  h+=CAP.map((C,i)=>`<div class="capc${i<cap?' fatto':i===cap?' on':''}"><span>${i<=cap?C.e:'🔒'}</span><div><small>Capitolo ${i+1}</small><b>${i<=cap?C.n:'???'}</b></div>${i<cap?'✅':''}</div>${i===cap?`<div class="ql2">${Q.map((q,j)=>q.cap===i?`<div class="${j<qi?'ok':j===qi?'now':''}">${j<qi?'✅':j===qi?'👉':'⬜'} ${j<=qi?q.t:'…'}</div>`:'').join('')}</div>`:''}`).join('');
  h+=`<div class="sez">👥 Personaggi</div><div class="grid pg">${Object.keys(PG).filter(k=>k!=='io'&&k!=='chef'&&S.storia.pg&&S.storia.pg[k]).map(k=>`<div class="pgc"><span style="--c:${PG[k].c}">${volto(k)}</span><b>${PG[k].n}</b><small>${PG[k].bio}</small></div>`).join('')}</div>`;
  h+=htmlAnnate();h+=`<div class="sez">🏆 Trofei ${Object.keys(S.trofei).length}/${Object.keys(TROFEI).length}</div><div class="grid tr">${Object.entries(TROFEI).map(([k,T])=>`<div class="trc${S.trofei[k]?' on':''}"><span>${S.trofei[k]?T[0]:'🔒'}</span><b>${T[1]}</b><small>${T[2]}</small></div>`).join('')}</div>`;return h}
-function shMenu(){return testa('⚙️','Menu','')+`<button class="row" data-act="audio"><span class="re">${S.audio===false?'🔇':'🔊'}</span><span class="rt"><b>Suoni</b><small>${S.audio===false?'spenti':'accesi'}</small></span></button><button class="row" data-act="banca"><span class="re">🏦</span><span class="rt"><b>Banca</b><small>Rate e prestiti</small></span></button><button class="row" data-act="storia"><span class="re">📖</span><span class="rt"><b>Storia e trofei</b></span></button><button class="row lock" data-act="nuova0"><span class="re">🔁</span><span class="rt"><b>Ricomincia da capo</b><small>Perdi la partita</small></span></button>`}
+function shMenu(){return testa('⚙️','Menu','')+devHTML()+`<button class="row" data-act="audio"><span class="re">${S.audio===false?'🔇':'🔊'}</span><span class="rt"><b>Suoni</b><small>${S.audio===false?'spenti':'accesi'}</small></span></button><button class="row" data-act="banca"><span class="re">🏦</span><span class="rt"><b>Banca</b><small>Rate e prestiti</small></span></button><button class="row" data-act="storia"><span class="re">📖</span><span class="rt"><b>Storia e trofei</b></span></button><button class="row lock" data-act="nuova0"><span class="re">🔁</span><span class="rt"><b>Ricomincia da capo</b><small>Perdi la partita</small></span></button>`}
 /* ---------- schermata iniziale ---------- */
 function startScreen(){document.body.classList.add('menu');const s=$('#start');s.className='on';const c=S&&S.started&&!S.finita;
  s.innerHTML=`<div class="logo"><div class="lr">🫒</div><div class="lt">MASSERIA</div><div class="ls">L’eredità del nonno</div></div><div class="sb">${c?`<button class="b gold big" data-act="continua">▶ Continua<small>${esc(S.nome)} · anno ${S.anno} · livello ${S.liv}</small></button>`:''}
@@ -2701,7 +2715,7 @@ function frame(t){const dt=Math.min(.05,(t-LAST)/1000);LAST=t;
     if(S.mol&&!S.mol.avv&&ORA()>=S.mol.fine){S.mol.avv=1;sfx('chime');toast('🫙 L’olio è pronto al frantoio!')}if(S.vin&&!S.vin.avv&&ORA()>=S.vin.fine){S.vin.avv=1;sfx('chime');toast('🍷 Il vino è pronto!')}
     if(S.storia.q>=3&&S.ordini.length<4&&S.ordNext&&ORA()>S.ordNext){S.ordNext=0;nuovoOrdine();sfx('chime');toast('📋 Nuovo ordine in bacheca!')}}
    if(t-TICKP>2500){TICKP=t;tickPrezzi();if(SHEET===shBorsa)rifai()}
-   if(t-TICKR>1000){TICKR=t;tickGrane();ambiente();if(!document.body.classList.contains('menu'))trTick();if(SHEET===shProblemi&&S.gr.att.some(g=>g.k==='furto'))rifai();if(SHEET&&SHEET!==shBorsa&&$('#sc .qb'))rifai()}
+   if(t-TICKR>1000){TICKR=t;tickGrane();ambiente();if(!document.body.classList.contains('menu'))trTick();devTick();if(SHEET===shProblemi&&S.gr.att.some(g=>g.k==='furto'))rifai();if(SHEET&&SHEET!==shBorsa&&$('#sc .qb'))rifai()}
    if(t-TICKS>600&&!document.body.classList.contains('menu')){TICKS=t;controllaStoria()}
    SAVET+=dt;if(SAVET>8){SAVET=0;save()}}}
  requestAnimationFrame(frame)}
