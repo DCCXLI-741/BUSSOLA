@@ -302,6 +302,18 @@ body.menu #camctl,body.guarda #camctl,#sheet.on~#camctl,#dlg.on~#camctl{display:
 #manoT{position:fixed;left:0;top:0;z-index:31;pointer-events:none;display:none;background:rgba(30,22,12,.88);color:#fff;font-weight:800;font-size:14px;padding:6px 12px;border-radius:14px;border:2px solid #f1d48a;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3)}#manoT.on{display:block}
 body.menu #manoT{display:none!important}
 #nome.scuoti{animation:scu .45s;border-color:#e05a3a!important}@keyframes scu{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* ---- 6.2: guarda, missione piccola, meccanico ---- */
+#guarda{background:none;border:0;box-shadow:none;padding:0;animation:none;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100vw - 80px)}
+#guarda .gb{display:flex;align-items:center;gap:7px;padding:9px 14px 9px 10px;border-radius:22px;background:rgba(30,22,12,.85);color:#fff;font-weight:800;font-size:14px;border:2px solid #f1d48a;box-shadow:0 4px 12px rgba(0,0,0,.3);text-align:left}
+#guarda .gb.puls{animation:gpuls 2.4s ease-in-out infinite}#guarda .gb .ic{width:20px;height:20px;color:#f1d48a}
+#guarda .gsel{display:flex;flex-direction:column;align-items:flex-start;gap:5px}#guarda .gsel .gb{font-size:13px;padding:8px 12px;background:rgba(30,22,12,.92)}
+#guarda .grow{display:flex;gap:6px}#guarda .gn2 .ic{transform:rotate(0deg)}
+#guarda .gq{background:rgba(30,22,12,.7);color:#f1d48a;font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:12px}
+#quest .qm{display:none}#quest.mini{padding:7px 40px 7px 12px}#quest.mini>*:not(.qm):not(.qmin){display:none}#quest.mini .qm{display:block;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(58vw,270px)}#quest{position:fixed}
+#quest .qmin{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(90,60,30,.12);color:var(--legno2);font-weight:900;font-size:15px;display:grid;place-items:center;padding:0;line-height:1}
+#quest:not(.mini) .qc{padding-right:30px}#quest.mini .qmin{top:50%;transform:translateY(-50%)}
+#quest .qs{font-weight:900;color:var(--legno2);margin-left:4px}
 </style>
 </head>
 <body>
@@ -1139,6 +1151,7 @@ const meccanico=id=>{const a=LAV[id].anim;return a==='trat'||a==='acqua'};
 function mezziUsati(id){const mk=mzDi(id),L=[];if(meccanico(id))L.push('trattore');if(mk&&mzLv(mk))L.push(mk);return L}
 function serveMezzo(id){const mk=mzDi(id);if(mk&&!MEZZI[mk].opz&&!mzLv(mk))return mk;return null}
 const valMezzo=k=>Math.max(MEZZI[k].p[mzLv(k)]||0,MEZZI[k].val||1500);
+const usuK=k=>[1,1,.65,.45][mzLv(k)||1]*(S.mecc?.5:1);
 const costoRev=k=>Math.round((100-mzUs(k))/100*valMezzo(k)*.1);
 function compraMezzo(k){const M=MEZZI[k],l=mzLv(k),c=M.p[l+1];if(c==null){toast('⭐ Livello massimo');return false}if(c>S.soldi){toast('💶 Non bastano i soldi');sfx('fail');scossa(.5);return false}
  paga(c,'mezzi');S.mz[k]={lv:l+1,us:100};sfx('fanfare');banner({tipo:'oro',icona:M.e,titolo:l?`${M.n} potenziato!`:`Nuovo: ${M.n}!`,sotto:M.L[l+1],dur:2600});daiXP(20+Math.round(c/500));if(Object.keys(S.mz).filter(x=>mzLv(x)).length>=6)trofeo('mezzi');evento('mezzo',{k});save();return true}
@@ -1162,7 +1175,7 @@ function avviaLav(f,id,k){const o=opzioniLav(f,id).find(x=>x.k===k),L=LAV[id];if
  if(k==='sq'){// reti: una raccolta ne consuma un terzo
   if(o.reti!=null){if(S.mat.reti>=34){S.mat.reti-=34;if(S.mat.reti<34)setTimeout(()=>toast('🕸️ Le reti sono quasi tutte strappate: comprane di nuove (🛒 Negozio → Mezzi)'),4000)}else t.retiNo=1}
   // i mezzi si consumano; se sono troppo vecchi, si rompono
-  const cons=(5+f.ha*1.1)*(1-.25*(lv('rimessa')-1));let rotto=null;mezziUsati(id).forEach(m=>{const u=mzUs(m);if(!rotto&&u<25&&Math.random()<(25-u)/25*.8)rotto=m;S.mz[m].us=Math.max(0,u-cons)});t.mz=mezziUsati(id).filter(m=>m!=='trattore')[0]||null;
+  const cons=(5+f.ha*1.1)*(1-.25*(lv('rimessa')-1));let rotto=null;mezziUsati(id).forEach(m=>{const u=mzUs(m);if(!rotto&&u<25&&Math.random()<(25-u)/25*.8)rotto=m;S.mz[m].us=Math.max(0,u-cons*usuK(m))});t.mz=mezziUsati(id).filter(m=>m!=='trattore')[0]||null;
   if(rotto){const c=Math.round(valMezzo(rotto)*.12);t.fine=ORA()+o.t*1800;S.mz[rotto].us=55;setTimeout(()=>{paga(c,'riparazioni');sfx('clunk');banner({tipo:'rosso',icona:'🔧',titolo:'Guasto al mezzo',sotto:`Si è rotto: ${MEZZI[rotto].e} ${MEZZI[rotto].n.toLowerCase()}. Riparazione ${eur(c)}, e il lavoro va per le lunghe. Fai le revisioni in rimessa!`})},1500)}}S.c.lavori=(S.c.lavori||0)+1;if(S.gr&&k==='sq')S.gr.lavSq=(S.gr.lavSq||0)+1;
  if(AUTOLAV){t.auto=1;save();return true}
  vaiSu(f.id,1);CINE={f:f.id,t0:performance.now()};didascalia(`${L.e} ${L.n}`,`${f.nome} · ${o.n}`);sfx(L.anim==='trat'||L.anim==='treb'?'engine':'pop');
@@ -1266,10 +1279,13 @@ function pagaRata(){const r=rataProssima();if(!r)return;if(S.soldi<r.imp){toast(
 function prestito(){const r=rataProssima();if(S.debito.prestiti>=2){toast('🏦 Il direttore dice no: hai già due prestiti');sfx('fail');return}S.debito.prestiti++;incassa(10000,'prestito');const dove=r||{st:2,anno:S.anno+1,imp:0};if(!r)S.debito.rate.push(dove);dove.imp+=12500;S.debito.tot+=12500;
  banner({tipo:'rosso',icona:'🏦',titolo:'Prestito: +€10.000',sotto:`Restituisci €12.500 con la prossima rata. Attento.`,suono:'cash'});save()}
 /* ---- passare alla stagione dopo: qui succedono le cose belle e quelle brutte ---- */
-function speseStagione(){const ha=tuoi().reduce((a,f)=>a+f.ha,0);return{fissi:Math.round(200+40*ha+lv('masseria')*100),paghe:Math.round(((S.tonino?900:0)+lv('alloggi')*700+(S.tr&&fattoreOk()&&S.tr.fat.chi!=='nico'?350:0))*(1+(S.gr?S.gr.op.aum:0)))}}
+function speseStagione(){const ha=tuoi().reduce((a,f)=>a+f.ha,0);return{fissi:Math.round(200+40*ha+lv('masseria')*100),paghe:Math.round(((S.tonino?900:0)+lv('alloggi')*700+(S.tr&&fattoreOk()&&S.tr.fat.chi!=='nico'?350:0)+(S.mecc?600:0))*(1+(S.gr?S.gr.op.aum:0)))}}
 function finisciTutti(){const R=S.task.filter(t=>ORA()<t.fine),n=R.reduce((a,t)=>a+stelleFine(t.fine),0);if(!R.length)return;if(S.stelle<n){toast(`⭐ Ti servono ${n} stelle`);sfx('fail');return}S.stelle-=n;R.forEach(t=>t.fine=ORA());sfx('chime');save()}
 function daFare(){const L=[];tuoi().forEach(f=>lavoriDi(f).forEach(id=>{const s=statoLav(f,id);if(s==='dafare'||s==='pronto')L.push({f,id,s})}));return L}
+function finisciMol(){if(!S.mol||ORA()>=S.mol.fine)return;const n=stelleFine(S.mol.fine);if(S.stelle<n){toast(`⭐ Ti servono ${n} stelle`);sfx('fail');return}S.stelle-=n;S.mol.fine=ORA()-1;sfx('chime');raccogliOlio();save()}
 async function avantiStagione(){if(S.task.some(t=>ORA()<t.fine)){const n=S.task.filter(t=>ORA()<t.fine).reduce((a,t)=>a+stelleFine(t.fine),0);toast(`⏳ Ci sono lavori in corso: aspetta che finiscano, o finiscili con ⭐${n}`);sfx('fail');return}
+ // la molitura dura giorni, la stagione mesi: quando la stagione finisce, l'olio è pronto
+ if(S.mol){if(ORA()<S.mol.fine)S.mol.fine=ORA()-1;raccogliOlio()}
  S.task.filter(t=>ORA()>=t.fine).forEach(t=>chiudiLav(t.id,1));
  const L=daFare(),tutto=!L.length&&tuoi().some(f=>lavoriDi(f).length);
  // fine stagione: lavori obbligatori non fatti
@@ -1313,7 +1329,7 @@ async function gameOver(perche){S.finita=perche;save();sfx('fail');await dialogo
 /* ============ 13) LA STORIA: capitoli, missioni, dialoghi con i personaggi ============ */
 const CAP=[{n:'La sfida dell’olio nuovo',e:'🫒',ic:['oliva','#4f7a2e']},{n:'La Lista',e:'📜',ic:['lista','#5a3a8a']},{n:'Il pizzo',e:'🐺',ic:['furto','#2a2a30']},{n:'Il tradimento',e:'🗡️',ic:['spada','#6a1a1a']},{n:'Il re della Murgia',e:'👑',ic:['corona','#b8860b']}];
 const c_=k=>S.c[k]||0,fz=id=>campo(id);
-const sulLav=(fid,id)=>()=>({campo:fid});
+const sulLav=(fid,id)=>()=>({campo:fid,lav:id});
 const capBanner=n=>()=>banner({tipo:'viola',ico:CAP[n].ic,titolo:'CAPITOLO '+(n+1),sotto:CAP[n].n,suono:'levelup'});
 const duello=k=>({duello:k,chk:()=>[S.tr&&S.tr.lista[k]?1:0,1],et:'Lista: numero '+{cosimo:6,gina:5,ruggiero:4,pasquale:3,nico:2,rocco:1}[k],ico:['corona','#b8860b']});
 const sfPunta=k=>()=>{const F=S.tr&&S.tr.sf;if(!F||F.stato!=='via')return null;if(k==='cosimo'){const P=garaLavori()[0];return P?{campo:P[0].id}:null}if(k==='ruggiero')return{ui:'[data-act=borsa]'};if(k==='rocco')return{ui:'[data-act=azienda]'};return{ui:'[data-act=ordini]'}};
@@ -2005,11 +2021,20 @@ const VOCI={raccolta:['Quest’anno è carica!','Tira la rete, tira!','Attenti a
  vendemmia:['Che dolce quest’anno!','Le cassette piene, mi raccomando','Non te le mangiare tutte!','Mani appiccicose fino a Natale']};
 const NONNO_VOCI=['Bravi, così','Ai miei tempi si raccoglieva da terra','Guarda le mani: nere d’oliva. Belle','Mio padre sarebbe contento'];
 let VOCE=null,VPROSS=0,GMODE=null;
-const voceEl=(()=>{const e=document.createElement('div');e.id='voce';document.body.appendChild(e);return e})(),guardaEl=(()=>{const e=document.createElement('button');e.id='guarda';e.dataset.act='guarda';document.body.appendChild(e);return e})();
+const voceEl=(()=>{const e=document.createElement('div');e.id='voce';document.body.appendChild(e);return e})(),guardaEl=(()=>{const e=document.createElement('div');e.id='guarda';document.body.appendChild(e);return e})();
+let GSEL=0;
+/* cosa si può guardare da vicino: i lavori in corso e la molitura */
+function scenari(){const L=[];S.task.filter(t=>ORA()<t.fine).forEach(t=>{const f=campo(t.f);if(f)L.push({id:t.id,n:`${LAV[t.lav].n} · ${f.nome}`})});if(S.mol&&ORA()<S.mol.fine&&S.mol.dove!=='coop')L.push({id:'mol',n:'Molitura · frantoio'});return L}
+function guardaDove(id){if(id==='mol'){const E=EDI5.frantoio;return[E.x-6,E.z+5]}const t=S.task.find(x=>x.id===id);if(!t)return null;const W=(t._w||[]).filter(Boolean);if(W.length)return[W.reduce((a,w)=>a+w[0],0)/W.length,W.reduce((a,w)=>a+w[1],0)/W.length];const f=campo(t.f);return f?[(f.x0+f.x1)/2,(f.z0+f.z1)/2]:null}
+function guarda(id){const p=guardaDove(id);if(!p)return;if(!GMODE)GMODE={prev:{x:S.cam.x,z:S.cam.z,d:S.cam.d,ti:S.cam.ti||1}};GMODE.id=id;GMODE.tx=p[0];GMODE.tz=p[1];GSEL=0;S.cam.d=id==='mol'?30:22;S.cam.ti=1.05;const t=S.task.find(x=>x.id===id);if(t)S.sel=t.f;sfx('whoosh')}
+function esciGuarda(){if(!GMODE)return;const P=GMODE.prev;GMODE=null;if(P){S.cam.x=P.x;S.cam.z=P.z;S.cam.d=P.d;S.cam.ti=P.ti}sfx('whoosh')}
 function vociTick(dt){if(!S||!S.started)return;const vivi=S.task.filter(t=>ORA()<t.fine&&(LAV[t.lav].anim==='mano'||LAV[t.lav].anim==='pota')),nasc=PAUSA||$('#sheet').classList.contains('on')||DLG||$('#banner').className;
  // il pulsante per guardare la raccolta da vicino
- const g=vivi[0];if(g&&!nasc){const L=LAV[g.lav],nome=g.lav==='raccolta'?'la raccolta':g.lav==='vendemmia'?'la vendemmia':g.lav==='raccoltaM'?'le mandorle':'la potatura';const h=GMODE?`${ic('lente')}<span>Torna alla masseria</span>`:`${ic('lente')}<span>Guarda ${nome}</span>`;if(guardaEl._h!==h){guardaEl._h=h;guardaEl.innerHTML=h}guardaEl.dataset.v=g.id;guardaEl.classList.add('on')}else guardaEl.classList.remove('on');
- document.body.classList.toggle('guarda',!!GMODE);if(GMODE){const tg=S.task.find(t=>t.id===GMODE.id&&ORA()<t.fine);if(performance.now()-GMODE.t0>25000||!tg)GMODE=null;else{const w=tg._w&&tg._w[0];if(w){S.cam.x=lerp(S.cam.x,w[0],.04);S.cam.z=lerp(S.cam.z,w[1],.04)}}}
+ const SC=scenari();if(SC.length&&!nasc){let h;
+  if(GMODE){const i=SC.findIndex(x=>x.id===GMODE.id);h=`${i>=0?`<small class="gq">${SC[i].n}</small>`:''}<div class="grow"><button class="gb" data-act="guarda" data-v="esci">${ic('casa')}<span>Torna</span></button>${SC.length>1?`<button class="gb gn2" data-act="guarda" data-v="next"><span>Prossimo ›</span></button>`:''}</div>`}
+  else{h=(GSEL&&SC.length>1?`<div class="gsel">${SC.map(x=>`<button class="gb" data-act="guarda" data-v="${x.id}">${x.n}</button>`).join('')}</div>`:'')+(SC.length===1?`<button class="gb puls" data-act="guarda" data-v="${SC[0].id}">${ic('lente')}<span>Guarda: ${SC[0].n.split(' · ')[0].toLowerCase()}</span></button>`:`<button class="gb puls" data-act="guarda" data-v="menu">${ic('lente')}<span>${GSEL?'Scegli cosa guardare':`Guarda i lavori (${SC.length})`}</span></button>`)}
+  if(guardaEl._h!==h){guardaEl._h=h;guardaEl.innerHTML=h}guardaEl.classList.add('on')}else{guardaEl.classList.remove('on');GSEL=0}
+ document.body.classList.toggle('guarda',!!GMODE);if(GMODE){const vivo=SC.some(x=>x.id===GMODE.id);if(!vivo){const nx=SC[0];if(nx&&GMODE.id!=='mol')guarda(nx.id);else esciGuarda()}else{const p=guardaDove(GMODE.id);if(p){const k=Math.min(1,dt*3);GMODE.tx=lerp(GMODE.tx,p[0],k);GMODE.tz=lerp(GMODE.tz,p[1],k)}const k2=Math.min(1,dt*4);S.cam.x=lerp(S.cam.x,GMODE.tx,k2);S.cam.z=lerp(S.cam.z,GMODE.tz,k2)}}
  // una nuvoletta alla volta, sopra chi parla
  const now=performance.now();if(VOCE&&(now-VOCE.t0>3600||nasc||!VOCE.t._w||!S.task.includes(VOCE.t))){voceEl.classList.remove('on');VOCE=null;VPROSS=now+4000+Math.random()*5000}
  if(!VOCE&&!nasc&&now>VPROSS&&vivi.length&&VISTA.d<110){const t=vivi[Math.floor(Math.random()*vivi.length)];if(t._w&&t._w.length){const j=Math.floor(Math.random()*t._w.length),w=t._w[j];if(w){const L=w[2]==='Nonno Vito'?NONNO_VOCI:VOCI[t.lav]||VOCI.raccolta;VOCE={t,j,t0:now};voceEl.innerHTML=`<b>${w[2]}</b>${L[Math.floor(Math.random()*L.length)]}`;voceEl.classList.add('on')}}VPROSS=now+3000}
@@ -2095,8 +2120,8 @@ function htmlAnnate(){const A=(S.annate||[]).slice().reverse(),R=RACCONTI.slice(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!S)return;const a=b.dataset.act;
  if(a==='assaggia'){e.stopPropagation();if(ASSAGGIO)ASSAGGIO.fatto=1;sfx('splat');setTimeout(()=>sfx('chime'),500);rifai();return}
  if(a==='racconto'){e.stopPropagation();const r=RACCONTI[+b.dataset.v];if(r){chiudi();musica('nonno');dialogo(r.r)}return}
- if(a==='guarda'){e.stopPropagation();if(GMODE){GMODE=null;S.cam.d=60;sfx('whoosh');return}const t=S.task.find(x=>x.id===b.dataset.v);if(!t)return;const f=campo(t.f),w=t._w&&t._w[0];S.sel=f.id;S.cam.x=w?w[0]:(f.x0+f.x1)/2;S.cam.z=w?w[1]:(f.z0+f.z1)/2;S.cam.d=13;GMODE={id:t.id,t0:performance.now()};sfx('whoosh')}},true);
-cv.addEventListener('pointerdown',()=>{GMODE=null});
+ if(a==='guarda'){e.stopPropagation();const v=b.dataset.v,SC=scenari();if(v==='esci')return esciGuarda();if(v==='menu'){GSEL=GSEL?0:1;sfx('tap');return}if(v==='next'){const i=SC.findIndex(x=>x.id===GMODE.id);const nx=SC[(i+1)%SC.length];if(nx)guarda(nx.id);return}guarda(v)}},true);
+cv.addEventListener('pointerdown',()=>{if(GMODE)GMODE.prev=null,GMODE=null;GSEL=0});
 /* ============ 13b) LA TRAMA: Rocco e la Lista, il nome, il fattore, il pizzo, il tradimento, il mercato ============ */
 function initTr(){if(!S)return;if(!S.tr)S.tr={};const T=S.tr;
  const def={lista:{},sf:null,fat:{on:0,chi:null,racc:0},pz:{stato:null,da:0,vig:0,danni:0,n:0},nico:0,marchio:0,storico:0,vk:0,vh:[],rq:.3,trat:-9,sv:-9,molR:.22,chiuso:-9,bon:null,bonP:null,prot:-9,klausNo:0,mkt:0};
@@ -2333,7 +2358,7 @@ function trFine(brutto){initTr();const T=S.tr;
 function trInizio(){initTr();const T=S.tr;
  if(T.trat===S.stTot-1){const X=trattPerc()/100;S.shock.olio=(S.shock.olio||1)*(1+X);S.prezzi.olio*=1+X*.8;if(!TURBO())setTimeout(()=>banner({tipo:'oro',ico:['su','#2f7a3e'],etichetta:'Mercato',titolo:`L’olio sale del ${Math.round(X*100)}%`,sotto:'Il tuo olio è mancato: adesso tutti lo cercano. Vendi!',dur:3000,confetti:false}),600)}
  if(capitolo()>=2&&(T.pz.stato==='rifiuta'||T.pz.stato==='denuncia')&&!FL().operazione)vandalo();
- mezziRubati();sfStagione();sfProva();
+ mezziRubati();sfStagione();sfProva();if(S.mecc)Object.keys(S.mz||{}).forEach(z=>{if(S.mz[z].lv)S.mz[z].us=Math.min(100,(S.mz[z].us||0)+40)});
  if(roccoChiuso()&&T.chiuso===S.stTot&&!TURBO()&&S.coda.olive.length===0)setTimeout(()=>toast('🔒 Questa stagione il frantoio di Rocco è chiuso per te: si va ad Andria'),3000);save()}
 function trEvento(tipo,d){if(!S.tr)return;const T=S.tr,F=T.sf;
  if(tipo==='vendita'&&d.k==='olio'){T.vk+=d.q;if(F&&F.stato==='via'&&F.k==='ruggiero'){if(S.prezzi.olio/prezzoBase('olio')>=F.soglia){F.kg+=d.q;if(!TURBO())toast(`✅ Venduto sopra la soglia di Ruggiero: ${it(F.kg)}/${it(F.tgt)} kg`)}else if(!TURBO())toast('❌ Sotto la soglia di Ruggiero: questa vendita non conta')}}
@@ -2402,20 +2427,16 @@ function shConti(){initLib();const L=S.lib,ST=L.st,r=rataProssima();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!S)return;const a=b.dataset.act;
  if(a==='conti'){e.stopPropagation();sfx('pop');apri(shConti)}
  else if(a==='contiv'){e.stopPropagation();CONTI_V=b.dataset.v;sfx('tap');rifai()}},true);
-/* ============ 13d) MODALITÀ SVILUPPATORE: tocca 7 volte la tua faccia in alto ============ */
-let DEVT=[];
-addEventListener('pointerdown',e=>{if(!S||!S.started||!e.target.closest('#prof'))return;const t=performance.now();DEVT=DEVT.filter(x=>t-x<3000);DEVT.push(t);
- if(DEVT.length>=7){DEVT=[];S.dev=S.dev?0:1;if(S.dev)S.stelle=Math.max(S.stelle,999);sfx(S.dev?'fanfare':'pop');toast(S.dev?'🛠️ Modalità sviluppatore: stelle infinite. Comandi nel Menu':'🛠️ Modalità sviluppatore spenta');save()}},true);
-function devTick(){if(S&&S.dev&&S.stelle<999)S.stelle=999}
-function devHTML(){if(!S.dev)return'';const q=Q[S.storia.q];return`<div class="card dev"><div class="pt">🛠️ Sviluppatore</div><p class="mut">Stelle infinite: «Finisci ora» non costa niente.${q?` Missione: <b>${esc(q.id)}</b>`:''}</p><div class="tg"><button class="b sm gold" data-act="dev" data-v="soldi">+ € 50.000</button><button class="b sm blue" data-act="dev" data-v="fine">Finisci tutti i lavori</button><button class="b sm blue" data-act="dev" data-v="stag">Stagione dopo</button><button class="b sm blue" data-act="dev" data-v="salta">Salta la missione</button><button class="b sm" data-act="dev" data-v="xp">+1 livello</button><button class="b sm gray" data-act="dev" data-v="off">Spegni</button></div></div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act=dev]');if(!b||!S||!S.dev)return;e.stopPropagation();const v=b.dataset.v,now=ORA();
- if(v==='soldi'){incassa(50000,'premi');toast('💶 +€ 50.000')}
- if(v==='fine'){S.task.forEach(t=>t.fine=now-1);(S.cant||[]).forEach(c=>c.fine=now-1);if(S.mol)S.mol.fine=now-1;toast('⏩ Tutto pronto: raccogli i risultati')}
- if(v==='stag'){chiudi();avantiStagione();return}
- if(v==='salta'){const q=Q[S.storia.q];if(!q)return;if(q.duello){initTr();S.tr.lista[q.duello]=1;S.tr.sf=null}else{S.storia.visti[q.id]=1;S.storia.q++}toast('⏭️ Missione saltata: '+q.id)}
- if(v==='xp'){daiXP(Math.max(100,S.liv*150))}
- if(v==='off'){S.dev=0;toast('🛠️ Modalità sviluppatore spenta')}
- sfx('tap');save();rifai()},true);
+/* ============ 13d) STELLE INFINITE (per chi sviluppa): Menu, tocca 5 volte l'ingranaggio ============ */
+let STINF=(()=>{try{return localStorage.getItem('masseria-stelle')==='1'}catch(e){return false}})(),DEVT=[];
+function stelleInfinite(on){STINF=on;try{localStorage.setItem('masseria-stelle',on?'1':'0')}catch(e){}
+ if(on){if(S.stelleVere==null)S.stelleVere=S.stelle;S.stelle=999}else if(S.stelleVere!=null){S.stelle=S.stelleVere;delete S.stelleVere}
+ sfx(on?'fanfare':'pop');toast(on?'⭐ Stelle infinite accese su questo telefono':'⭐ Stelle infinite spente');save();if(SHEET)rifai()}
+addEventListener('pointerdown',e=>{if(!S||SHEET!==shMenu||!e.target.closest('#sheet .she'))return;const t=performance.now();DEVT=DEVT.filter(x=>t-x<4000);DEVT.push(t);
+ if(DEVT.length>=5){DEVT=[];stelleInfinite(!STINF)}},true);
+function devTick(){if(S&&STINF&&S.stelle<999){if(S.stelleVere==null)S.stelleVere=S.stelle;S.stelle=999}}
+function devHTML(){return STINF?`<button class="row" data-act="stinf"><span class="re">⭐</span><span class="rt"><b>Stelle infinite</b><small>Accese su questo telefono · tocca per spegnerle</small></span></button>`:''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=stinf]');if(!b||!S)return;e.stopPropagation();stelleInfinite(false)},true);
 
 /* ============ 15) INTERFACCIA: HUD, missione, bolle sul mondo, schede ============ */
 let SHEET=null,PAUSA=false;
@@ -2431,7 +2452,7 @@ function didascalia(t,s){const e=$('#cine');e.innerHTML=`${t}<small>${s||''}</sm
 let VSOLDI=null;
 function hud(){if(!S)return;const av=$('#prof .av');if(av&&!av.querySelector('svg'))av.insertAdjacentHTML('afterbegin',volto('io'));const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.innerHTML!==String(v))e.innerHTML=v};
  if(VSOLDI==null)VSOLDI=S.soldi;VSOLDI+=(S.soldi-VSOLDI)*.18;if(Math.abs(S.soldi-VSOLDI)<1)VSOLDI=S.soldi;set('hSoldi',it(Math.round(VSOLDI)));$('#cassa').classList.toggle('rosso',S.soldi<0);
- set('hStelle',S.dev?'∞':S.stelle);set('hLiv',S.liv);set('hNome',esc(S.azienda||S.nome));const x0=S.liv>1?XPLIV(S.liv-1):0,x1=XPLIV(S.liv);$('#hXp').style.width=clamp((S.xp-x0)/(x1-x0)*100,0,100)+'%';
+ set('hStelle',STINF?'∞':S.stelle);set('hLiv',S.liv);set('hNome',esc(S.azienda||S.nome));const x0=S.liv>1?XPLIV(S.liv-1):0,x1=XPLIV(S.liv);$('#hXp').style.width=clamp((S.xp-x0)/(x1-x0)*100,0,100)+'%';
  const SG=STAGIONI[S.st];set('hStag',`${SG.n} · anno ${S.anno}`);const si=$('#stag .med');if(si&&si.dataset.k!==String(S.st)){si.dataset.k=S.st;si.style.setProperty('--m',STCOL[S.st]);si.innerHTML=ic(STIC[S.st])}const hb=$('#hud').getBoundingClientRect().bottom;$('#quest').style.top=(hb+6)+'px';$('#stag').style.setProperty('--c',SG.c);
  set('hMag',`${it(occMag())}/${it(capMag())}`);$('#magbtn').classList.toggle('pieno',occMag()>=capMag()*.95);
  
@@ -2440,7 +2461,10 @@ function hud(){if(!S)return;const av=$('#prof .av');if(av&&!av.querySelector('sv
  const sq=squadreTot()-squadreUsate();set('hSq',`${ic('operai')}<span>${sq}/${squadreTot()}</span>`);set('grB',badgeProblemi()||'');
  aggiornaMissione()}
 /* la missione in alto a sinistra: breve e chiara, con l'obiettivo lungo sotto */
-let QK='',QA='';function aggiornaMissione(){const q=Q[S.storia.q],el=$('#quest');let h;
+let QK='',QA='',QMID='',QAPRI=0;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=molfin],[data-act=mecc]');if(!b||!S)return;e.stopPropagation();if(b.dataset.act==='molfin'){finisciMol();rifai()}else{S.mecc=S.mecc?0:1;sfx(S.mecc?'chime':'pop');toast(S.mecc?'🔧 Saverio il meccanico è in squadra':'🔧 Il meccanico se n’è andato');save();rifai()}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=qmin]');if(!b||!S)return;e.stopPropagation();S.qmin=S.qmin?0:1;QAPRI=0;sfx('tap');save()},true);
+function aggiornaMissione(){const q=Q[S.storia.q],el=$('#quest');let h;
  if(!q)h=`<div class="qc">🌳 Gioco libero</div><div class="qt">Fai crescere ${S.azienda?esc(S.azienda):'la masseria'}</div>`;
  else{const[a,b]=q.chk(),C=CAP[q.cap],att=q.st!=null&&q.st!==S.st&&!S.storia.visti[q.id],ol=obiettivoLungo();
   h=`<div class="qc">${C.e} Cap. ${q.cap+1} · ${C.n}</div><div class="qt">${att?`⏳ Aspetta ${STAGIONI[q.st].n.toLowerCase()}…`:q.t}</div>`;
@@ -2450,6 +2474,8 @@ let QK='',QA='';function aggiornaMissione(){const q=Q[S.storia.q],el=$('#quest')
   else if(!att&&b>1)h+=`<div class="qb"><i style="width:${clamp(a/b*100,0,100)}%"></i><span>${it(Math.min(a,b))}/${it(b)}</span></div>`;
   if(!att&&q.premio&&!D)h+=`<div class="qp">${q.premio.s?`<span>${ICO.m}${keur(q.premio.s)}</span>`:''}${q.premio.st?`<span>${ICO.s}${q.premio.st}</span>`:''}<span>${ICO.x}${q.premio.xp}</span></div>`;
   if(ol&&!D)h+=`<div class="ql${ol.urg?' urg':''}">${ol.t} · ${ol.s}</div>`}
+ if(q){const[a,b]=q.chk(),C=CAP[q.cap];h=`<button class="qmin" data-act="qmin" aria-label="${S.qmin?'Apri la missione':'Rimpicciolisci'}">${S.qmin?'▾':'▴'}</button><div class="qm">${C.e} ${q.t}${b>1?` <span class="qs">${it(Math.min(a,b))}/${it(b)}</span>`:''}</div>`+h;if(q.id!==QMID){QMID=q.id;if(S.qmin)QAPRI=performance.now()+6000}}
+ el.classList.toggle('mini',!!(q&&S.qmin&&performance.now()>QAPRI));
  el.classList.toggle('vs',!!(q&&q.duello&&sfK()===q.duello));
  if(h!==QK){QK=h;el.innerHTML=h;const ak=q?q.id+(q.chk()[0]):'';if(ak!==QA){QA=ak;el.classList.remove('nuova');void el.offsetWidth;el.classList.add('nuova')}}}
 /* ---------- bolle e timer sopra campi ed edifici ---------- */
@@ -2482,7 +2508,7 @@ function aggiornaBolle(){const el=$('#bolle');if(!S||!S.started)return;const L=b
 let FERMO=performance.now(),MANOT=null;addEventListener('pointerdown',()=>{FERMO=performance.now()},true);
 function aggiornaMano(){const h=$('#mano'),q=Q[S.storia.q];let p=null,lab='';if(!MANOT){MANOT=document.createElement('div');MANOT.id='manoT';document.body.appendChild(MANOT)}
  if(q&&S.storia.visti[q.id]&&performance.now()-FERMO>5000&&!DLG&&!MINI&&!$('#sheet').classList.contains('on')&&!$('#banner').className&&!$('#chest').className&&!$('#ovl').className.includes('on')&&q.punta){const t=q.punta();
-  if(t&&t.campo){const f=campo(t.campo);if(!f.mine&&$('#sheet').classList.contains('on'))t.campo=null;else{const s=proietta((f.x0+f.x1)/2,7,(f.z0+f.z1)/2);if(s){p={x:s[0],y:s[1]-8};lab=f.nome}}}
+  if(t&&t.campo&&!(t.lav&&statoLav(campo(t.campo),t.lav)==='corso')){const f=campo(t.campo);if(!f.mine&&$('#sheet').classList.contains('on'))t.campo=null;else{const s=proietta((f.x0+f.x1)/2,7,(f.z0+f.z1)/2);if(s){p={x:s[0],y:s[1]-8};lab=f.nome}}}
   if(t&&t.ed){const E=EDI5[t.ed],s=proietta(E.x,lv(t.ed)||t.ed==='frantoio'?E.R*.6+4:2.5,E.z);if(s){p={x:s[0],y:s[1]};lab=t.ed==='frantoio'&&S.storia.flags.frantoioPerso&&!lv('frantoio')?'il frantoio':E.n}}
   if(t&&t.ui){const e=$('#dock '+t.ui)||$(t.ui);if(e&&e.offsetParent!==null){const r=e.getBoundingClientRect();p={x:r.left+r.width/2,y:r.top+r.height/2};lab=t.ui==='#avanti'?'cambia stagione':t.ui==='#cassa'?'i tuoi soldi':(e.textContent||'').replace(/\d+/g,'').trim()}}
   if(t&&t.lab)lab=t.lab}
@@ -2525,7 +2551,7 @@ function shEd(k){const E=EDI5[k],l=lv(k),c=S.cant.find(x=>x.k===k),rq=reqEd(k);l
  else if(l<E.max&&(k!=='frantoio'||l)){h+=`<div class="card up"><div class="pt">${l?`⬆️ Livello ${l+1}`:'🏗️ Costruisci'}</div><p>${effettoEd(k,l+1)}</p><div class="cst"><span>💶 ${eur(costoEd(k))}</span><span>⏱ ${mmss(E.t[l])}</span></div>${rq?`<p class="lk">🔒 ${rq}</p>`:''}<button class="b gold big" data-act="costr" data-v="${k}" ${rq||costoEd(k)>S.soldi?'disabled':''}>${l?'Potenzia':'Costruisci'} · ${eur(costoEd(k))}</button></div>`}
  else if(l>=E.max)h+=`<div class="card mut">⭐ Livello massimo</div>`;
  return h}
-function moliHTML(prezzoKg){const kg=oliveAttesa();if(S.mol){const pr=ORA()>=S.mol.fine;return`<div class="card"><b>🏭 ${pr?'Olio pronto!':'Le macine girano…'}</b>${pr?`<button class="b big gold" data-act="olio">🫙 Metti l’olio in magazzino</button>`:`<div class="qb"><i style="width:${clamp((ORA()-S.mol.inizio)/(S.mol.fine-S.mol.inizio)*100,0,100)}%"></i><span>${mmss((S.mol.fine-ORA())/1000)}</span></div>`}</div>`}
+function moliHTML(prezzoKg){const kg=oliveAttesa();if(S.mol){const pr=ORA()>=S.mol.fine;return`<div class="card"><b>🏭 ${pr?'Olio pronto!':'Le macine girano…'}</b>${pr?`<button class="b big gold" data-act="olio">🫙 Metti l’olio in magazzino</button>`:`<div class="qb"><i style="width:${clamp((ORA()-S.mol.inizio)/(S.mol.fine-S.mol.inizio)*100,0,100)}%"></i><span>${mmss((S.mol.fine-ORA())/1000)}</span></div><button class="b gold" data-act="molfin" ${S.stelle<stelleFine(S.mol.fine)?'disabled':''}>⚡ Finisci ora · ⭐ ${stelleFine(S.mol.fine)}</button><p class="mut">Se passi alla stagione dopo, la molitura finisce da sola e l’olio va in magazzino.</p>`}</div>`}
  if(!kg)return`<div class="card mut">🫒 Nessuna oliva da molire. Raccogli in autunno!</div>`;const c=kg*prezzoKg;return`<div class="card"><b>🫒 ${it(kg)} kg di olive in attesa</b><p class="mut">Diventeranno circa ${it(kg*.145)} kg di olio · ${it(prezzoKg,2)} €/kg di molitura. Se aspetti la stagione dopo, marciscono!</p><button class="b big gold" data-act="molisci" ${!puoSpendere(c)?'disabled':''}>🏭 Molisci · ${eur(c)}</button></div>`}
 function effettoEd(k,l){const E=EDI5[k];const F={masseria:()=>`Fino a ${E.campi[l]} campi ed edifici al livello ${l}`,magazzino:()=>`Spazio per ${it(E.cap[l])} kg`,frantoio:()=>`Molitura a ${it(E.mol[l],3)} €/kg, più veloce; conto terzi ${eur(E.ct[l])} a stagione`,ovile:()=>`${E.form[l]} kg di formaggio a stagione`,silos:()=>`${it(E.cap[l])} kg di grano`,alloggi:()=>`+1 squadra (totale ${1+(S.tonino?1:0)+l})`,rimessa:()=>`I mezzi si consumano il ${(l-1)*25}% in meno`,cantina:()=>`${it(E.cap[l])} L di vino, vinificazione in ${E.dur[l]}s`,agriturismo:()=>`${eur(E.eur[l])} a stagione dagli ospiti`};return F[k]?F[k]():''}
 /* ---------- negozio ---------- */
@@ -2535,6 +2561,7 @@ function shNegozio(){const T=[['edifici','🏗️','Edifici'],['mezzi','🚜','M
  if(NEG==='mezzi')h+=listaMezzi();
  if(NEG==='terreni')h+=S.campi.filter(f=>!f.mine&&TERRE[f.id]).sort((a,b)=>TERRE[a.id].liv-TERRE[b.id].liv).map(f=>{const t=TERRE[f.id],lock=S.liv<t.liv;return`<button class="row${lock?' lock':''}" data-act="vedi" data-f="${f.id}"><span class="re">${COLT[f.crop].e}</span><span class="rt"><b>${f.nome}</b><small>${f.ha} ha · ${COLT[f.crop].n.toLowerCase()}${lock?` · 🔒 livello ${t.liv}`:''}</small></span><span class="rv">${keur(prezzoTerra(f.id))}</span></button>`}).join('');
  if(NEG==='squadre'){h+=`<div class="card"><p>👷 Squadre: <b>${squadreTot()}</b>. Ogni squadra fa un lavoro alla volta. Il contoterzista non usa le tue squadre.</p></div>`;
+  h+=`<button class="row" data-act="mecc"><span class="re">🔧</span><span class="rt"><b>${S.mecc?'Il meccanico Saverio':'Assumi un meccanico'}</b><small>${S.mecc?'€ 600 a stagione · i mezzi si consumano la metà, e ogni stagione li rimette in sesto (+40%)':'€ 600 a stagione · i mezzi si consumano la metà, e ogni stagione li rimette in sesto: niente più guasti'}</small></span><span class="rv">${S.mecc?'Licenzia':'Assumi'}</span></button>`;
   h+=S.tonino?`<div class="row"><span class="re">👨‍🌾</span><span class="rt"><b>Tonino e la sua squadra</b><small>€ 900 a stagione</small></span><span class="rv">✅</span></div>`:`<button class="row" data-act="tonino"><span class="re">👨‍🌾</span><span class="rt"><b>Assumi Tonino</b><small>+1 squadra · € 900 a stagione</small></span><span class="rv">Assumi</span></button>`;
   h+=`<button class="row" data-act="ed" data-v="alloggi"><span class="re">🛖</span><span class="rt"><b>Alloggi operai</b><small>+1 squadra per livello · € 700 a stagione l’una</small></span><span class="rv">›</span></button>`;
   h+=S.costruttori<2?`<button class="row" data-act="mastro2"><span class="re">👷</span><span class="rt"><b>Secondo capomastro</b><small>Due cantieri insieme</small></span><span class="rv">⭐25</span></button>`:`<div class="row"><span class="re">👷</span><span class="rt"><b>Due capomastri</b><small>Due cantieri insieme</small></span><span class="rv">✅</span></div>`}
@@ -2571,7 +2598,7 @@ function startScreen(){document.body.classList.add('menu');const s=$('#start');s
 
 /* la rimessa e il negozio dei mezzi: livello, usura, revisione, reti */
 function listaMezzi(soloMiei){let h='';Object.keys(MEZZI).forEach(k=>{const M=MEZZI[k],l=mzLv(k);if(soloMiei&&!l)return;const us=Math.round(mzUs(k)),nx=M.p[l+1];
- h+=`<div class="mcard"><div class="th"><span class="ti">${M.e}</span><div><b>${l?M.L[l]:M.n}</b><small>${M.d}</small></div></div>${l?`<div class="usu"><span>Stato</span><div class="qb ${us<30?'rosso':''}"><i style="width:${us}%"></i><span>${us}%</span></div>${us<95?`<button class="b sm blue" data-act="rev" data-v="${k}">🔧 ${eur(costoRev(k))}</button>`:''}</div>`:''}${nx!=null?`<button class="b sm gold" data-act="mezzo" data-v="${k}" ${nx>S.soldi?'disabled':''}>${l?'⬆️ '+M.L[l+1]:'🛒 Compra'} · ${eur(nx)}</button>`:''}</div>`});
+ h+=`<div class="mcard"><div class="th"><span class="ti">${M.e}</span><div><b>${l?M.L[l]:M.n}</b><small>${M.d}</small></div></div>${l?`<div class="usu"><span>Stato</span><div class="qb ${us<30?'rosso':''}"><i style="width:${us}%"></i><span>${us}%</span></div>${us<95?`<button class="b sm blue" data-act="rev" data-v="${k}">🔧 ${eur(costoRev(k))}</button>`:''}</div>`:''}${nx!=null?`<button class="b sm gold" data-act="mezzo" data-v="${k}" ${nx>S.soldi?'disabled':''}>${l?'⬆️ '+M.L[l+1]:'🛒 Compra'} · ${eur(nx)}</button>${l?`<small class="mut">Il modello nuovo si consuma ${l+1===2?'un terzo':'più della metà'} in meno${M.v[l+1]<M.v[l]?' ed è più veloce':''}.</small>`:''}`:''}${l&&us<40&&!S.mecc?`<small class="mut">Si rompe spesso? Assumi un meccanico (Squadre).</small>`:''}</div>`});
  h+=`<div class="mcard"><div class="th"><span class="ti">🕸️</span><div><b>Reti per la raccolta</b><small>Senza reti buone, a mano perdi il 12% delle olive. Durano tre raccolte.</small></div></div><div class="usu"><span>Stato</span><div class="qb ${S.mat.reti<34?'rosso':''}"><i style="width:${Math.round(S.mat.reti)}%"></i><span>${Math.round(S.mat.reti)}%</span></div>${S.mat.reti<100?`<button class="b sm blue" data-act="reti">🛒 ${eur(RETI)}</button>`:''}</div></div>`;
  if(soloMiei)h+=`<button class="b big" data-act="negozio" data-v="mezzi">🛒 Altri mezzi nel negozio</button>`;return h}
 
@@ -2657,7 +2684,7 @@ function animaLav(t,tt){const f=campo(t.f),L=LAV[t.lav],k=clamp((ORA()-t.inizio)
    else if(((tt*.8+i*.31)%1)<.6){const ph=((tt*.8+i*.31)%1)/.6;draw(mRamo,M4.model(tr.x+.8,3-ph*2.9,tr.z+.5,ph*6,1))}});
   if(L.anim==='mano'){const c=A[0];draw(mCass(1+Math.floor(k*7)),M4.model(c.x+3.5,0,c.z+3.5));if(t.mz==='scuotitore'){const tr=A[Math.floor(tt*.4)%A.length],sh=Math.sin(tt*40)*.03;draw(mTrat,M4.model(tr.x-3.2,0,tr.z,Math.PI/2,1,0,sh));const mm=IMPLM.scuotitore||(IMPLM.scuotitore=IMPL.scuotitore.mk());draw(mm,M4.model(tr.x-1.6,0,tr.z,Math.PI/2,1,0,sh))}}return}
  // lavori col trattore: andata e ritorno sui filari
- const x0=f.x0+5,x1=f.x1-5,z0=f.z0+5,z1=f.z1-5,nl=Math.max(2,Math.floor((x1-x0)/9)),pos=k*nl,li=Math.min(nl-1,Math.floor(pos)),fr=pos-li,su=li%2===0,x=lerp(x0,x1,(li+.5)/nl),z=su?lerp(z0,z1,fr):lerp(z1,z0,fr),yaw=su?Math.PI:0;
+ const x0=f.x0+5,x1=f.x1-5,z0=f.z0+5,z1=f.z1-5,nl=Math.max(2,Math.floor((x1-x0)/9)),pos=k*nl,li=Math.min(nl-1,Math.floor(pos)),fr=pos-li,su=li%2===0,x=lerp(x0,x1,(li+.5)/nl),z=su?lerp(z0,z1,fr):lerp(z1,z0,fr),yaw=su?Math.PI:0;t._w=[[x,z]];
  if(L.anim==='treb'){draw(mTreb,M4.model(x,0,z,-yaw));for(let i=0;i<4;i++){const ph=(tt*1.2+i*.25)%1;draw(mNube,M4.model(x+rnd(-.2,.2),1+ph*3,z+(su?-1:1)*(3+ph*3),0,.6+ph),[.35,.3,.18])}return}
  draw(mTrat,M4.model(x,0,z,-yaw,1,0,Math.sin(tt*14)*.006));if(L.impl==='seminatrice')gabbiani(x,z,tt,yaw);const im=L.impl||(L.anim==='acqua'?'rimorchio':null);if(im){const mm=IMPLM[im]||(IMPLM[im]=IMPL[im].mk());draw(mm,M4.model(x-Math.sin(yaw)*1.3,0,z+Math.cos(yaw)*1.3,-yaw))}
  const dz=su?-1:1;if(L.impl==='atomizzatore'||L.anim==='acqua'){for(let i=0;i<6;i++){const ph=(tt*1.5+i/6)%1;draw(L.anim==='acqua'?mGoccia:mNube,M4.model(x+(i%2?1:-1)*(1.5+ph*3),1.2+ph*1.5,z+dz*(3+ph*2.5),0,L.anim==='acqua'?1.2:.5+ph*.7),L.anim==='acqua'?null:t.lav==='rame'||t.lav==='rameV'||t.lav==='rameM'?[.1,.35,.55]:[.55,.55,.5])}}
@@ -2720,7 +2747,7 @@ function frame(t){const dt=Math.min(.05,(t-LAST)/1000);LAST=t;
    SAVET+=dt;if(SAVET>8){SAVET=0;save()}}}
  requestAnimationFrame(frame)}
 addEventListener('resize',resize);resize();
-window.__dbg={volto,get S(){return S},set S(v){S=v},avviaLav,chiudiLav,avantiStagione,molisci,raccogliOlio,consegna,costruisci5,compraTerra,pagaRata,previsione,controllaStoria,proietta,vaiSu,tocca,daiXP,get DLG(){return DLG||DLGRUN},get Q(){return Q},nuovoOrdine,vendi,campo,tuoi,lavoriDi,statoLav,opzioniLav,finisciOra,raccogliRac,get BANQ(){return BANQ},GR,risolviGr,taglia,dimAz,compraMezzo,grInizio,prestito,olioNuovo,fineLavoro,passioneInizio,shStoria,nuovaGrana,stimaTasse,pagaVoce,shProblemi,shQuaderno,banner,lento,stelleTempo,forziere,shAvanti,apri,sfAvvia,sfStato,sfProva,sfidaOlio,riscatta,trattieni,svendi,quota,shLista,shAzienda,fattoreTick,registraMarchio,get SFIDE(){return SFIDE}};
+window.__dbg={volto,get S(){return S},set S(v){S=v},avviaLav,chiudiLav,avantiStagione,molisci,raccogliOlio,consegna,costruisci5,compraTerra,pagaRata,previsione,controllaStoria,proietta,vaiSu,tocca,daiXP,get DLG(){return DLG||DLGRUN},get Q(){return Q},nuovoOrdine,vendi,campo,tuoi,lavoriDi,statoLav,opzioniLav,finisciOra,raccogliRac,get BANQ(){return BANQ},GR,risolviGr,taglia,dimAz,compraMezzo,grInizio,prestito,olioNuovo,fineLavoro,passioneInizio,shStoria,nuovaGrana,stimaTasse,pagaVoce,shProblemi,shQuaderno,banner,lento,stelleTempo,forziere,shAvanti,apri,guardaDove,get GMODE(){return GMODE},sfAvvia,sfStato,sfProva,sfidaOlio,riscatta,trattieni,svendi,quota,shLista,shAzienda,fattoreTick,registraMarchio,get SFIDE(){return SFIDE}};
 if(!gl){document.body.innerHTML='<p style="padding:40px;color:#fff">Questo dispositivo non supporta la grafica 3D (WebGL).</p>'}else{if(!S||!S.started)demo();else{try{initTr();migraStoria()}catch(e){}}costruisciMondo();startScreen();requestAnimationFrame(frame)}
 if(!(window.claude&&claude.use)&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
