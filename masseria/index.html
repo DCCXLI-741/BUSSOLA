@@ -596,7 +596,10 @@ const it=(v,d=0)=>{const n=Number(v)||0,a=Math.abs(n).toFixed(d).split('.');retu
 const eur=v=>'€ '+it(Math.round(v)),keur=v=>Math.abs(v)>=1e4?'€ '+it(v/1000)+'k':eur(v);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
-function save(){try{if(S&&S.started)localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+// Diventa true subito dopo "Importa partita": da quel momento save() non scrive più nulla,
+// così il salvataggio automatico non può rimettere la vecchia partita prima del ricaricamento.
+let SALVATAGGIO_BLOCCATO=false;
+function save(){if(SALVATAGGIO_BLOCCATO)return;try{if(S&&S.started)localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* calendario: giorno di gioco → data vera */
 function dataDi(d){const mm=8+Math.floor(d/DPM),m=mm%12,y=ANNO0+Math.floor(mm/12),g=1+(d%DPM)*5;return{m,g,y,doy:doyOf(m,g),wd:new Date(y,m,g).getDay()}}
 const oggi=()=>dataDi(S.day);
@@ -2588,7 +2591,7 @@ function shStoria(){const qi=S.storia.q,cap=capitolo();let h=testa('📖','La st
  h+=CAP.map((C,i)=>`<div class="capc${i<cap?' fatto':i===cap?' on':''}"><span>${i<=cap?C.e:'🔒'}</span><div><small>Capitolo ${i+1}</small><b>${i<=cap?C.n:'???'}</b></div>${i<cap?'✅':''}</div>${i===cap?`<div class="ql2">${Q.map((q,j)=>q.cap===i?`<div class="${j<qi?'ok':j===qi?'now':''}">${j<qi?'✅':j===qi?'👉':'⬜'} ${j<=qi?q.t:'…'}</div>`:'').join('')}</div>`:''}`).join('');
  h+=`<div class="sez">👥 Personaggi</div><div class="grid pg">${Object.keys(PG).filter(k=>k!=='io'&&k!=='chef'&&S.storia.pg&&S.storia.pg[k]).map(k=>`<div class="pgc"><span style="--c:${PG[k].c}">${volto(k)}</span><b>${PG[k].n}</b><small>${PG[k].bio}</small></div>`).join('')}</div>`;
  h+=htmlAnnate();h+=`<div class="sez">🏆 Trofei ${Object.keys(S.trofei).length}/${Object.keys(TROFEI).length}</div><div class="grid tr">${Object.entries(TROFEI).map(([k,T])=>`<div class="trc${S.trofei[k]?' on':''}"><span>${S.trofei[k]?T[0]:'🔒'}</span><b>${T[1]}</b><small>${T[2]}</small></div>`).join('')}</div>`;return h}
-function shMenu(){return testa('⚙️','Menu','')+devHTML()+`<button class="row" data-act="audio"><span class="re">${S.audio===false?'🔇':'🔊'}</span><span class="rt"><b>Suoni</b><small>${S.audio===false?'spenti':'accesi'}</small></span></button><button class="row" data-act="banca"><span class="re">🏦</span><span class="rt"><b>Banca</b><small>Rate e prestiti</small></span></button><button class="row" data-act="storia"><span class="re">📖</span><span class="rt"><b>Storia e trofei</b></span></button><button class="row lock" data-act="nuova0"><span class="re">🔁</span><span class="rt"><b>Ricomincia da capo</b><small>Perdi la partita</small></span></button>`}
+function shMenu(){return testa('⚙️','Menu','')+devHTML()+`<button class="row" data-act="audio"><span class="re">${S.audio===false?'🔇':'🔊'}</span><span class="rt"><b>Suoni</b><small>${S.audio===false?'spenti':'accesi'}</small></span></button><button class="row" data-act="banca"><span class="re">🏦</span><span class="rt"><b>Banca</b><small>Rate e prestiti</small></span></button><button class="row" data-act="storia"><span class="re">📖</span><span class="rt"><b>Storia e trofei</b></span></button><button class="row" data-act="esporta"><span class="re">📤</span><span class="rt"><b>Esporta partita</b><small>Salva una copia in File o negli appunti</small></span></button><button class="row" data-act="importa"><span class="re">📥</span><span class="rt"><b>Importa partita</b><small>Riprendi da una copia salvata</small></span></button><button class="row lock" data-act="nuova0"><span class="re">🔁</span><span class="rt"><b>Ricomincia da capo</b><small>Perdi la partita</small></span></button>`}
 /* ---------- schermata iniziale ---------- */
 function startScreen(){document.body.classList.add('menu');const s=$('#start');s.className='on';const c=S&&S.started&&!S.finita;
  s.innerHTML=`<div class="logo"><div class="lr">🫒</div><div class="lt">MASSERIA</div><div class="ls">L’eredità del nonno</div></div><div class="sb">${c?`<button class="b gold big" data-act="continua">▶ Continua<small>${esc(S.nome)} · anno ${S.anno} · livello ${S.liv}</small></button>`:''}
@@ -2717,13 +2720,136 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   negozio:()=>{if(v)NEG=v;apri(shNegozio)},neg:()=>{NEG=v;sfx('tap');rifai()},compra:()=>{compraTerra(v);chiudi()},
   tonino:()=>{assumiTonino();rifai()},mezzo:()=>{compraMezzo(v);rifai()},rev:()=>{revisione(v);rifai()},reti:()=>{compraReti();rifai()},mastro2:()=>{if(S.stelle<25){toast('⭐ Servono 25 stelle');sfx('fail');return}S.stelle-=25;S.costruttori=2;banner({tipo:'oro',icona:'👷',titolo:'Secondo capomastro!',sotto:'Ora apri due cantieri insieme',dur:2400});rifai()},
   assic:()=>{if(S.assic===S.anno)return;if(S.soldi<600){toast('💶 Non bastano i soldi');return}paga(600,'assicurazione');S.assic=S.anno;toast('🛡️ Assicurazione attiva per quest’anno');rifai()},
-  banca:()=>apri(shBanca),rata:()=>{pagaRata();rifai()},prestito:()=>{prestito();rifai()},storia:()=>apri(shStoria),menu:()=>apri(shMenu),audio:()=>{S.audio=S.audio===false;rifai()},
+  banca:()=>apri(shBanca),rata:()=>{pagaRata();rifai()},prestito:()=>{prestito();rifai()},storia:()=>apri(shStoria),menu:()=>apri(shMenu),esporta:esportaPartita,importa:importaPartita,audio:()=>{S.audio=S.audio===false;rifai()},
   avanti:()=>apri(shAvanti),oratutti:()=>{finisciTutti();rifai()},quest:()=>{const q=Q[S.storia.q],t=q&&q.punta&&q.punta();if(t&&t.campo)vaiSu(t.campo);else if(t&&t.ed)vaiSu('e:'+t.ed);else if(t&&t.ui&&t.ui!=='#avanti'&&t.ui!=='#cassa'&&$(t.ui))$(t.ui).click();else if(q&&q.duello)apri(shLista);else apri(shStoria);sfx('pop')},
   nuova0:()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.querySelector('b').textContent='Tocca ancora per ricominciare';return}nuova()},nuova:nuova,
   riprova:()=>{const c=S.check;if(!c)return;S=JSON.parse(c);S.check=c;S.finita=false;$('#fine').className='';$('#fine').innerHTML='';avvia()},
   gioca:()=>{let n=($('#nome').value||'').trim().replace(/\s+/g,' ');if(!n){$('#nome').focus();$('#nome').classList.add('scuoti');setTimeout(()=>$('#nome').classList.remove('scuoti'),500);toast('Scrivi il tuo nome per cominciare');return}n=n.charAt(0).toUpperCase()+n.slice(1);nuovaPartita5(n);S.giorno=new Date().toDateString();S.serie=1;avvia(1)},continua:()=>avvia()};
  if(O[a]){e.stopPropagation();O[a]()}});
 function nuova(){localStorage.removeItem(KEY);$('#fine').className='';$('#fine').innerHTML='';chiudi();S=null;demo();startScreen()}
+/* ---------- Esporta / Importa partita (copia di sicurezza del salvataggio) ---------- */
+
+// Stile della casella di testo: il gioco blocca selezione e tocchi su tutta la pagina,
+// qui li riattiviamo perché bisogna poter selezionare, copiare e incollare.
+const STILE_TESTO_PARTITA='width:100%;box-sizing:border-box;height:150px;margin-top:12px;padding:10px;border-radius:14px;border:3px solid #e6d1a8;background:#fff;color:#333;font:12px/1.3 monospace;resize:none;user-select:text;-webkit-user-select:text;touch-action:auto';
+
+// Restituisce la data di oggi nel formato AAAA-MM-GG (serve per il nome del file).
+function dataDiOggi(){
+ const d=new Date(),due=n=>String(n).padStart(2,'0');
+ return d.getFullYear()+'-'+due(d.getMonth()+1)+'-'+due(d.getDate());
+}
+
+// Seleziona tutto il testo di una casella (anche su iPhone, dove select() da solo a volte non basta).
+function selezionaTutto(casella){
+ try{casella.focus();casella.select();casella.setSelectionRange(0,casella.value.length)}catch(e){}
+}
+
+// ESPORTA PARTITA
+// 1) aggiorna il salvataggio, 2) legge il testo esattamente com'è salvato nel telefono,
+// 3) prova a condividerlo come file (così lo salvi in "File" o te lo mandi),
+// 4) se non si può, prova a copiarlo negli appunti,
+// 5) in ogni caso mostra una finestrina con il testo, già selezionato, da copiare a mano.
+function esportaPartita(){
+ save(); // scrive lo stato attuale nel telefono, così la copia è aggiornata
+ let testo=null;
+ try{testo=localStorage.getItem(KEY)}catch(e){}
+ if(!testo){
+  ovl(`<div class="nome"><b>Nessuna partita salvata</b><p style="margin:8px 0 0">Non c'è ancora niente da esportare.</p><button class="b gold big" id="expChiudi" style="margin-top:12px">Chiudi</button></div>`,'nomeov')
+   .querySelector('#expChiudi').onclick=()=>{sfx('pop');ovlVia()};
+  return;
+ }
+ const nomeFile='masseria-salvataggio-'+dataDiOggi()+'.json';
+ const o=ovl(`<div class="nome"><b>📤 Esporta partita</b><p id="expEsito" style="margin:8px 0 0;font-size:14px">Preparo la copia…</p><textarea id="expTesto" readonly style="${STILE_TESTO_PARTITA}"></textarea><button class="b gold big" id="expCopia" style="margin-top:12px">Copia il testo</button><button class="b big" id="expChiudi" style="margin-top:8px">Chiudi</button></div>`,'nomeov');
+ const casella=o.querySelector('#expTesto'),esito=o.querySelector('#expEsito');
+ casella.value=testo; // il testo va messo con .value (non dentro l'HTML) così resta identico
+ casella.onkeydown=e=>e.stopPropagation(); // i tasti premuti qui non muovono la telecamera
+ const scrivi=msg=>{esito.textContent=msg};
+ const fallback='Se non funziona, tieni premuto sul testo qui sotto, scegli "Seleziona tutto" e poi "Copia".';
+ o.querySelector('#expChiudi').onclick=()=>{sfx('pop');ovlVia()};
+ o.querySelector('#expCopia').onclick=()=>{
+  selezionaTutto(casella);
+  copiaNegliAppunti(testo).then(ok=>scrivi(ok?'✅ Copiato negli appunti. Incollalo in Note o in un messaggio per conservarlo.':'Non riesco a copiare da solo. '+fallback));
+ };
+ selezionaTutto(casella);
+ // Tentativo a): condividere un file .json (funziona su iPhone con iOS recente)
+ let file=null;
+ try{file=new File([testo],nomeFile,{type:'application/json'})}catch(e){}
+ if(file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
+  scrivi('Si apre la condivisione: scegli "Salva in File" oppure mandatelo.');
+  navigator.share({files:[file],title:'Masseria - salvataggio'})
+   .then(()=>scrivi('✅ File "'+nomeFile+'" condiviso. Il testo è anche qui sotto, per sicurezza.'))
+   .catch(err=>{
+    if(err&&err.name==='AbortError')scrivi('Condivisione annullata. Puoi usare "Copia il testo" oppure copiarlo a mano. '+fallback);
+    else copiaNegliAppunti(testo).then(ok=>scrivi(ok?'✅ Copiato negli appunti (la condivisione non ha funzionato).':'La condivisione non ha funzionato. '+fallback));
+   });
+  return;
+ }
+ // Tentativo b): copiare negli appunti
+ copiaNegliAppunti(testo).then(ok=>scrivi(ok?'✅ Copiato negli appunti. Incollalo in Note o in un messaggio per conservarlo.':fallback));
+}
+
+// Prova a mettere il testo negli appunti. Risponde (con una Promise) true se ci è riuscita, false se no.
+function copiaNegliAppunti(testo){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  return navigator.clipboard.writeText(testo).then(()=>true,()=>false);
+ }
+ // vecchio metodo di riserva: copia la parte selezionata sulla pagina
+ try{return Promise.resolve(document.execCommand('copy'))}catch(e){return Promise.resolve(false)}
+}
+
+// Controlla se un testo sembra davvero un salvataggio di Masseria.
+// Restituisce l'oggetto letto se va bene, altrimenti un messaggio di errore (stringa).
+function controllaSalvataggio(testo){
+ let dati;
+ try{dati=JSON.parse(testo)}catch(e){return 'Il testo non è valido: forse è stato copiato solo in parte.'}
+ if(!dati||typeof dati!=='object'||Array.isArray(dati))return 'Questo non sembra un salvataggio di Masseria.';
+ // campi che ogni partita di Masseria ha sempre (vedi nuovaPartita5)
+ if(typeof dati.v!=='number'||!Array.isArray(dati.campi)||typeof dati.soldi!=='number'||typeof dati.anno!=='number')
+  return 'Questo non sembra un salvataggio di Masseria (mancano i dati della partita).';
+ if(!dati.started)return 'Questo salvataggio non contiene una partita iniziata.';
+ return dati;
+}
+
+// IMPORTA PARTITA
+// Apre una finestrina dove incollare il testo esportato (oppure scegliere il file .json).
+// Se il testo è un salvataggio valido e confermi: copia la partita attuale in 'masseria5_backup_import',
+// blocca il salvataggio automatico, scrive la nuova partita e ricarica il gioco.
+function importaPartita(){
+ const o=ovl(`<div class="nome"><b>📥 Importa partita</b><p id="impEsito" style="margin:8px 0 0;font-size:14px">Incolla qui il testo esportato, oppure scegli il file .json.</p><textarea id="impTesto" placeholder="Incolla qui…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="${STILE_TESTO_PARTITA}"></textarea><input type="file" id="impFile" accept=".json,application/json,text/plain" style="margin-top:10px;width:100%;font-size:14px;color:#333"><button class="b gold big" id="impOk" style="margin-top:12px">Importa</button><button class="b big" id="impAnnulla" style="margin-top:8px">Annulla</button></div>`,'nomeov');
+ const casella=o.querySelector('#impTesto'),esito=o.querySelector('#impEsito');
+ casella.onkeydown=e=>e.stopPropagation(); // i tasti premuti qui non muovono la telecamera
+ o.querySelector('#impAnnulla').onclick=()=>{sfx('pop');ovlVia()};
+ // se scegli un file, il suo contenuto viene messo nella casella di testo
+ o.querySelector('#impFile').onchange=e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const lettore=new FileReader();
+  lettore.onload=()=>{casella.value=String(lettore.result||'');esito.textContent='File letto: ora tocca "Importa".'};
+  lettore.onerror=()=>{esito.textContent='Non riesco a leggere il file.'};
+  lettore.readAsText(f);
+ };
+ o.querySelector('#impOk').onclick=()=>{
+  const testo=casella.value.trim();
+  if(!testo){esito.textContent='La casella è vuota: incolla prima il testo.';sfx('fail');return}
+  const dati=controllaSalvataggio(testo);
+  if(typeof dati==='string'){esito.textContent='❌ '+dati;sfx('fail');return}
+  if(!confirm('Sostituire la partita attuale con quella importata?\n('+(dati.nome||'?')+', anno '+dati.anno+')'))return;
+  try{
+   // 1) copia di sicurezza della partita attuale (se c'è)
+   const attuale=localStorage.getItem(KEY);
+   if(attuale)localStorage.setItem('masseria5_backup_import',attuale);
+   // 2) da qui in poi il gioco non deve più salvare: altrimenti rimetterebbe la vecchia partita
+   SALVATAGGIO_BLOCCATO=true;
+   // 3) scrive la partita importata, esattamente come è stata incollata
+   localStorage.setItem(KEY,testo);
+  }catch(e){
+   SALVATAGGIO_BLOCCATO=false;
+   esito.textContent='❌ Non riesco a scrivere nel telefono (memoria piena?). Nulla è stato cambiato.';sfx('fail');return;
+  }
+  esito.textContent='✅ Partita importata. Ricarico…';
+  location.reload(); // al riavvio il gioco legge la partita appena scritta
+ };
+ setTimeout(()=>casella.focus(),350);
+}
 function demo(){nuovaPartita5('Mimmo');S.started=false;S.demo=1;S.cam={a:.7,d:90,x:0,z:-20}}
 function avvia(nuovo){if(!S.mz)S.mz={trattore:{lv:1,us:55},atomizzatore:{lv:1,us:45}};const vecchio=!S.gr;initGr();if(vecchio){S.gr.taglia=taglia();if(haDipendenti()){S.gr.viste.operai=1;S.gr.opDa=S.stTot+2}if(S.anno>=2&&S.st!==0){S.gr.fisco=1;S.gr.viste.fisco=1}}if(!S.mat)S.mat={reti:70};initTr();migraStoria();$('#start').className='';document.body.classList.remove('menu');S.started=true;S.demo=0;PAUSA=false;if(!WORLD)costruisciMondo();visTutti();Object.keys(FIELDM).forEach(k=>{});VSOLDI=S.soldi;
  if(nuovo){VISTA.d=260;S.cam={a:.7,d:100,x:40,z:-18};const c=JSON.parse(JSON.stringify(S));delete c.check;S.check=JSON.stringify(c)}
