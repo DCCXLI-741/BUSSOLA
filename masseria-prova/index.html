@@ -364,6 +364,10 @@ body.menu #manoT{display:none!important}
 </style>
 </head>
 <body>
+<!-- MINIMAL: schermata di caricamento. Copre la pagina mentre il gioco si prepara (prima si vedeva per un attimo il cielo azzurro con l'HUD vuoto). La toglie lo script in fondo, dopo il primo disegno del mondo. -->
+<div id="avvio" style="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:linear-gradient(#e9cf9f,#7a4f2c);color:#fffaf0;font:700 30px/1 var(--serif);letter-spacing:.12em;transition:opacity .35s">MASSERIA</div>
+<!-- MINIMAL: sicurezza. Se qualcosa va storto all'avvio, dopo 5 secondi la copertura sparisce comunque, così non resta mai bloccata. -->
+<script>setTimeout(function(){var a=document.getElementById('avvio');if(a)a.remove()},5000)</script>
 <canvas id="gl"></canvas>
 <div id="bolle"></div>
 <div id="hud"><button id="prof" data-act="storia"><div class="av"><b id="hLiv">1</b></div><div class="pn"><span id="hNome"></span><div class="xpb"><i id="hXp"></i></div></div></button>
@@ -2934,6 +2938,8 @@ function frame(t){const dt=Math.min(.05,(t-LAST)/1000);LAST=t;
 addEventListener('resize',resize);resize();
 window.__dbg={volto,get S(){return S},set S(v){S=v},avviaLav,chiudiLav,avantiStagione,molisci,raccogliOlio,consegna,costruisci5,compraTerra,pagaRata,previsione,controllaStoria,proietta,vaiSu,tocca,daiXP,get DLG(){return DLG||DLGRUN},get Q(){return Q},nuovoOrdine,vendi,campo,tuoi,lavoriDi,statoLav,opzioniLav,finisciOra,raccogliRac,get BANQ(){return BANQ},GR,risolviGr,taglia,dimAz,compraMezzo,grInizio,prestito,olioNuovo,fineLavoro,passioneInizio,shStoria,nuovaGrana,stimaTasse,pagaVoce,shProblemi,shQuaderno,banner,lento,stelleTempo,forziere,shAvanti,apri,guardaDove,get GMODE(){return GMODE},sfAvvia,sfStato,sfProva,sfidaOlio,riscatta,trattieni,svendi,quota,shLista,shAzienda,fattoreTick,registraMarchio,get SFIDE(){return SFIDE}};
 if(!gl){document.body.innerHTML='<p style="padding:40px;color:#fff">Questo dispositivo non supporta la grafica 3D (WebGL).</p>'}else{if(!S||!S.started)demo();else{try{initTr();migraStoria()}catch(e){}}costruisciMondo();startScreen();requestAnimationFrame(frame)}
+/* MINIMAL: toglie la schermata di caricamento. Aspetta due fotogrammi (il primo disegna il mondo, il secondo è sullo schermo), poi la fa svanire. */
+(function(){const a=document.getElementById('avvio');if(!a)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{a.style.pointerEvents='none';a.style.opacity='0';setTimeout(()=>a.remove(),400)}))})();
 if(!(window.claude&&claude.use)&&'serviceWorker' in navigator&&location.protocol==='https:')/* PROVA: niente service worker */void 0;
 }
 </script>
