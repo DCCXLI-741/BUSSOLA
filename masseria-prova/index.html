@@ -1069,14 +1069,43 @@ function tetto(m,x,y,z,w,d,h,col,gab){const x0=x-w/2-.3,x1=x+w/2+.3,z0=z-d/2-.4,
 function casa(m,x,z,w,d,h,mur,tet,porta=1){m.box(x,0,z,w,h,d,mur);tetto(m,x,h,z,w,d,Math.min(w,d)*.38,tet,mur);if(porta)m.box(x,0,z+d/2+.02,1.4,2.2,.1,CB.woodD);for(let i=-1;i<=1;i+=2)if(w>5)m.box(x+i*w*.28,h*.45,z+d/2+.03,1,1,.08,hex('#55697a'))}
 function botte(m,x,z,ry=0){m.wheel(x,.6,z,.6,1.1,10,hex('#7a4a2a'),ry);m.wheel(x,.6,z,.62,.12,10,hex('#3a3a3a'),ry)}
 function cassa(m,x,y,z,k){m.box(x,y,z,1,.8,1,k%2?CB.wood:hex('#a8743f'))}
+/* EDIFICI: volta a botte = mezzo cilindro sdraiato lungo z (fr = colore delle due facciate ad arco). La usa la cantina: la sagoma tonda non somiglia a nessun tetto a capanna */
+function volta(m,x,y,z,r,L,n,col,fr){const z0=z-L/2,z1=z+L/2,p=(a,zz)=>[x+Math.cos(a)*r,y+Math.sin(a)*r,zz];for(let i=0;i<n;i++){const a=i/n*Math.PI,b=(i+1)/n*Math.PI;m.quad(p(a,z0),p(b,z0),p(b,z1),p(a,z1),col);m.tri([x,y,z1],p(a,z1),p(b,z1),fr||col);m.tri([x,y,z0],p(b,z0),p(a,z0),fr||col)}}
+/* EDIFICI: botte sdraiata leggera (8 lati, niente cerchi): da lontano si legge uguale e costa meno della metà; y = dove appoggia */
+function botteL(m,x,y,z){m.wheel(x,y+.62,z,.62,1.15,8,hex('#7a4a2a'),Math.PI/2)}
 const MED={};
 function mEd(k,l){const key=k+l;if(MED[key])return MED[key];const m=new Mesh();
  if(k==='magazzino'){const w=8+l*1.6;casa(m,0,0,w,7,4+l*.35,CB.stone,CB.roof);m.box(0,0,3.53,3,3,.1,CB.woodD);for(let i=0;i<l*2;i++)cassa(m,-w/2+.8+i*1.1,0,5,i);if(l>=3)casa(m,w/2+2.5,1,4,5,3.2,CB.lime,CB.roofD);if(l>=5){m.box(0,0,5.6,5,.6,2.2,CB.stone)}}
- if(k==='frantoio'){casa(m,0,0,11,8,5,CB.lime,CB.roof);m.cyl(4,5,-2,.6,.45,5,8,hex('#9a8f80'));m.wheel(-3,1.2,6,1.2,.5,14,CB.stone,0);m.box(-3,0,6,.3,2.4,.3,CB.wood);if(l>=2)[[6.8,-2],[6.8,1]].forEach(([x,z])=>{m.cyl(x,0,z,1.1,1.1,4,10,CB.steel);m.cyl(x,4,z,1.12,.3,.6,10,CB.steelD)});if(l>=3){casa(m,-8,-1,5,6,4,CB.lime,CB.roofD);m.box(0,5.6,4.05,4,1,.1,CB.green)}}
- if(k==='cantina'){casa(m,0,0,9,7,4.5,hex('#efe0c4'),CB.roofD);for(let i=0;i<l*2;i++)botte(m,-4+i*1.5,5.2,Math.PI/2);if(l>=2)[[5.8,-2],[5.8,1]].forEach(([x,z])=>m.cyl(x,0,z,1,1,3.6,10,CB.steel));if(l>=3){for(let i=0;i<4;i++){m.box(-4+i*2.6,0,8,.2,2.6,.2,CB.wood);m.blob(-4+i*2.6,2.8,8,1.3,.4,1.2,hex('#4f8a2f'),6,.2,i)}m.box(-.1,2.6,8,8,.12,.4,CB.wood)}}
+ /* EDIFICI: FRANTOIO = capannone basso e largo in pietra chiara col tetto VERDE OLIVA, grande macina in pietra all'aperto davanti (a destra, fuori dalla strada del trattore), comignolo dove esce il fumo */
+ /* EDIFICI: il verde oliva ha il rosso pari al verde apposta: così lo shader non gli mette la grana "foglie" e non si confonde col prato */
+ if(k==='frantoio'){const P=hex('#dccbaa'),G=hex('#5c5a22'),Gd=hex('#4a481c'),Mc=hex('#8d8880'),Vs=hex('#c9bfa9');
+  m.box(0,0,-1,11,3.4,6,P);tetto(m,0,3.4,-1,11,6,1.7,G,P);m.box(-2,0,2.02,2.4,2.3,.1,Gd);m.box(-2,2.4,2.08,3.6,.6,.12,CB.gold);m.cyl(4,0,-2,.7,.5,8.6,6,hex('#b8a98e'));
+  /* EDIFICI: la macina: vasca tonda chiara con due mole scure in piedi e l'albero di legno al centro */
+  m.cyl(2.6,0,5.2,2.1,2.1,.8,10,Vs);m.wheel(1.95,1.85,5.2,1.05,.55,8,Mc,0);m.wheel(3.25,1.85,5.2,1.05,.55,8,Mc,0);m.box(2.6,0,5.2,.3,3.1,.3,CB.wood);m.beam([1.2,1.85,5.2],[4,1.85,5.2],.1,CB.woodD);
+  /* EDIFICI: livello 2 = silos d'acciaio per l'olio sul fianco e cassette verdi di olive; livello 3 = un terzo silos e la torre alta col tetto verde e l'insegna d'oro */
+  if(l>=2){[-2.4,0].concat(l>=3?[2.4]:[]).forEach(z=>{m.cyl(7,0,z,1.1,1.1,4.2,8,CB.steel);m.cyl(7,4.2,z,1.12,.25,.7,8,CB.steelD)});m.box(-4.6,0,2.6,.9,.6,.9,hex('#4f8a3a'));m.box(-3.55,0,2.6,.9,.6,.9,hex('#4f8a3a'));m.box(-4.07,.6,2.6,.9,.6,.9,hex('#5e9a44'))}
+  if(l>=3){m.box(-8,0,-1,5,5.2,6,P);tetto(m,-8,5.2,-1,5,6,1.6,G,P);m.box(-8,3.6,2.03,3.6,.6,.1,CB.gold);m.box(-8,0,2.03,1.6,2.4,.1,Gd)}}
+ /* EDIFICI: CANTINA = volta a botte color VINO su uno zoccolo di tufo, portone ad arco scuro, pergolato di vite con l'uva davanti all'ingresso, botti di legno impilate (niente silos d'acciaio: quelli sono del frantoio) */
+ if(k==='cantina'){const T=hex('#e6d3ad'),V=hex('#62202d'),Wd=hex('#4a1f29'),Fo=hex('#5f8f34'),Uv=hex('#6a2c7a');
+  m.box(0,0,0,7.4,1.3,7,T);volta(m,0,1.3,0,3.5,7,8,V,T);m.box(0,0,3.53,2,2.2,.1,Wd);volta(m,0,2.2,3.53,1,.12,5,Wd);
+  /* EDIFICI: pergolato a sinistra del portone (così non lo copre): due pali, una chioma piatta di foglie e un grappolo viola che pende sul davanti */
+  const per=(z0,z1,gx)=>{m.box(-3.6,0,z1,.22,2.7,.22,CB.wood);m.box(-1.2,0,z1,.22,2.7,.22,CB.wood);m.blob(-2.4,2.9,(z0+z1)/2,1.6,.3,(z1-z0)/2+.4,Fo,6,.25,z1);m.blob(gx,2.4,z1-.1,.38,.55,.38,Uv,4,.15,2)};
+  per(3.6,6.6,-1.4);if(l>=3)per(6.6,8.8,-3.3);
+  /* EDIFICI: botti a destra del portone, ogni livello una piramide più alta: 3, poi 7, poi 9 */
+  const B=[[1.6,0],[2.9,0],[4.2,0]];if(l>=2)B.push([5.5,0],[2.25,1.06],[3.55,1.06],[4.85,1.06]);if(l>=3)B.push([2.9,2.12],[4.2,2.12]);B.forEach(([x,y])=>botteL(m,x,y,5.4));
+  /* EDIFICI: livello 2 = seconda volta più piccola sul fianco e insegna rosso vino; livello 3 = pergolato lungo il doppio e un tino di legno */
+  if(l>=2){m.box(5.3,0,-.8,3.2,1,5.6,T);volta(m,5.3,1,-.8,1.6,5.6,6,V,T);m.box(5.3,0,2.03,1,1.5,.1,Wd);m.box(0,3.25,3.56,2.8,.55,.08,hex('#b8323f'))}
+  if(l>=3)m.cyl(5.4,0,7.4,.85,.95,1.8,8,CB.woodD)}
  if(k==='silos'){for(let i=0;i<l;i++){const x=(i-(l-1)/2)*4.4,h=7+l;m.cyl(x,0,0,1.9,1.9,h,14,CB.steel);m.cyl(x,h,0,1.95,.25,1.6,14,CB.steelD);m.box(x+1.9,0,0,.15,h,.5,CB.steelD)}}
- if(k==='agriturismo'){casa(m,0,0,10,7,5,CB.lime,CB.roof);for(let i=-1;i<=1;i++){m.box(i*3-.65,1.3,3.53,.45,1.2,.08,CB.blue);m.box(i*3+.65,1.3,3.53,.45,1.2,.08,CB.blue)}m.cyl(-6,0,4,.25,.2,1.6,6,COL.bark);m.blob(-6,2.6,4,1.8,1.4,1.8,hex('#5f9e3f'),7,.2,3);
-  if(l>=2){m.box(2,0,7.6,7,.12,3.4,CB.stone);m.box(2,.13,7.6,6.2,.02,2.6,CB.water);[[-1.5,10.2],[4.5,10.2]].forEach(([x,z])=>{m.box(x,0,z,.1,2.2,.1,CB.wood);m.cyl(x,2.2,z,1.2,.05,.4,8,CB.red)})}if(l>=3){casa(m,-9,-1,5,5,3.6,CB.lime,CB.roofD);for(let i=0;i<3;i++){m.cyl(-8+i*2.4,0,6.5,.6,.6,.8,8,CB.wood)}}}
+ /* EDIFICI: AGRITURISMO = casa bianca a calce col tetto piatto a terrazza (niente coppi rossi) e due ombrelloni, persiane azzurre, buganvillea fucsia e un TRULLO col cono grigio accanto */
+ if(k==='agriturismo'){const Az=hex('#2f86c9'),Tg=hex('#8f8b84'),Bg=hex('#d64f9a'),Om=hex('#e8603a'),Ob=hex('#f4f1ea');
+  const trullo=(x,z,r)=>{m.cyl(x,0,z,r,r,2.1,8,CB.lime);m.cyl(x,2.1,z,r+.12,0,r*1.6,8,Tg);m.cyl(x,2.1+r*1.6-.35,z,.22,.1,.6,4,CB.lime)},
+   omb=(x,y,z,c)=>{m.box(x,y,z,.1,1.7,.1,CB.woodD);m.cyl(x,y+1.5,z,1.4,.06,.5,6,c)};
+  m.box(0,0,0,10,4,7,CB.lime);m.box(0,4,0,10.3,.4,7.3,Ob);[-3.4,1.6,3.6].forEach(x=>m.box(x,1.4,3.53,1,1.3,.08,Az));m.box(-1,0,3.53,1.3,2.4,.1,Az);m.box(5.03,1.4,0,.08,1.3,1.2,Az);
+  m.blob(-4.4,2.4,3.7,1.4,1.8,.7,Bg,6,.25,2);trullo(-6.7,1.2,1.8);omb(2.6,4.4,-.8,Om);omb(-1.8,4.4,.6,Az);
+  /* EDIFICI: livello 2 = piscina azzurra davanti con due ombrelloni; livello 3 = secondo trullo, prato con tavoli apparecchiati e fiori */
+  if(l>=2){m.box(2,0,7.6,7,.14,3.4,hex('#efe6d6'));m.box(2,.15,7.6,6.2,.02,2.6,CB.water);omb(-1.5,0,10.2,Om);omb(4.5,0,10.2,Az)}
+  if(l>=3){trullo(-9.4,-1.6,1.5);m.box(-6,0,6.8,6.4,.06,3.2,hex('#86c25a'));[-8,-5.6,-3.4].forEach(x=>m.cyl(x,0,6.8,.6,.6,.8,6,Ob));m.blob(-6.8,.4,8,1,.5,.4,Bg,5,.3,4)}}
  if(k==='ovile'){const r=5+l;for(let i=0;i<20;i++){const a=i/20*Math.PI*2,b=(i+1)/20*Math.PI*2;m.box(Math.cos(a)*r,0,Math.sin(a)*r*.75,.2,1.1,.2,CB.wood);m.beam([Math.cos(a)*r,.9,Math.sin(a)*r*.75],[Math.cos(b)*r,.9,Math.sin(b)*r*.75],.06,CB.wood)}m.box(-r+3,0,-r*.75+2,5,2.4,3.5,CB.wood);tetto(m,-r+3,2.4,-r*.75+2,5,3.5,1.2,hex('#c9a14a'),CB.wood);if(l>=2)m.box(r-2.5,0,-1,2,1.2,1.2,hex('#e8d9a0'))}
  if(k==='alloggi'){for(let i=0;i<l;i++)casa(m,(i-(l-1)/2)*5.2,0,4.2,4.2,3,CB.lime,i%2?CB.roofD:CB.roof)}
  if(k==='capomastro'){for(let i=0;i<l;i++){casa(m,(i-(l-1)/2)*3.8,0,3,3,2.4,CB.wood,hex('#5a6e7a'),1)}m.box(2.6,0,2.4,.15,2,.15,CB.woodD);m.box(2.6,1.6,2.45,1.2,.8,.08,CB.gold)}
