@@ -361,6 +361,121 @@ body.menu #manoT{display:none!important}
 .rx{border-width:2px;box-shadow:0 6px 0 rgba(94,59,31,.3)}
 .chip{border-width:1px}
 .db,.qb2{border-width:1px}
+
+/* =====================================================================
+   GRAFICA 2: secondo giro sull'interfaccia (solo aspetto: stesse misure dei tocchi, stessi testi, stesso funzionamento).
+   Idea: "vetro chiaro" per le cose sempre a schermo (HUD, barra, missione), "vetro scuro" per gli avvisi che passano
+   (toast, timer, guarda), schede color crema pulite con carte bianche. Ombre morbide al posto di quelle "a gradino".
+   Un solo colore d'accento: il terracotta del pulsante stagione. Griglia di spaziature da 4/8 px.
+   Per tornare come prima basta cancellare questo blocco (fino a "FINE GRAFICA 2").
+   ===================================================================== */
+/* GRAFICA 2: la palette. --g2-blur si può mettere a "none" per spegnere la sfocatura del vetro (se l'iPhone scalda). */
+:root{--g2-ink:#2b2118;--g2-mut:#7a6650;--g2-line:rgba(94,59,31,.10);--g2-crema:#fbf6ec;--g2-carta:#fffdf9;
+ --g2-acc:#d9662a;--g2-acc2:#b8501c;--g2-viola:#6b4fd8;--g2-verde:#3d8f2c;
+ --g2-vetro:rgba(255,253,249,.92);--g2-vetroS:rgba(30,25,20,.86);--g2-blur:blur(10px);/* GRAFICA 2 (correzione revisore): sfocatura più leggera, costa meno al telefono */
+ --g2-om1:0 1px 2px rgba(43,33,24,.08),0 4px 14px rgba(43,33,24,.10);--g2-om2:0 2px 6px rgba(43,33,24,.10),0 12px 32px rgba(43,33,24,.16)}
+/* GRAFICA 2: se il telefono sa sfocare lo sfondo, il vetro diventa più trasparente; altrimenti resta quasi pieno (sempre leggibile) */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root{--g2-vetro:rgba(255,253,249,.8);--g2-vetroS:rgba(30,25,20,.7)}}
+
+/* GRAFICA 2: HUD in alto: pillole di vetro chiaro, testo scuro, numeri allineati, icone più piccole e piatte */
+.pill{background:var(--g2-vetro);-webkit-backdrop-filter:var(--g2-blur);backdrop-filter:var(--g2-blur);color:var(--g2-ink);border:.5px solid rgba(255,255,255,.75);box-shadow:var(--g2-om1);text-shadow:none;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;gap:8px;padding:0 14px 0 6px}
+.pill i{box-shadow:none;background:var(--ic,#ffcf3f)}
+#cassa .ico-m,#stelle .ico-s{width:24px;height:24px;margin-left:0;font-size:12px}#cassa .ico-m{background:linear-gradient(150deg,#ffe27a,#e9b22c);box-shadow:inset 0 0 0 1.5px rgba(154,110,8,.45)}
+.ico-m{background:linear-gradient(150deg,#ffe27a,#e9b22c);border:0;color:#7a5400;box-shadow:inset 0 0 0 1.5px rgba(154,110,8,.45)}
+.hr2 .pill{padding:0 12px 0 4px;gap:6px;font-size:13.5px;font-weight:650}
+.pill .med,.hr2 .pill .med{--s:22px;background-image:none;box-shadow:none}.hr2 .pill .med{--s:20px}
+#cassa.rosso span,#debito b{color:#c0392b}
+#magbtn.pieno{border-color:rgba(255,255,255,.75);box-shadow:0 0 0 2px #e5533f,var(--g2-om1)}
+#debito.urg{border-color:rgba(255,255,255,.75)}@keyframes urg{50%{box-shadow:0 0 0 4px rgba(229,83,63,.45)}}
+/* GRAFICA 2: profilo: avatar con bordo sottile, nome e barra esperienza su una targhetta di vetro */
+#prof .av{border:2px solid #fff;box-shadow:var(--g2-om1);background:linear-gradient(#ffd96a,#f29d0c)}
+#prof .av b{background:var(--g2-viola);border:1.5px solid #fff;text-shadow:none;font-weight:700;font-size:12px;min-width:22px;height:22px}
+#prof .pn{gap:4px;padding:6px 12px 8px;border-radius:14px;background:var(--g2-vetro);-webkit-backdrop-filter:var(--g2-blur);backdrop-filter:var(--g2-blur);border:.5px solid rgba(255,255,255,.75);box-shadow:var(--g2-om1)}
+#prof .pn span{color:var(--g2-ink);text-shadow:none;font-weight:700;font-size:15px;line-height:1.1}
+.xpb{width:88px;height:6px;border:0;border-radius:3px;background:rgba(43,33,24,.12)}.xpb i{background:var(--g2-viola);border-radius:3px}
+/* GRAFICA 2: carta della missione: vetro chiaro, gerarchia etichetta -> titolo -> premi */
+#quest{background:var(--g2-vetro);-webkit-backdrop-filter:var(--g2-blur);backdrop-filter:var(--g2-blur);border:.5px solid rgba(255,255,255,.75);border-radius:16px;padding:8px 12px 12px;box-shadow:var(--g2-om1)}
+.qc{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--g2-ink);opacity:.75}.qt{font-size:15.5px;font-weight:750;color:var(--g2-ink);letter-spacing:-.01em;margin-top:2px}
+.qb{height:14px;border-radius:7px;background:rgba(43,33,24,.1);margin-top:8px}.qb i{background:linear-gradient(90deg,#6cbf4a,var(--g2-verde));border-radius:7px}.qb span{font-size:10px;font-weight:700;color:var(--g2-ink)}
+.qp{margin-top:8px;color:var(--g2-ink);font-weight:650}.qp .ico-m,.qp .ico-s,.qp .ico-x{border-width:0}
+.ql{margin-top:8px;font-weight:650;background:#3f6a9e;border-radius:8px;padding:4px 8px}
+#quest .qmin{background:rgba(43,33,24,.07);color:var(--g2-ink)}#quest .qs{color:var(--g2-mut)}
+
+/* GRAFICA 2: barra in basso: vetro chiaro, icone a tratto scure, stato attivo con pastiglia color accento */
+#dock{background:var(--g2-vetro);-webkit-backdrop-filter:var(--g2-blur);backdrop-filter:var(--g2-blur);border:.5px solid rgba(255,255,255,.8);border-radius:24px;padding:6px;gap:2px;box-shadow:var(--g2-om2)}
+.dk{color:var(--g2-ink);text-shadow:none;font-size:11px;font-weight:600;letter-spacing:.01em;padding:4px 0 4px;border-radius:16px;gap:2px;transition:background .2s,color .2s}
+.dk i,.dk .ic{filter:none}.dk .ic{width:24px;height:24px;stroke-width:1.9;margin:0 0 1px}
+/* GRAFICA 2: stato attivo: quando il dito preme, il pulsante si colora d'accento (la scheda che si apre poi copre la barra) */
+.dk:active{transform:scale(.94);background:rgba(217,102,42,.14);color:var(--g2-acc2)}
+#avanti b,.dk b{background:#e5533f;border:1.5px solid #fff;font-weight:700;font-size:12px;min-width:20px;height:20px;top:-2px;right:-2px}.dk b{right:6px}
+/* GRAFICA 2: pulsante stagione: cerchio terracotta pieno, anello di vetro al posto del bordo bianco, ombra morbida. Misura invariata (82 px). */
+#avanti{background:linear-gradient(160deg,#ec8a45,var(--g2-acc) 55%,var(--g2-acc2));border:0;box-shadow:0 0 0 4px rgba(255,251,244,.7),0 8px 22px rgba(150,60,15,.35);text-shadow:none;gap:2px}
+#avanti .ai{font-size:26px}#avanti .al{font-size:11.5px;font-weight:700;letter-spacing:.01em}
+#avanti:active{transform:scale(.95);box-shadow:0 0 0 4px rgba(255,251,244,.7),0 4px 12px rgba(150,60,15,.3)}
+@keyframes pr{50%{box-shadow:0 0 0 4px rgba(255,251,244,.7),0 0 0 12px rgba(217,102,42,.28),0 8px 22px rgba(150,60,15,.35)}}
+#hSq{height:28px;font-size:12.5px;padding:0 10px 0 6px}
+
+/* GRAFICA 2: avvisi che passano (toast, timer, mano, guarda): vetro scuro senza bordi dorati */
+#toast,.tmr,#manoT,#guarda .gb,#guarda .gq{background:var(--g2-vetroS);-webkit-backdrop-filter:var(--g2-blur);backdrop-filter:var(--g2-blur);border:0;box-shadow:0 6px 20px rgba(0,0,0,.22);text-shadow:none}
+/* GRAFICA 2 (correzione revisore): i timer e la mano si muovono a ogni fotogramma: niente sfocatura (scalda il telefono), vetro scuro pieno */
+.tmr,#manoT{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(30,25,20,.86)}
+#toast{border-radius:16px;font-weight:600}.tmr{border-radius:12px;padding:6px 10px 8px}.tb{height:5px;background:rgba(255,255,255,.2)}.tb i{background:#ffc94a}
+#manoT{border-radius:12px;font-weight:650}#guarda .gb{border-radius:16px;font-weight:650}#guarda .gb .ic{color:#ffd77a}
+/* GRAFICA 2: comandi della telecamera: cerchi di vetro chiaro con icona scura (stessa misura 42 px) */
+#camctl button{background:var(--g2-vetro);border:.5px solid rgba(255,255,255,.8);box-shadow:var(--g2-om1);color:var(--g2-ink)}#camctl svg{stroke:var(--g2-ink);stroke-width:2}
+/* GRAFICA 2: bolle sul mondo: tonde, piene, ombra morbida */
+.bolla{background:var(--g2-carta);border:0;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 6px 16px rgba(43,33,24,.22)}
+.bolla.pronta{background:#c9f0b0;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 6px 16px rgba(43,33,24,.22)}.bolla.soldi{background:#ffe9a0}
+.bolla b{background:#3f6a9e}.bolla.must::after{background:#e5533f}
+.vend{border:0;box-shadow:0 2px 8px rgba(0,0,0,.15);background:#ffd75a;color:#4a3200}.vend.lockt{background:#e4ddd0;color:#5a4a3a}
+
+/* GRAFICA 2: pulsanti: niente bordo bianco spesso né gradino, colori un filo più profondi per leggere meglio il testo bianco */
+.b{border:2px solid rgba(255,255,255,.28);background:linear-gradient(#5cbd3e,#3a9a28);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 4px 12px rgba(40,90,20,.22);text-shadow:0 1px 1px rgba(0,0,0,.22);font-weight:750}
+.b:active{transform:scale(.97);box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 2px 6px rgba(40,90,20,.2)}
+.b.gold{background:linear-gradient(#e8a020,#c9780c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 4px 12px rgba(160,90,0,.22)}
+.b.blue{background:linear-gradient(#4fa3e6,#2a78c4);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 4px 12px rgba(20,70,130,.22)}
+.b.red{background:linear-gradient(#ee6a5a,#cc3a2c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 4px 12px rgba(140,30,20,.22)}
+.b.gray{background:linear-gradient(#b8ab95,#988a74);box-shadow:inset 0 -2px 0 rgba(0,0,0,.1),0 4px 12px rgba(60,50,40,.18)}
+
+/* GRAFICA 2: schede: fondo crema piatto, maniglia in alto, titoli più ordinati, spaziature su 4/8 px */
+.sheet .scrim{background:rgba(25,16,8,.38)}
+.sheet .panel{background:var(--g2-crema);border-top:0;border-radius:24px 24px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 24px);box-shadow:0 -12px 40px rgba(25,16,8,.22)}
+.sheet .panel::before{content:'';position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(43,33,24,.16)}
+.sh{gap:12px;margin-bottom:12px}.she{border:0;border-radius:14px;background:#f3e6c9;box-shadow:none}
+.sht{font-size:21px;font-weight:750;letter-spacing:-.02em;color:var(--g2-ink)}.shs{font-size:13px;font-weight:600;color:var(--g2-mut);margin-top:4px}
+.x{background:rgba(43,33,24,.07);color:var(--g2-ink);font-weight:600}
+.sez{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g2-mut);margin:20px 4px 8px}.sez .ic{color:var(--g2-mut)}
+.pt{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--g2-mut)}.big{letter-spacing:-.02em}.mut{color:var(--g2-mut)}
+/* GRAFICA 2: carte bianche con filo sottile e ombra leggera (gli stati colorati: urgente, fatto, scelto restano com'erano) */
+.card,.tcard,.mcard,.ocard,.bcard,.row,.capc,.qpag,.lrow,.pgc,.trc{background-color:var(--g2-carta);border-color:var(--g2-line);border-width:1px;border-radius:16px;box-shadow:0 1px 2px rgba(43,33,24,.05),0 4px 14px rgba(43,33,24,.05)}
+.gcard{background-color:var(--g2-carta);border-top-color:var(--g2-line);border-right-color:var(--g2-line);border-bottom-color:var(--g2-line);border-radius:16px;box-shadow:0 1px 2px rgba(43,33,24,.05),0 4px 14px rgba(43,33,24,.05)}
+.card,.tcard,.mcard,.bcard,.qpag{padding:12px}.card,.tcard,.mcard,.ocard,.bcard,.gcard{margin:8px 0}
+.th b{font-size:16px;letter-spacing:-.01em}.th small,.ob small,.rt small,.bh small{color:var(--g2-mut)}
+/* GRAFICA 2: le due scelte (fai da te / contoterzista): tinte piatte, bordo sottile, nessun gradino */
+.opt{border:1px solid #fff;background:#fff;box-shadow:0 0 0 1px var(--g2-line),0 4px 12px rgba(43,33,24,.06);border-radius:16px;padding:12px 8px}
+.opt:first-child{background:#eef8e6;box-shadow:0 0 0 1px #b9dfa3,0 4px 12px rgba(61,143,44,.10)}
+.opt:nth-child(2){background:#e9f2fb;box-shadow:0 0 0 1px #aecdec,0 4px 12px rgba(42,120,196,.10)}
+.opt:active{transform:scale(.97)}.opt small{color:#5a4a3a}
+.ecard,.qcard,.gsb{border-width:1px;border-color:var(--g2-line);background:var(--g2-carta);box-shadow:0 1px 2px rgba(43,33,24,.05),0 4px 12px rgba(43,33,24,.05)}
+.gsb:active,.ecard:active,.qcard:active{transform:scale(.98)}
+/* GRAFICA 2: schede a linguette come il selettore dell'iPhone (sfondo grigio-caldo, linguetta attiva bianca) */
+.tabs{gap:2px;padding:3px;border-radius:12px;background:rgba(43,33,24,.07);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+/* GRAFICA 2: icona sopra e parola sotto (prima su iPhone stretto "Squadre" ed "Extra" si sovrapponevano). Il word-spacing grande manda la parola a capo sotto l'icona. Linguette più alte = più facili da toccare. */
+.tabs button{flex:1 1 0;white-space:normal;word-spacing:60px;line-height:1.2;padding:6px 2px;font-size:12.5px;text-align:center;background:none;border-radius:10px;font-weight:650;color:var(--g2-mut)}.tabs button.on{background:#fff;color:var(--g2-ink);text-shadow:none;box-shadow:0 1px 3px rgba(43,33,24,.14)}
+.chips span,.stk span{border-radius:999px;font-weight:600;background:#f1e8d6}
+.chip{background:#fff;border-color:var(--g2-line)}.chip.on{background:var(--g2-acc);border-color:var(--g2-acc)}
+.qb2,.db{border:0}
+/* GRAFICA 2: dialoghi col nonno: fumetto pulito senza bordo spesso, ritratto con anello bianco e ombra morbida */
+.dbox{background:var(--g2-carta);border:0;border-radius:22px;box-shadow:0 2px 6px rgba(25,16,8,.12),0 16px 40px rgba(25,16,8,.3)}
+.dname{border:0;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);text-shadow:none;font-weight:700;font-size:15px}
+.dpor{border:4px solid #fff;box-shadow:0 8px 24px rgba(25,16,8,.3)}
+.dtxt{font-size:18.5px;font-weight:600;letter-spacing:-.005em;color:var(--g2-ink)}
+.rx{border:0;box-shadow:0 2px 6px rgba(25,16,8,.12),0 18px 44px rgba(25,16,8,.3)}
+/* GRAFICA 2: vignettatura leggerissima sui bordi del mondo 3D (come un obiettivo fotografico): porta l'occhio al centro e fa risaltare l'HUD chiaro.
+   È un solo strato fisso sopra la tela, sotto l'interfaccia; non riceve tocchi. */
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 46%,rgba(40,25,10,0) 60%,rgba(40,25,10,.13) 100%)}/* GRAFICA 2: schermata iniziale: campo del nome pulito */
+.sb input{border:0;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 6px 18px rgba(25,16,8,.18);font-weight:700}
+/* FINE GRAFICA 2 */
 </style>
 </head>
 <body>
@@ -411,6 +526,16 @@ function shader(vs,fs){const p=gl.createProgram();[[gl.VERTEX_SHADER,vs],[gl.FRA
 /* luce realistica: sole con ombre vere (shadow map), cielo e rimbalzo dal terreno, texture procedurali, tonemapping da cinema */
 /* MINIMAL: nel fragment shader qui sotto il "rumore" delle texture procedurali è più leggero (terreno, chiome, solchi, erba:
    stessa luminosità media, meno puntinatura che a distanza sfarfalla) e la saturazione finale scende da 1.18 a 1.08 (colori meno carichi). */
+/* GRAFICA 2: secondo giro sulla luce (solo aspetto, stesse forme e animazioni):
+   - rumore del terreno ancora più leggero (puntini scuri del terreno dal 10% al 4%, erba dal 10% al 5%);
+   - colori armonizzati: i colori molto accesi (tetti arancioni, verdi forti) perdono fino al 28% di saturazione, quelli tenui restano uguali;
+   - curva colore "da cinema" più gentile: leggero contrasto a S, luci un filo calde e ombre un filo fredde, saturazione 1.08 -> 1.04;
+   - foschia: parte poco oltre il punto che guardi e cresce dolcemente (curva esponenziale), più leggera in alto (colline che si stagliano),
+     un po' più calda verso il sole; stesso colore dell'orizzonte del cielo, così i bordi del mondo spariscono nella foschia;
+   - ombre più morbide (campioni più distanziati, stesso numero di letture) e che svaniscono dolci all'estremo bordo della zona d'ombra, invece di tagliarsi;
+   - ambiente un filo più chiaro alla base degli oggetti (0.55 -> 0.58): meno "buco nero" sotto alberi e muri;
+   - un pizzico di "dithering" (rumore invisibile di 1/255) che toglie le strisce nei gradienti di cielo e foschia.
+   Costo: qualche operazione in più per pixel, nessuna lettura di texture in più. */
 const PR=shader(`attribute vec3 P,N,C;uniform mat4 VP,M;varying vec3 vc,wp,wn;
 void main(){vec4 w=M*vec4(P,1.);gl_Position=VP*w;wp=w.xyz;wn=(M*vec4(N,0.)).xyz;vc=C;}`,
 `precision highp float;varying vec3 vc,wp,wn;uniform vec3 L,LC,AC,GC,F,T,E;uniform float FN,FF,SH,RG;uniform mat4 LVP;uniform sampler2D SM;uniform vec2 SZ;
@@ -419,18 +544,24 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i
 float fbm(vec2 p){return vn(p)*.5+vn(p*2.13+3.1)*.3+vn(p*4.71+7.7)*.2;}
 float unp(vec4 c){return dot(c,vec4(1.,1./255.,1./65025.,1./16581375.));}
 float ombra(vec3 p,vec3 n,float ndl){if(SH<.5)return 1.;vec4 q=LVP*vec4(p+n*.12,1.);vec3 s=q.xyz*.5+.5;if(s.x<.002||s.x>.998||s.y<.002||s.y>.998||s.z>1.)return 1.;float b=(.08+.25*(1.-ndl))*RG;float o=0.;
- for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)o+=step(s.z-b,unp(texture2D(SM,s.xy+vec2(float(i),float(j))*SZ)));return o/9.;}
+ for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)o+=step(s.z-b,unp(texture2D(SM,s.xy+vec2(float(i),float(j))*SZ*1.6)));
+ float eb=max(abs(s.x-.5),abs(s.y-.5))*2.;return mix(o/9.,1.,smoothstep(.93,.995,eb));}
 void main(){vec3 n=normalize(wn);if(dot(n,E-wp)<0.)n=-n;vec3 alb=pow(vc,vec3(2.2));
  float suolo=step(.8,n.y)*step(wp.y,.7);float nz=fbm(wp.xz*.33),fin=vn(wp.xz*3.7),gr=h21(floor(wp.xz*9.));
  alb*=mix(.94+.12*fbm(vec2(wp.x+wp.z,wp.y)*1.7),.835+.26*nz+.05*fin+.02*gr,suolo);
  float fol=step(vc.r*1.03,vc.g)*(1.-suolo)*step(.45,wp.y);alb*=mix(1.,.715+.4*vn(vec2(wp.x+wp.y*.7,wp.z-wp.y*.6)*4.3)+.06*h21(floor(vec2(wp.x+wp.y,wp.z)*11.)),fol);
- float terra=suolo*step(vc.g,vc.r*.98);alb*=mix(1.,(.88+.1*sin(wp.x*2.4+vn(wp.xz*.4)*2.5))*(1.-.1*step(.965,h21(floor(wp.xz*13.)))),terra);
- float erba=suolo*step(vc.r*1.02,vc.g);alb*=mix(vec3(1.),mix(vec3(.86,.92,.76),vec3(1.05,1.03,.9),vn(wp.xz*.9))*(.92+.1*h21(floor(wp.xz*17.))),erba);
+ float terra=suolo*step(vc.g,vc.r*.98);alb*=mix(1.,(.9+.08*sin(wp.x*2.4+vn(wp.xz*.4)*2.5))*(1.-.04*step(.965,h21(floor(wp.xz*13.)))),terra);
+ float erba=suolo*step(vc.r*1.02,vc.g);alb*=mix(vec3(1.),mix(vec3(.88,.93,.79),vec3(1.04,1.02,.91),vn(wp.xz*.9))*(.955+.05*h21(floor(wp.xz*17.))),erba);
+ float amx=max(vc.r,max(vc.g,vc.b)),amn=min(vc.r,min(vc.g,vc.b));alb=mix(vec3(dot(alb,vec3(.2126,.7152,.0722))),alb,1.-.28*smoothstep(.2,.65,amx-amn));
  float ndl=max(dot(n,L),0.),sh=ombra(wp,n,ndl);
- vec3 amb=mix(GC,AC,.5+.5*n.y);float ao=mix(.55+.45*clamp(wp.y/2.5,0.,1.),1.,suolo);
+ vec3 amb=mix(GC,AC,.5+.5*n.y);float ao=mix(.58+.42*clamp(wp.y/2.5,0.,1.),1.,suolo);
  vec3 c=alb*(amb*ao+LC*ndl*sh)+T*T;
- c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);c=pow(c,vec3(1./2.2));float lu=dot(c,vec3(.299,.587,.114));c=clamp(mix(vec3(lu),c,1.08),0.,1.);
- float d=length(wp-E),vf=clamp((d-FN)/(FF-FN),0.,1.);gl_FragColor=vec4(mix(c,F,vf*vf*(3.-2.*vf)*.85),1.);}`);
+ c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);c=pow(c,vec3(1./2.2));float lu=dot(c,vec3(.299,.587,.114));
+ c=mix(c,c*c*(3.-2.*c),.14);c+=vec3(.016,.007,-.01)*smoothstep(.45,1.,lu)+vec3(-.008,0.,.012)*(1.-smoothstep(.05,.45,lu));
+ c=clamp(mix(vec3(lu),c,1.04),0.,1.);
+ vec3 vd=wp-E;float d=length(vd),vf=clamp((d-FN)/(FF-FN),0.,1.);vf=(1.-exp(-vf*vf*3.4))*exp(-max(wp.y,0.)*.006);
+ vec3 fc=F+LC*.05*pow(max(dot(vd/d,L),0.),6.);
+ gl_FragColor=vec4(mix(c,fc,vf*.97)+(h21(gl_FragCoord.xy)-.5)/255.,1.);}`);
 const PS=shader(`attribute vec3 P;uniform mat4 LVP,M;void main(){gl_Position=LVP*M*vec4(P,1.);}`,
 `precision highp float;vec4 pk(float d){vec4 e=fract(d*vec4(1.,255.,65025.,16581375.));e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);return e;}void main(){gl_FragColor=pk(gl_FragCoord.z);}`);
 /* la mappa delle ombre: una texture vista dal sole */
@@ -438,7 +569,11 @@ const SMAP=(()=>{const N=2048,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,
  const fb=gl.createFramebuffer(),rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,N,N);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);
  const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindFramebuffer(gl.FRAMEBUFFER,null);return{N,t,fb,ok}})();
 const SKY=shader(`attribute vec3 P;uniform mat4 VP;uniform vec3 E;varying vec3 d;void main(){d=P;gl_Position=(VP*vec4(P*600.+E,1.)).xyww;}`,
-`precision mediump float;varying vec3 d;uniform vec3 TOP,HOR,SUN,SD;void main(){vec3 n=normalize(d);float h=max(n.y,0.);vec3 c=mix(HOR,TOP,pow(h,.55));float s=max(dot(n,SD),0.);c+=SUN*(pow(s,500.)*2.+pow(s,10.)*.22);if(n.y<0.)c=HOR*.92;gl_FragColor=vec4(c,1.);}`);
+`precision mediump float;varying vec3 d;uniform vec3 TOP,HOR,SUN,SD;void main(){vec3 n=normalize(d);float h=max(n.y,0.);vec3 c=mix(HOR,TOP,smoothstep(0.,1.,pow(h,.8)));c=mix(c,HOR*1.03,exp(-h*12.)*.4);float s=max(dot(n,SD),0.);c+=SUN*(pow(s,600.)*1.8+pow(s,12.)*.16+pow(s,3.)*.05);if(n.y<0.)c=HOR;
+ /* GRAFICA 2 (correzione revisore): mod(...,64.) tiene i numeri piccoli, così sugli iPhone con calcoli a 16 bit non si creano pixel neri */
+ c+=(fract(sin(dot(mod(gl_FragCoord.xy,64.),vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}`);
+/* GRAFICA 2: cielo con sfumatura più morbida (prima saliva subito al blu), una fascia chiara di foschia sull'orizzonte,
+   alone del sole più ampio e delicato; sotto l'orizzonte stesso colore della foschia (prima era più scuro e si vedeva lo stacco). */
 
 /* costruttore di mesh: triangoli con normali piatte (stile low-poly) */
 class Mesh{constructor(){this.d=[];this.n=0}
@@ -1297,6 +1432,10 @@ function raccogliOlio(){if(!S.mol||ORA()<S.mol.fine)return;const posto=Math.max(
 function vinifica(){if(S.vin||!S.coda.uva.length||!lv('cantina'))return;S.vin={lotti:S.coda.uva,fine:ORA()+EDI5.cantina.dur[lv('cantina')]*1000*lento(),inizio:ORA()};S.coda.uva=[];sfx('rumble');vaiSu('e:cantina',1);didascalia('🍷 Vinificazione','il mosto fermenta…');save()}
 function raccogliVino(){if(!S.vin||ORA()<S.vin.fine)return;const posto=Math.max(0,capVino()-occVino());let dato=0;S.vin.lotti.forEach(l=>{const L=Math.min(Math.round(l.kg*.7),posto-dato);if(L>0){S.stock.vino[l.stelle]+=L;dato+=L}});
  S.vin=null;S.c.vino=(S.c.vino||0)+dato;banner({tipo:'oro',icona:'🍷',titolo:`+${it(dato)} L di vino!`,dur:2400});daiXP(Math.round(dato/50));evento('vino',{L:dato});save()}
+/* STELLE: finire subito la vinificazione pagando stelle, con la stessa formula di lavori e molitura (stelleFine).
+   Qui il vino NON si consegna: la vinificazione diventa solo "pronta", così compare il solito pulsante
+   "Raccogli il vino" e la fine passa sempre da raccogliVino() (banner, XP, conti restano quelli di sempre). */
+function finisciVin(){if(!S.vin||ORA()>=S.vin.fine)return;const n=stelleFine(S.vin.fine);if(S.stelle<n){toast(`⭐ Ti servono ${n} stelle`);sfx('fail');return}S.stelle-=n;S.vin.fine=ORA()-1;/* STELLE: segna "già avvisato", così non suona un secondo "Il vino è pronto!" */S.vin.avv=1;sfx('chime');save()}
 /* ---- incassi degli edifici, che si accumulano a fine stagione ---- */
 function raccogliRac(k){const v=S.rac[k];if(!v)return;S.rac[k]=0;const p=proietta(EDI5[k].x,8,EDI5[k].z)||[innerWidth/2,innerHeight/2];
  if(k==='ovile'){const posto=Math.max(0,capMag()-occMag()),q=Math.min(v,posto);S.stock.formaggio+=q;if(v-q>0)S.rac[k]=v-q;vola('🧀',5,{x:p[0],y:p[1]},'#magbtn');toast(`🧀 +${it(q)} kg di formaggio`)}
@@ -2605,7 +2744,8 @@ function shEd(k){const E=EDI5[k],l=lv(k),c=S.cant.find(x=>x.k===k),rq=reqEd(k);l
  if(k==='frantoio'&&!l)return htmlFrantoioPerso();
  h=testa(E.e,(k==='frantoio'&&S.tr&&S.tr.storico?'Frantoio storico di Michele':E.n)+(l?` <span class="lvp">Lv ${l}</span>`:''),E.d);
  if(k==='frantoio')h+=moliHTML(EDI5.frantoio.mol[l]);
- if(k==='cantina'&&l){h+=S.vin?`<div class="card"><b>🍷 Vinificazione</b>${ORA()>=S.vin.fine?`<button class="b big" data-act="vino">🍷 Raccogli il vino</button>`:`<div class="qb"><i style="width:${clamp((ORA()-(S.vin.fine-EDI5.cantina.dur[l]*1000))/(EDI5.cantina.dur[l]*1000)*100,0,100)}%"></i><span>${mmss((S.vin.fine-ORA())/1000)}</span></div>`}</div>`:S.coda.uva.length?`<div class="card"><b>🍇 ${it(S.coda.uva.reduce((a,x)=>a+x.kg,0))} kg di uva</b><button class="b big" data-act="vinifica">🍷 Fai il vino</button></div>`:`<div class="card mut">Cantina: ${it(occVino())}/${it(capVino())} L</div>`}
+ // STELLE: sotto la barra della vinificazione c'è lo stesso pulsante "⚡ Finisci ora" del frantoio (spento se le stelle non bastano)
+ if(k==='cantina'&&l){h+=S.vin?`<div class="card"><b>🍷 Vinificazione</b>${ORA()>=S.vin.fine?`<button class="b big" data-act="vino">🍷 Raccogli il vino</button>`:`<div class="qb"><i style="width:${clamp((ORA()-(S.vin.fine-EDI5.cantina.dur[l]*1000))/(EDI5.cantina.dur[l]*1000)*100,0,100)}%"></i><span>${mmss((S.vin.fine-ORA())/1000)}</span></div><button class="b gold" data-act="vinfin" ${S.stelle<stelleFine(S.vin.fine)?'disabled':''}>⚡ Finisci ora · ⭐ ${stelleFine(S.vin.fine)}</button>`}</div>`:S.coda.uva.length?`<div class="card"><b>🍇 ${it(S.coda.uva.reduce((a,x)=>a+x.kg,0))} kg di uva</b><button class="b big" data-act="vinifica">🍷 Fai il vino</button></div>`:`<div class="card mut">Cantina: ${it(occVino())}/${it(capVino())} L</div>`}
  if(k==='magazzino')h+=`<div class="card"><div class="pt">Dentro: ${it(occMag())} / ${it(capMag())} kg</div><div class="qb"><i style="width:${clamp(occMag()/capMag()*100,0,100)}%"></i></div><div class="stk">${[3,2,1].map(s=>S.stock.olio[s]?`<span>🫙 ${it(S.stock.olio[s])} kg ${stelleH(s)}</span>`:'').join('')}${S.stock.mandorle?`<span>🌰 ${it(S.stock.mandorle)} kg</span>`:''}${S.stock.formaggio?`<span>🧀 ${it(S.stock.formaggio)} kg</span>`:''}${S.stock.grano?`<span>🌾 ${it(S.stock.grano)} kg (silos)</span>`:''}</div><button class="b blue" data-act="borsa">📈 Vendi in borsa</button></div>`;
  if(k==='masseria')h+=`<div class="card"><div class="pt">Con questo livello</div><p>🗺️ Fino a ${EDI5.masseria.campi[l]} campi (ne hai ${tuoi().length}) · 🏗️ edifici fino al livello ${l}</p></div>`;
  if(k==='alloggi')h+=`<div class="card"><p>👷 Squadre: ${squadreTot()} (tu e il nonno${S.tonino?', Tonino':''}${S.tr&&S.tr.nico===2?', Nico':''}${l?`, ${l} dagli alloggi`:''})</p></div>`;
@@ -2721,7 +2861,7 @@ function render(){/* GRAFICA HD: prima qui il controllo usava un limite diverso 
  const Lc=luce5();gl.clearColor(...Lc.hor,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
  gl.disable(gl.CULL_FACE);gl.depthMask(false);gl.depthFunc(gl.LEQUAL);gl.useProgram(SKY.p);[0,1,2,3].forEach(i=>gl.disableVertexAttribArray(i));gl.enableVertexAttribArray(SKY.a.P);gl.bindBuffer(gl.ARRAY_BUFFER,skyM.vb);gl.vertexAttribPointer(SKY.a.P,3,gl.FLOAT,false,36,0);
  gl.uniformMatrix4fv(SKY.u.VP,false,VP);gl.uniform3fv(SKY.u.E,EYE);gl.uniform3fv(SKY.u.TOP,Lc.top);gl.uniform3fv(SKY.u.HOR,Lc.hor);gl.uniform3fv(SKY.u.SUN,Lc.sun);gl.uniform3fv(SKY.u.SD,Lc.L);gl.drawArrays(gl.TRIANGLES,0,skyM.cnt);gl.depthMask(true);gl.depthFunc(gl.LESS);
- const p=PR;gl.useProgram(p.p);gl.disableVertexAttribArray(SKY.a.P);[p.a.P,p.a.N,p.a.C].forEach(a=>gl.enableVertexAttribArray(a));gl.uniformMatrix4fv(p.u.VP,false,VP);gl.uniform3fv(p.u.L,Lc.L);gl.uniform3fv(p.u.LC,Lc.LC);gl.uniform3fv(p.u.AC,Lc.AC);gl.uniform3fv(p.u.E,EYE);gl.uniform3fv(p.u.F,Lc.hor);gl.uniform3fv(p.u.GC,Lc.GC);gl.uniform1f(p.u.FN,120);gl.uniform1f(p.u.FF,Lc.fog);QREC=[];
+ const p=PR;gl.useProgram(p.p);gl.disableVertexAttribArray(SKY.a.P);[p.a.P,p.a.N,p.a.C].forEach(a=>gl.enableVertexAttribArray(a));gl.uniformMatrix4fv(p.u.VP,false,VP);gl.uniform3fv(p.u.L,Lc.L);gl.uniform3fv(p.u.LC,Lc.LC);gl.uniform3fv(p.u.AC,Lc.AC);gl.uniform3fv(p.u.E,EYE);gl.uniform3fv(p.u.F,Lc.hor);gl.uniform3fv(p.u.GC,Lc.GC);/* GRAFICA 2: la foschia parte poco oltre il punto che guardi (prima fissa a 120 m, fino a 760 m) */{const fd=Math.hypot(d,h)+30;gl.uniform1f(p.u.FN,fd);gl.uniform1f(p.u.FF,fd+Lc.fog*.62)}QREC=[];
  if(!GROUND||GROUND.st!==STAG())costruisciSuolo();draw(GROUND);draw(WORLD);draw(NUVOLE,M4.model((tt*1.6)%500-250,0,0),[.5,.5,.52]);
  S.campi.forEach(f=>disegnaCampo(f));
  // edifici del borgo
@@ -2780,7 +2920,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  const O={close:chiudi,campo:()=>{vaiSu(f);apri(()=>shCampo(f))},vedi:()=>{vaiSu(f);apri(()=>shCampo(f))},
   chiudilav:()=>{chiudi();chiudiLav(v)},lav:()=>{if(avviaLav(campo(f),v,b.dataset.k))chiudi()},ora:()=>{finisciOra(v);rifai()},
   ed:()=>{vaiSu('e:'+v);apri(()=>shEd(v))},costr:()=>{if(costruisci5(v))chiudi();else rifai()},cantora:()=>{finisciCantiere(v);rifai()},
-  molisci:()=>{chiudi();molisci(v)},olio:()=>{raccogliOlio();rifai()},vinifica:()=>{chiudi();vinifica()},vino:()=>{raccogliVino();rifai()},rac:()=>{raccogliRac(v);rifai()},
+  molisci:()=>{chiudi();molisci(v)},olio:()=>{raccogliOlio();rifai()},vinifica:()=>{chiudi();vinifica()},vino:()=>{raccogliVino();rifai()},/* STELLE: il pulsante "Finisci ora" della cantina */vinfin:()=>{finisciVin();rifai()},rac:()=>{raccogliRac(v);rifai()},
   ordini:()=>apri(shOrdini),consegna:()=>{consegna(v);rifai()},borsa:()=>apri(shBorsa),vendi:()=>{vendi(v,+b.dataset.s,+b.dataset.q);rifai()},
   negozio:()=>{if(v)NEG=v;apri(shNegozio)},neg:()=>{NEG=v;sfx('tap');rifai()},compra:()=>{compraTerra(v);chiudi()},
   tonino:()=>{assumiTonino();rifai()},mezzo:()=>{compraMezzo(v);rifai()},rev:()=>{revisione(v);rifai()},reti:()=>{compraReti();rifai()},mastro2:()=>{if(S.stelle<25){toast('⭐ Servono 25 stelle');sfx('fail');return}S.stelle-=25;S.costruttori=2;banner({tipo:'oro',icona:'👷',titolo:'Secondo capomastro!',sotto:'Ora apri due cantieri insieme',dur:2400});rifai()},
